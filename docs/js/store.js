@@ -114,7 +114,8 @@ async function firebaseBackend() {
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
   ]);
   const app = initializeApp(firebaseConfig);
-  const auth = A.getAuth(app);
+  // جلسة الدخول خاصة بكل تبويب: يمكن فتح المحكّم والمتسابق على الجهاز نفسه دون تداخل
+  const auth = A.initializeAuth(app, { persistence: [A.browserSessionPersistence, A.inMemoryPersistence] });
   const db = F.getFirestore(app);
   await new Promise(r => { const u = A.onAuthStateChanged(auth, () => { u(); r(); }); });
   const ref = p => F.doc(db, p);
@@ -163,7 +164,7 @@ async function firebaseBackend() {
     async createStaff({ code, name, role, section }) {
       const sec = initializeApp(firebaseConfig, 'secondary-' + Date.now());
       try {
-        const sa = A.getAuth(sec);
+        const sa = A.initializeAuth(sec, { persistence: A.inMemoryPersistence });
         const cred = await A.createUserWithEmailAndPassword(sa, codeToEmail(code), codeToPassword(code));
         await F.setDoc(ref(`staff/${cred.user.uid}`), { code, name, role, section });
         await A.signOut(sa);
