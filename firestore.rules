@@ -28,8 +28,15 @@ service cloud.firestore {
         || (isAdmin() && request.resource.data.role == 'judge' && request.resource.data.section == sec())
         || (request.auth.uid == uid && !setupDone() && existsAfter(/databases/$(db)/documents/meta/setup)
             && request.resource.data.role == 'admin' && request.resource.data.section == 'all');
-      allow update: if isSuper();
+      allow update: if isSuper()
+        || (isAdmin() && resource.data.role == 'judge' && resource.data.section == sec()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['competitions']));
       allow delete: if isSuper() || (isAdmin() && resource.data.role == 'judge' && resource.data.section == sec());
+    }
+
+    match /competitions/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     match /settings/{id} {
@@ -80,6 +87,7 @@ service cloud.firestore {
 
       match /scores/{uid} {
         allow read: if isStaff();
+        allow delete: if isSuper();
         allow create, update: if (request.auth.uid == uid && isStaff()
                                    && (resource == null || resource.data.submitted != true))
                               || isAdmin();

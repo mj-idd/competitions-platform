@@ -28,15 +28,24 @@ export function confirmBox({ title, body, ok = 'تأكيد', cancel = 'تراج�
   });
 }
 
-export function promptBox({ title, fields, ok = 'حفظ' }) {
+export function promptBox({ title, fields, ok = 'حفظ', note = '' }) {
   return new Promise(res => {
-    const m = h(`<div class="modal-bg"><form class="modal"><h3>${esc(title)}</h3>
-      <div class="grid" style="gap:12px">${fields.map(f => `<label class="f"><span>${esc(f.label)}</span>${f.options
-        ? `<select class="in" name="${f.name}">${f.options.map(o => `<option value="${esc(o[0])}" ${o[0] === f.value ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`
-        : `<input class="in" name="${f.name}" value="${esc(f.value || '')}" ${f.pattern ? `pattern="${f.pattern}"` : ''} required inputmode="${f.numeric ? 'numeric' : 'text'}">`}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</label>`).join('')}</div>
+    const fieldHtml = f => {
+      if (f.checks) return `<div class="chips" data-checks="${f.name}">${f.checks.map(o => `<button type="button" class="chip ${(f.value || []).includes(o[0]) ? 'on' : ''}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
+      if (f.options) return `<select class="in" name="${f.name}">${f.options.map(o => `<option value="${esc(o[0])}" ${o[0] === f.value ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+      return `<input class="in" name="${f.name}" type="${f.type || 'text'}" value="${esc(f.value || '')}" ${f.pattern ? `pattern="${f.pattern}"` : ''} ${f.required === false ? '' : 'required'} ${f.minlength ? `minlength="${f.minlength}"` : ''} inputmode="${f.numeric ? 'numeric' : 'text'}" autocomplete="off" dir="auto">`;
+    };
+    const m = h(`<div class="modal-bg"><form class="modal"><h3>${esc(title)}</h3>${note ? `<p class="muted" style="margin-top:0">${note}</p>` : ''}
+      <div class="grid" style="gap:12px">${fields.map(f => `<label class="f"><span>${esc(f.label)}</span>${fieldHtml(f)}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</label>`).join('')}</div>
       <div class="btn-row" style="margin-top:22px;justify-content:flex-end"><button type="button" class="btn" data-c>تراجع</button><button class="btn primary">${esc(ok)}</button></div></form></div>`);
+    m.querySelectorAll('[data-checks] .chip').forEach(c => c.onclick = () => c.classList.toggle('on'));
     m.querySelector('[data-c]').onclick = () => { m.remove(); res(null); };
-    m.querySelector('form').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); m.remove(); res(d); };
+    m.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target));
+      m.querySelectorAll('[data-checks]').forEach(g => { d[g.dataset.checks] = [...g.querySelectorAll('.chip.on')].map(c => c.dataset.v); });
+      m.remove(); res(d);
+    };
     document.body.appendChild(m); m.querySelector('input,select')?.focus();
   });
 }

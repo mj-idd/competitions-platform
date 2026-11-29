@@ -25,7 +25,6 @@ export function mergeSettings(s) {
       ...SCORING,
       markValues: { ...SCORING.markValues, ...(s.scoring?.markValues || {}) },
       perQuestion: SCORING.perQuestion.map(p => ({ ...p, max: s.scoring?.max?.[p.id] ?? p.max })),
-      tilawa: { ...SCORING.tilawa, max: s.scoring?.max?.tilawa ?? SCORING.tilawa.max },
       noAnswerZeroesQuestion: s.scoring?.noAnswerZeroesQuestion ?? SCORING.noAnswerZeroesQuestion,
     },
   };
@@ -52,4 +51,13 @@ export async function getForms(pathId) {
 }
 export function clearFormsCache() { formsCache.clear(); }
 
-export const usageKey = (assoc, section, pathId) => `${encodeURIComponent(assoc).replace(/%/g, '')}_${section}_${pathId}`;
+export const usageKey = (comp, assoc, section, pathId) => `${comp}_${encodeURIComponent(assoc).replace(/%/g, '')}_${section}_${pathId}`;
+
+// المسابقات: مسابقة الملك سلمان إحداها، وتضيف الإدارة غيرها
+export const DEFAULT_COMPETITION = { id: 'king-salman', name: 'مسابقة الملك سلمان لحفظ القرآن الكريم (التصفيات الأولية)', short: 'مسابقة الملك سلمان (التصفيات الأولية)', active: true, order: 1 };
+export async function listCompetitions(st = store) {
+  const l = await st.query('competitions', []).catch(() => []);
+  if (!l.some(c => c.id === DEFAULT_COMPETITION.id)) l.push(DEFAULT_COMPETITION);
+  return l.sort((a, b) => (a.order || 99) - (b.order || 99));
+}
+export const compName = c => (c && (c.short || c.name)) || '';

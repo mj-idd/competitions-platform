@@ -1,5 +1,5 @@
 // شاشة المتسابق: رمز الجلسة ← البيانات ← بطاقات النماذج ← حالة الاستلام ← عرض القاعة
-import { store, MODE } from './store.js';
+import { cstore as store } from './store.js';
 import { cfg, pathOf, branchOf, usageKey, sectionName, pathFull, getSettings } from './data.js';
 import { $, $$, h, esc, ar, toast, confirmBox, STAR, fmtClock, toggleFullscreen } from './ui.js';
 import { onLeave } from './app.js';
@@ -36,7 +36,7 @@ function dataView(v, { sid, session }) {
   const C = cfg();
   v.innerHTML = `
     <div class="card" style="max-width:760px;margin:10px auto">
-      <div class="card-h"><h2>بيانات المتسابق</h2><span class="sp"></span><span class="pill">${esc(session.association)} — ${esc(sectionName(session.section))}</span></div>
+      <div class="card-h"><h2>بيانات المتسابق</h2><span class="sp"></span><span class="pill">${esc(session.competitionName || '')}</span><span class="pill">${esc(session.association)} — ${esc(sectionName(session.section))}</span></div>
       <form id="f" class="grid g2">
         <label class="f" style="grid-column:1/-1"><span>اسم المتسابق</span><input class="in" name="name" required minlength="5" placeholder="الاسم الرباعي"></label>
         <label class="f"><span>القسم</span><div class="seg" data-seg="section">${C.sections.map(s => `<button type="button" data-v="${s.id}" class="${s.id === session.section ? 'on' : ''}">${s.name}</button>`).join('')}</div></label>
@@ -66,7 +66,7 @@ function dataView(v, { sid, session }) {
 
 function cardsView(v, { sid, session, d }) {
   const C = cfg();
-  const key = usageKey(d.association, d.section, d.path);
+  const key = usageKey(session.competitionId || 'king-salman', d.association, d.section, d.path);
   v.innerHTML = `
     <div class="card">
       <div class="card-h"><h2>اختر نموذجك</h2><span class="sub">${esc(d.name)} — ${esc(pathFull(d.path))}</span><span class="sp"></span><button class="btn sm ghost" data-back>تعديل البيانات</button></div>
@@ -95,13 +95,13 @@ function cardsView(v, { sid, session, d }) {
         const u = await tx.get(`usage/${key}`);
         const cards = (u && u.cards) || [];
         if (cards.includes(n)) throw new Error('هذا النموذج اختاره متسابق آخر، اختر غيره');
-        tx.set(`usage/${key}`, { cards: [...cards, n], association: d.association, section: d.section, path: d.path, updatedAt: Date.now() });
-        tx.set(`sessions/${sid}/entries/${entryId}`, { ...d, card: n, uid: store.currentUid(), status: 'chosen', createdAt: Date.now(), sessionId: sid });
+        tx.set(`usage/${key}`, { cards: [...cards, n], competitionId: session.competitionId || 'king-salman', association: d.association, section: d.section, path: d.path, updatedAt: Date.now() });
+        tx.set(`sessions/${sid}/entries/${entryId}`, { ...d, competitionId: session.competitionId || 'king-salman', competitionName: session.competitionName || '', card: n, uid: store.currentUid(), status: 'chosen', createdAt: Date.now(), sessionId: sid });
       });
     } catch (err) { return toast(err.message, 'err'); }
     un();
     b.classList.add('flip');
-    const st = { sid, entryId, ...d, card: n };
+    const st = { sid, entryId, ...d, card: n, competitionName: session.competitionName || '' };
     saveState(st);
     setTimeout(() => statusView(v, st), 900);
   };
@@ -114,7 +114,7 @@ async function statusView(v, st) {
   const settings = await getSettings().catch(() => null);
   v.innerHTML = `
     <div class="card" id="stcard" style="max-width:860px;margin:0 auto">
-      <div class="card-h"><h2>${esc(st.name)}</h2><span class="sub">${esc(st.association)} — ${esc(pathFull(st.path))}</span><span class="sp"></span>
+      <div class="card-h"><h2>${esc(st.name)}</h2><span class="sub">${esc(st.competitionName || '')} · ${esc(st.association)} — ${esc(pathFull(st.path))}</span><span class="sp"></span>
         <button class="btn sm" data-fs>عرض كامل للشاشة</button></div>
       <div class="status-steps">${STEPS.map(([k, t], i) => `<div class="step" data-k="${k}"><div class="dot">${ar(i + 1)}</div>${t}</div>`).join('')}</div>
       <div class="hall" data-hall></div>

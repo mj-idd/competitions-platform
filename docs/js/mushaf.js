@@ -17,6 +17,24 @@ async function loadFont(n) {
 }
 export function prefetch(pages) { pages.forEach(p => { loadPage(p); loadFont(p); }); }
 
+// ضبط حجم الخط حتى يملأ أطولُ سطر عرضَ الإطار تمامًا دون أن يخرج عنه
+function fitPage(el) {
+  const lines = [...el.querySelectorAll('.mline:not(.c)')];
+  if (!lines.length) return;
+  const box = lines[0].clientWidth;
+  if (!box) return;
+  let maxW = 0;
+  for (const ln of lines) {
+    let w = 0; for (const sp of ln.children) w += sp.getBoundingClientRect().width;
+    if (w > maxW) maxW = w;
+  }
+  if (!maxW) return;
+  const cur = parseFloat(getComputedStyle(lines[0].children[0] || lines[0]).fontSize);
+  const next = cur * (box * 0.985) / maxW;
+  el.style.setProperty('--fs', next.toFixed(2) + 'px');
+}
+const ro = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(e => { if (!e.target._fitting) { e.target._fitting = true; requestAnimationFrame(() => { fitPage(e.target); e.target._fitting = false; }); } })) : null;
+
 function renderPage(data, range, tag) {
   const el = document.createElement('div');
   el.className = 'mpage' + (tag ? ' tag' : '');
@@ -98,6 +116,7 @@ export function mountMushaf(host, range, opts = {}) {
       const pg = renderPage(d, range, tag);
       pg.style.setProperty('--pw', `${Math.round(520 * zoom)}px`);
       pagesEl.appendChild(pg);
+      fitPage(pg); ro && ro.observe(pg);
     });
     const s = pagesEl.querySelector('.w.s');
     if (s && opts.scroll !== false) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
