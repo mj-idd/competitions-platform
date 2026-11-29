@@ -1,0 +1,31 @@
+{
+  "source": "ملف الرصد المعتمد: استمارة تحكيم مسابقة الملك سلمان — جمعية رتّل لتحفيظ القرآن الكريم بمنطقة نجران (1447هـ)",
+  "total": 100,
+  "markValues": { "quarter": 0.25, "full": 1 },
+  "markNote": "يختار المحكّم علامة موحّدة لربع الدرجة وأخرى للدرجة",
+  "perQuestion": [
+    { "id": "hifz", "name": "الحفظ", "max": 50 },
+    { "id": "tajweed", "name": "تطبيق أحكام التجويد", "max": 30 }
+  ],
+  "questionStatus": [
+    { "id": "complete", "name": "أتمّ السؤال كاملًا" },
+    { "id": "eased", "name": "خُفِّف عنه" },
+    { "id": "noAnswer", "name": "لم يُجب" }
+  ],
+  "noAnswerZeroesQuestion": true,
+  "tilawa": {
+    "id": "tilawa", "name": "التلاوة والترتيل", "max": 20,
+    "criteria": [
+      { "id": "takhlis", "name": "تخليص الحروف" },
+      { "id": "mushaddad", "name": "العناية بالمشدّد" },
+      { "id": "adaa", "name": "حسن الأداء" },
+      { "id": "rabt", "name": "ربط الأحكام" },
+      { "id": "sifat", "name": "اكتمال الصفات" },
+      { "id": "makharij", "name": "وضوح المخارج" },
+      { "id": "tanasuq", "name": "تناسق الترتيل" }
+    ]
+  },
+  "averaging": "mean",
+  "notesLabel": "يرجى كتابة الملحوظات إن وُجدت، وفي حال عدم الاجتياز يُذكر السبب",
+  "timerSeconds": 300
+}

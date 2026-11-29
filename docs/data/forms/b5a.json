@@ -1,0 +1,3034 @@
+{
+ "path": "b5a",
+ "pathName": "المسار الأول",
+ "pathLabel": "من الفاتحة إلى النساء 147 (نهاية الجزء الخامس)",
+ "branch": "b5",
+ "branchName": "خمسة أجزاء",
+ "bounds": {
+  "from": [
+   1,
+   1
+  ],
+  "to": [
+   4,
+   147
+  ]
+ },
+ "questionsPerForm": 3,
+ "linesPerQuestion": 15,
+ "source": "مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف (QPC V2)",
+ "forms": [
+  {
+   "form": 1,
+   "difficultyTotal": 187,
+   "difficultyAvg": 62.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 57,
+      "surahName": "سورة البقرة",
+      "page": 8,
+      "line": 13
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 61,
+      "surahName": "سورة البقرة",
+      "page": 9,
+      "line": 15
+     },
+     "textLines": 18,
+     "opening": "وَظَلَّلْنَا عَلَيْكُمُ ٱلْغَمَامَ وَأَنزَلْنَا عَلَيْكُمُ ٱلْمَنَّ وَٱلسَّلْوَىٰ …",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 259,
+      "surahName": "سورة البقرة",
+      "page": 43,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 262,
+      "surahName": "سورة البقرة",
+      "page": 44,
+      "line": 10
+     },
+     "textLines": 18,
+     "opening": "أَوْ كَٱلَّذِى مَرَّ عَلَىٰ قَرْيَةٍۢ وَهِىَ خَاوِيَةٌ …",
+     "difficulty": "hard",
+     "difficultyScore": 65,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 158,
+      "surahName": "سورة آل عمران",
+      "page": 71,
+      "line": 1
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 165,
+      "surahName": "سورة آل عمران",
+      "page": 71,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَلَئِن مُّتُّمْ أَوْ قُتِلْتُمْ لَإِلَى ٱللَّهِ تُحْشَرُونَ",
+     "difficulty": "medium",
+     "difficultyScore": 53,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 144,
+      "surahName": "سورة البقرة",
+      "page": 22,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 150,
+      "surahName": "سورة البقرة",
+      "page": 23,
+      "line": 11
+     },
+     "textLines": 19,
+     "opening": "قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِى ٱلسَّمَآءِ ۖ …",
+     "difficulty": "hard",
+     "difficultyScore": 80,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 11,
+      "surahName": "سورة آل عمران",
+      "page": 51,
+      "line": 2
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 16,
+      "surahName": "سورة آل عمران",
+      "page": 52,
+      "line": 2
+     },
+     "textLines": 16,
+     "opening": "كَدَأْبِ ءَالِ فِرْعَوْنَ وَٱلَّذِينَ مِن قَبْلِهِمْ ۚ …",
+     "difficulty": "easy",
+     "difficultyScore": 34,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 9,
+      "similarity": 17,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (3 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 84,
+      "surahName": "سورة النساء",
+      "page": 91,
+      "line": 10
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 90,
+      "surahName": "سورة النساء",
+      "page": 92,
+      "line": 11
+     },
+     "textLines": 17,
+     "opening": "فَقَـٰتِلْ فِى سَبِيلِ ٱللَّهِ لَا تُكَلَّفُ إِلَّا …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "difficultyTotal": 187,
+   "difficultyAvg": 62.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 24,
+      "surahName": "سورة البقرة",
+      "page": 4,
+      "line": 14
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 29,
+      "surahName": "سورة البقرة",
+      "page": 5,
+      "line": 15
+     },
+     "textLines": 17,
+     "opening": "فَإِن لَّمْ تَفْعَلُوا۟ وَلَن تَفْعَلُوا۟ فَٱتَّقُوا۟ ٱلنَّارَ …",
+     "difficulty": "hard",
+     "difficultyScore": 78,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 13,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 5,
+      "surahName": "سورة آل عمران",
+      "page": 50,
+      "line": 6
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 12,
+      "surahName": "سورة آل عمران",
+      "page": 51,
+      "line": 5
+     },
+     "textLines": 15,
+     "opening": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى …",
+     "difficulty": "medium",
+     "difficultyScore": 41,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 8,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (6 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 30,
+      "surahName": "سورة النساء",
+      "page": 83,
+      "line": 6
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 34,
+      "surahName": "سورة النساء",
+      "page": 84,
+      "line": 6
+     },
+     "textLines": 16,
+     "opening": "وَمَن يَفْعَلْ ذَٰلِكَ عُدْوَٰنًۭا وَظُلْمًۭا فَسَوْفَ نُصْلِيهِ …",
+     "difficulty": "hard",
+     "difficultyScore": 68,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "difficultyTotal": 187,
+   "difficultyAvg": 62.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 13,
+      "surahName": "سورة البقرة",
+      "page": 3,
+      "line": 9
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 21,
+      "surahName": "سورة البقرة",
+      "page": 4,
+      "line": 9
+     },
+     "textLines": 16,
+     "opening": "وَإِذَا قِيلَ لَهُمْ ءَامِنُوا۟ كَمَآ ءَامَنَ ٱلنَّاسُ …",
+     "difficulty": "medium",
+     "difficultyScore": 42,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 9,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (13 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 69,
+      "surahName": "سورة آل عمران",
+      "page": 58,
+      "line": 13
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 76,
+      "surahName": "سورة آل عمران",
+      "page": 59,
+      "line": 13
+     },
+     "textLines": 16,
+     "opening": "وَدَّت طَّآئِفَةٌۭ مِّنْ أَهْلِ ٱلْكِتَـٰبِ لَوْ يُضِلُّونَكُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 74,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 52,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 91,
+      "surahName": "سورة النساء",
+      "page": 92,
+      "line": 12
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 94,
+      "surahName": "سورة النساء",
+      "page": 93,
+      "line": 15
+     },
+     "textLines": 19,
+     "opening": "سَتَجِدُونَ ءَاخَرِينَ يُرِيدُونَ أَن يَأْمَنُوكُمْ وَيَأْمَنُوا۟ قَوْمَهُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 5,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 211,
+      "surahName": "سورة البقرة",
+      "page": 33,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 215,
+      "surahName": "سورة البقرة",
+      "page": 33,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "سَلْ بَنِىٓ إِسْرَٰٓءِيلَ كَمْ ءَاتَيْنَـٰهُم مِّنْ ءَايَةٍۭ …",
+     "difficulty": "medium",
+     "difficultyScore": 54,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 231,
+      "surahName": "سورة البقرة",
+      "page": 37,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 233,
+      "surahName": "سورة البقرة",
+      "page": 37,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِذَا طَلَّقْتُمُ ٱلنِّسَآءَ فَبَلَغْنَ أَجَلَهُنَّ فَأَمْسِكُوهُنَّ بِمَعْرُوفٍ …",
+     "difficulty": "hard",
+     "difficultyScore": 60,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 8,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 148,
+      "surahName": "سورة آل عمران",
+      "page": 68,
+      "line": 14
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 153,
+      "surahName": "سورة آل عمران",
+      "page": 69,
+      "line": 15
+     },
+     "textLines": 17,
+     "opening": "فَـَٔاتَىٰهُمُ ٱللَّهُ ثَوَابَ ٱلدُّنْيَا وَحُسْنَ ثَوَابِ ٱلْـَٔاخِرَةِ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 6,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 203,
+      "surahName": "سورة البقرة",
+      "page": 32,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 210,
+      "surahName": "سورة البقرة",
+      "page": 32,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ وَٱذْكُرُوا۟ ٱللَّهَ فِىٓ أَيَّامٍۢ مَّعْدُودَٰتٍۢ ۚ …",
+     "difficulty": "medium",
+     "difficultyScore": 48,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 244,
+      "surahName": "سورة البقرة",
+      "page": 39,
+      "line": 13
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 248,
+      "surahName": "سورة البقرة",
+      "page": 40,
+      "line": 15
+     },
+     "textLines": 18,
+     "opening": "وَقَـٰتِلُوا۟ فِى سَبِيلِ ٱللَّهِ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ …",
+     "difficulty": "hard",
+     "difficultyScore": 68,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 8,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": [
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 74,
+      "surahName": "سورة النساء",
+      "page": 89,
+      "line": 13
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 78,
+      "surahName": "سورة النساء",
+      "page": 90,
+      "line": 14
+     },
+     "textLines": 17,
+     "opening": "۞ فَلْيُقَـٰتِلْ فِى سَبِيلِ ٱللَّهِ ٱلَّذِينَ يَشْرُونَ …",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 7,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 106,
+      "surahName": "سورة البقرة",
+      "page": 17,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 112,
+      "surahName": "سورة البقرة",
+      "page": 17,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ مَا نَنسَخْ مِنْ ءَايَةٍ أَوْ نُنسِهَا …",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 74,
+      "surahName": "سورة آل عمران",
+      "page": 59,
+      "line": 7
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 79,
+      "surahName": "سورة آل عمران",
+      "page": 60,
+      "line": 7
+     },
+     "textLines": 16,
+     "opening": "يَخْتَصُّ بِرَحْمَتِهِۦ مَن يَشَآءُ ۗ وَٱللَّهُ ذُو …",
+     "difficulty": "hard",
+     "difficultyScore": 75,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 102,
+      "surahName": "سورة النساء",
+      "page": 95,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 105,
+      "surahName": "سورة النساء",
+      "page": 95,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِذَا كُنتَ فِيهِمْ فَأَقَمْتَ لَهُمُ ٱلصَّلَوٰةَ فَلْتَقُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 60,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 8,
+   "difficultyTotal": 180,
+   "difficultyAvg": 60.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 173,
+      "surahName": "سورة البقرة",
+      "page": 26,
+      "line": 6
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 177,
+      "surahName": "سورة البقرة",
+      "page": 27,
+      "line": 7
+     },
+     "textLines": 17,
+     "opening": "إِنَّمَا حَرَّمَ عَلَيْكُمُ ٱلْمَيْتَةَ وَٱلدَّمَ وَلَحْمَ ٱلْخِنزِيرِ …",
+     "difficulty": "hard",
+     "difficultyScore": 85,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 8,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 104,
+      "surahName": "سورة آل عمران",
+      "page": 63,
+      "line": 8
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 112,
+      "surahName": "سورة آل عمران",
+      "page": 64,
+      "line": 10
+     },
+     "textLines": 18,
+     "opening": "وَلْتَكُن مِّنكُمْ أُمَّةٌۭ يَدْعُونَ إِلَى ٱلْخَيْرِ وَيَأْمُرُونَ …",
+     "difficulty": "hard",
+     "difficultyScore": 79,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 2,
+      "surahName": "سورة النساء",
+      "page": 77,
+      "line": 4
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 8,
+      "surahName": "سورة النساء",
+      "page": 78,
+      "line": 5
+     },
+     "textLines": 17,
+     "opening": "وَءَاتُوا۟ ٱلْيَتَـٰمَىٰٓ أَمْوَٰلَهُمْ ۖ وَلَا تَتَبَدَّلُوا۟ ٱلْخَبِيثَ …",
+     "difficulty": "easy",
+     "difficultyScore": 16,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 8,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 9,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 75,
+      "surahName": "سورة البقرة",
+      "page": 11,
+      "line": 11
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 82,
+      "surahName": "سورة البقرة",
+      "page": 12,
+      "line": 11
+     },
+     "textLines": 16,
+     "opening": "۞ أَفَتَطْمَعُونَ أَن يُؤْمِنُوا۟ لَكُمْ وَقَدْ كَانَ …",
+     "difficulty": "hard",
+     "difficultyScore": 64,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 272,
+      "surahName": "سورة البقرة",
+      "page": 46,
+      "line": 5
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 275,
+      "surahName": "سورة البقرة",
+      "page": 47,
+      "line": 5
+     },
+     "textLines": 16,
+     "opening": "۞ لَّيْسَ عَلَيْكَ هُدَىٰهُمْ وَلَـٰكِنَّ ٱللَّهَ يَهْدِى …",
+     "difficulty": "medium",
+     "difficultyScore": 45,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 189,
+      "surahName": "سورة آل عمران",
+      "page": 75,
+      "line": 5
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 195,
+      "surahName": "سورة آل عمران",
+      "page": 76,
+      "line": 5
+     },
+     "textLines": 16,
+     "opening": "وَلِلَّهِ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۗ وَٱللَّهُ عَلَىٰ …",
+     "difficulty": "hard",
+     "difficultyScore": 77,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 25,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (4 مواضع)"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 10,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 130,
+      "surahName": "سورة البقرة",
+      "page": 20,
+      "line": 6
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 136,
+      "surahName": "سورة البقرة",
+      "page": 21,
+      "line": 5
+     },
+     "textLines": 15,
+     "opening": "وَمَن يَرْغَبُ عَن مِّلَّةِ إِبْرَٰهِـۧمَ إِلَّا مَن …",
+     "difficulty": "hard",
+     "difficultyScore": 78,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 283,
+      "surahName": "سورة البقرة",
+      "page": 49,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 286,
+      "surahName": "سورة البقرة",
+      "page": 49,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ وَإِن كُنتُمْ عَلَىٰ سَفَرٍۢ وَلَمْ تَجِدُوا۟ …",
+     "difficulty": "easy",
+     "difficultyScore": 30,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 200,
+      "surahName": "سورة آل عمران",
+      "page": 76,
+      "line": 13
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 6,
+      "surahName": "سورة النساء",
+      "page": 77,
+      "line": 15
+     },
+     "textLines": 16,
+     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ …",
+     "difficulty": "hard",
+     "difficultyScore": 77,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 25,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (88 مواضع)"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 11,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 182,
+      "surahName": "سورة البقرة",
+      "page": 28,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 186,
+      "surahName": "سورة البقرة",
+      "page": 28,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "فَمَنْ خَافَ مِن مُّوصٍۢ جَنَفًا أَوْ إِثْمًۭا …",
+     "difficulty": "medium",
+     "difficultyScore": 58,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 277,
+      "surahName": "سورة البقرة",
+      "page": 47,
+      "line": 7
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 282,
+      "surahName": "سورة البقرة",
+      "page": 48,
+      "line": 15
+     },
+     "textLines": 24,
+     "opening": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَأَقَامُوا۟ ٱلصَّلَوٰةَ …",
+     "difficulty": "hard",
+     "difficultyScore": 77,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 25,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (16 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 114,
+      "surahName": "سورة النساء",
+      "page": 97,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 121,
+      "surahName": "سورة النساء",
+      "page": 97,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ لَّا خَيْرَ فِى كَثِيرٍۢ مِّن نَّجْوَىٰهُمْ …",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 12,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 163,
+      "surahName": "سورة البقرة",
+      "page": 24,
+      "line": 15
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 169,
+      "surahName": "سورة البقرة",
+      "page": 25,
+      "line": 15
+     },
+     "textLines": 16,
+     "opening": "وَإِلَـٰهُكُمْ إِلَـٰهٌۭ وَٰحِدٌۭ ۖ لَّآ إِلَـٰهَ إِلَّا …",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 234,
+      "surahName": "سورة البقرة",
+      "page": 38,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 237,
+      "surahName": "سورة البقرة",
+      "page": 38,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَٱلَّذِينَ يُتَوَفَّوْنَ مِنكُمْ وَيَذَرُونَ أَزْوَٰجًۭا يَتَرَبَّصْنَ بِأَنفُسِهِنَّ …",
+     "difficulty": "hard",
+     "difficultyScore": 60,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 8,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 45,
+      "surahName": "سورة النساء",
+      "page": 86,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 51,
+      "surahName": "سورة النساء",
+      "page": 86,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَٱللَّهُ أَعْلَمُ بِأَعْدَآئِكُمْ ۚ وَكَفَىٰ بِٱللَّهِ وَلِيًّۭا …",
+     "difficulty": "medium",
+     "difficultyScore": 56,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 13,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 113,
+      "surahName": "سورة البقرة",
+      "page": 18,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 119,
+      "surahName": "سورة البقرة",
+      "page": 18,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَقَالَتِ ٱلْيَهُودُ لَيْسَتِ ٱلنَّصَـٰرَىٰ عَلَىٰ شَىْءٍۢ وَقَالَتِ …",
+     "difficulty": "hard",
+     "difficultyScore": 64,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 4,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 59,
+      "surahName": "سورة آل عمران",
+      "page": 57,
+      "line": 10
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 66,
+      "surahName": "سورة آل عمران",
+      "page": 58,
+      "line": 10
+     },
+     "textLines": 16,
+     "opening": "إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَ …",
+     "difficulty": "hard",
+     "difficultyScore": 72,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 20,
+      "surahName": "سورة النساء",
+      "page": 81,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 23,
+      "surahName": "سورة النساء",
+      "page": 81,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِنْ أَرَدتُّمُ ٱسْتِبْدَالَ زَوْجٍۢ مَّكَانَ زَوْجٍۢ وَءَاتَيْتُمْ …",
+     "difficulty": "medium",
+     "difficultyScore": 49,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 14,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 220,
+      "surahName": "سورة البقرة",
+      "page": 35,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 224,
+      "surahName": "سورة البقرة",
+      "page": 35,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ ۗ وَيَسْـَٔلُونَكَ عَنِ ٱلْيَتَـٰمَىٰ …",
+     "difficulty": "medium",
+     "difficultyScore": 53,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 35,
+      "surahName": "سورة آل عمران",
+      "page": 54,
+      "line": 8
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 41,
+      "surahName": "سورة آل عمران",
+      "page": 55,
+      "line": 8
+     },
+     "textLines": 16,
+     "opening": "إِذْ قَالَتِ ٱمْرَأَتُ عِمْرَٰنَ رَبِّ إِنِّى نَذَرْتُ …",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 95,
+      "surahName": "سورة النساء",
+      "page": 94,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 101,
+      "surahName": "سورة النساء",
+      "page": 94,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "لَّا يَسْتَوِى ٱلْقَـٰعِدُونَ مِنَ ٱلْمُؤْمِنِينَ غَيْرُ أُو۟لِى …",
+     "difficulty": "hard",
+     "difficultyScore": 63,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 15,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 102,
+      "surahName": "سورة البقرة",
+      "page": 16,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 105,
+      "surahName": "سورة البقرة",
+      "page": 16,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَـٰطِينُ عَلَىٰ مُلْكِ سُلَيْمَـٰنَ …",
+     "difficulty": "medium",
+     "difficultyScore": 58,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 80,
+      "surahName": "سورة آل عمران",
+      "page": 60,
+      "line": 7
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 86,
+      "surahName": "سورة آل عمران",
+      "page": 61,
+      "line": 8
+     },
+     "textLines": 17,
+     "opening": "وَلَا يَأْمُرَكُمْ أَن تَتَّخِذُوا۟ ٱلْمَلَـٰٓئِكَةَ وَٱلنَّبِيِّـۧنَ أَرْبَابًا …",
+     "difficulty": "hard",
+     "difficultyScore": 76,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 141,
+      "surahName": "سورة النساء",
+      "page": 101,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 147,
+      "surahName": "سورة النساء",
+      "page": 101,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "ٱلَّذِينَ يَتَرَبَّصُونَ بِكُمْ فَإِن كَانَ لَكُمْ فَتْحٌۭ …",
+     "difficulty": "medium",
+     "difficultyScore": 52,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 16,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 1,
+      "ayah": 4,
+      "surahName": "سورة الفاتحة",
+      "page": 1,
+      "line": 4
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 8,
+      "surahName": "سورة البقرة",
+      "page": 3,
+      "line": 4
+     },
+     "textLines": 15,
+     "opening": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+     "difficulty": "hard",
+     "difficultyScore": 66,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 221,
+      "surahName": "سورة البقرة",
+      "page": 35,
+      "line": 4
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 227,
+      "surahName": "سورة البقرة",
+      "page": 36,
+      "line": 4
+     },
+     "textLines": 16,
+     "opening": "وَلَا تَنكِحُوا۟ ٱلْمُشْرِكَـٰتِ حَتَّىٰ يُؤْمِنَّ ۚ وَلَأَمَةٌۭ …",
+     "difficulty": "hard",
+     "difficultyScore": 72,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 181,
+      "surahName": "سورة آل عمران",
+      "page": 74,
+      "line": 1
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 186,
+      "surahName": "سورة آل عمران",
+      "page": 74,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "لَّقَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّذِينَ قَالُوٓا۟ إِنَّ …",
+     "difficulty": "medium",
+     "difficultyScore": 48,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 17,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 89,
+      "surahName": "سورة البقرة",
+      "page": 14,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 93,
+      "surahName": "سورة البقرة",
+      "page": 14,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَلَمَّا جَآءَهُمْ كِتَـٰبٌۭ مِّنْ عِندِ ٱللَّهِ مُصَدِّقٌۭ …",
+     "difficulty": "medium",
+     "difficultyScore": 59,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 3,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 131,
+      "surahName": "سورة آل عمران",
+      "page": 66,
+      "line": 14
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 140,
+      "surahName": "سورة آل عمران",
+      "page": 67,
+      "line": 15
+     },
+     "textLines": 17,
+     "opening": "وَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِىٓ أُعِدَّتْ لِلْكَـٰفِرِينَ",
+     "difficulty": "hard",
+     "difficultyScore": 74,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 52,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 34,
+      "surahName": "سورة النساء",
+      "page": 84,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 37,
+      "surahName": "سورة النساء",
+      "page": 84,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "ٱلرِّجَالُ قَوَّٰمُونَ عَلَى ٱلنِّسَآءِ بِمَا فَضَّلَ ٱللَّهُ …",
+     "difficulty": "medium",
+     "difficultyScore": 52,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 18,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 135,
+      "surahName": "سورة البقرة",
+      "page": 21,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 141,
+      "surahName": "سورة البقرة",
+      "page": 21,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَقَالُوا۟ كُونُوا۟ هُودًا أَوْ نَصَـٰرَىٰ تَهْتَدُوا۟ ۗ …",
+     "difficulty": "hard",
+     "difficultyScore": 62,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 26,
+      "surahName": "سورة آل عمران",
+      "page": 53,
+      "line": 6
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 32,
+      "surahName": "سورة آل عمران",
+      "page": 54,
+      "line": 6
+     },
+     "textLines": 16,
+     "opening": "قُلِ ٱللَّهُمَّ مَـٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن …",
+     "difficulty": "medium",
+     "difficultyScore": 46,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -14
+     },
+     "notes": [
+      "موضع مشهور",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 79,
+      "surahName": "سورة النساء",
+      "page": 90,
+      "line": 14
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 85,
+      "surahName": "سورة النساء",
+      "page": 91,
+      "line": 14
+     },
+     "textLines": 16,
+     "opening": "مَّآ أَصَابَكَ مِنْ حَسَنَةٍۢ فَمِنَ ٱللَّهِ ۖ …",
+     "difficulty": "hard",
+     "difficultyScore": 78,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 19,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 30,
+      "surahName": "سورة البقرة",
+      "page": 6,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 37,
+      "surahName": "سورة البقرة",
+      "page": 6,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِذْ قَالَ رَبُّكَ لِلْمَلَـٰٓئِكَةِ إِنِّى جَاعِلٌۭ فِى …",
+     "difficulty": "hard",
+     "difficultyScore": 74,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 25,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 117,
+      "surahName": "سورة آل عمران",
+      "page": 65,
+      "line": 3
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 123,
+      "surahName": "سورة آل عمران",
+      "page": 66,
+      "line": 3
+     },
+     "textLines": 16,
+     "opening": "مَثَلُ مَا يُنفِقُونَ فِى هَـٰذِهِ ٱلْحَيَوٰةِ ٱلدُّنْيَا …",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 24,
+      "surahName": "سورة النساء",
+      "page": 82,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 26,
+      "surahName": "سورة النساء",
+      "page": 82,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ وَٱلْمُحْصَنَـٰتُ مِنَ ٱلنِّسَآءِ إِلَّا مَا مَلَكَتْ …",
+     "difficulty": "medium",
+     "difficultyScore": 43,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 20,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 42,
+      "surahName": "سورة البقرة",
+      "page": 7,
+      "line": 7
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 52,
+      "surahName": "سورة البقرة",
+      "page": 8,
+      "line": 6
+     },
+     "textLines": 15,
+     "opening": "وَلَا تَلْبِسُوا۟ ٱلْحَقَّ بِٱلْبَـٰطِلِ وَتَكْتُمُوا۟ ٱلْحَقَّ وَأَنتُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 67,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 249,
+      "surahName": "سورة البقرة",
+      "page": 41,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 252,
+      "surahName": "سورة البقرة",
+      "page": 41,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "فَلَمَّا فَصَلَ طَالُوتُ بِٱلْجُنُودِ قَالَ إِنَّ ٱللَّهَ …",
+     "difficulty": "medium",
+     "difficultyScore": 50,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 163,
+      "surahName": "سورة آل عمران",
+      "page": 71,
+      "line": 10
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 170,
+      "surahName": "سورة آل عمران",
+      "page": 72,
+      "line": 10
+     },
+     "textLines": 16,
+     "opening": "هُمْ دَرَجَـٰتٌ عِندَ ٱللَّهِ ۗ وَٱللَّهُ بَصِيرٌۢ …",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 21,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 124,
+      "surahName": "سورة البقرة",
+      "page": 19,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 130,
+      "surahName": "سورة البقرة",
+      "page": 20,
+      "line": 8
+     },
+     "textLines": 16,
+     "opening": "۞ وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِـۧمَ رَبُّهُۥ بِكَلِمَـٰتٍۢ فَأَتَمَّهُنَّ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 253,
+      "surahName": "سورة البقرة",
+      "page": 42,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 256,
+      "surahName": "سورة البقرة",
+      "page": 42,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ تِلْكَ ٱلرُّسُلُ فَضَّلْنَا بَعْضَهُمْ عَلَىٰ بَعْضٍۢ …",
+     "difficulty": "medium",
+     "difficultyScore": 42,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 127,
+      "surahName": "سورة النساء",
+      "page": 98,
+      "line": 11
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 131,
+      "surahName": "سورة النساء",
+      "page": 99,
+      "line": 12
+     },
+     "textLines": 17,
+     "opening": "وَيَسْتَفْتُونَكَ فِى ٱلنِّسَآءِ ۖ قُلِ ٱللَّهُ يُفْتِيكُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 72,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 22,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 199,
+      "surahName": "سورة البقرة",
+      "page": 31,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 206,
+      "surahName": "سورة البقرة",
+      "page": 32,
+      "line": 9
+     },
+     "textLines": 17,
+     "opening": "ثُمَّ أَفِيضُوا۟ مِنْ حَيْثُ أَفَاضَ ٱلنَّاسُ وَٱسْتَغْفِرُوا۟ …",
+     "difficulty": "hard",
+     "difficultyScore": 73,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 263,
+      "surahName": "سورة البقرة",
+      "page": 44,
+      "line": 10
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 267,
+      "surahName": "سورة البقرة",
+      "page": 45,
+      "line": 12
+     },
+     "textLines": 18,
+     "opening": "۞ قَوْلٌۭ مَّعْرُوفٌۭ وَمَغْفِرَةٌ خَيْرٌۭ مِّن صَدَقَةٍۢ …",
+     "difficulty": "medium",
+     "difficultyScore": 58,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 128,
+      "surahName": "سورة النساء",
+      "page": 99,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 134,
+      "surahName": "سورة النساء",
+      "page": 99,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِنِ ٱمْرَأَةٌ خَافَتْ مِنۢ بَعْلِهَا نُشُوزًا أَوْ …",
+     "difficulty": "medium",
+     "difficultyScore": 55,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 23,
+   "difficultyTotal": 187,
+   "difficultyAvg": 62.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 166,
+      "surahName": "سورة البقرة",
+      "page": 25,
+      "line": 9
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 173,
+      "surahName": "سورة البقرة",
+      "page": 26,
+      "line": 9
+     },
+     "textLines": 16,
+     "opening": "إِذْ تَبَرَّأَ ٱلَّذِينَ ٱتُّبِعُوا۟ مِنَ ٱلَّذِينَ ٱتَّبَعُوا۟ …",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 238,
+      "surahName": "سورة البقرة",
+      "page": 39,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 245,
+      "surahName": "سورة البقرة",
+      "page": 39,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "حَـٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ …",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 172,
+      "surahName": "سورة آل عمران",
+      "page": 72,
+      "line": 12
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 179,
+      "surahName": "سورة آل عمران",
+      "page": 73,
+      "line": 12
+     },
+     "textLines": 16,
+     "opening": "ٱلَّذِينَ ٱسْتَجَابُوا۟ لِلَّهِ وَٱلرَّسُولِ مِنۢ بَعْدِ مَآ …",
+     "difficulty": "hard",
+     "difficultyScore": 67,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 24,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 185,
+      "surahName": "سورة البقرة",
+      "page": 28,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 187,
+      "surahName": "سورة البقرة",
+      "page": 29,
+      "line": 8
+     },
+     "textLines": 16,
+     "opening": "شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْءَانُ هُدًۭى …",
+     "difficulty": "hard",
+     "difficultyScore": 75,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 38,
+      "surahName": "سورة آل عمران",
+      "page": 55,
+      "line": 1
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 45,
+      "surahName": "سورة آل عمران",
+      "page": 55,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "هُنَالِكَ دَعَا زَكَرِيَّا رَبَّهُۥ ۖ قَالَ رَبِّ …",
+     "difficulty": "medium",
+     "difficultyScore": 52,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 106,
+      "surahName": "سورة النساء",
+      "page": 96,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 113,
+      "surahName": "سورة النساء",
+      "page": 96,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَٱسْتَغْفِرِ ٱللَّهَ ۖ إِنَّ ٱللَّهَ كَانَ غَفُورًۭا …",
+     "difficulty": "medium",
+     "difficultyScore": 59,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 25,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 154,
+      "surahName": "سورة البقرة",
+      "page": 24,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 163,
+      "surahName": "سورة البقرة",
+      "page": 24,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَلَا تَقُولُوا۟ لِمَن يُقْتَلُ فِى سَبِيلِ ٱللَّهِ …",
+     "difficulty": "hard",
+     "difficultyScore": 63,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 2,
+      "ayah": 266,
+      "surahName": "سورة البقرة",
+      "page": 45,
+      "line": 4
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 271,
+      "surahName": "سورة البقرة",
+      "page": 46,
+      "line": 5
+     },
+     "textLines": 17,
+     "opening": "أَيَوَدُّ أَحَدُكُمْ أَن تَكُونَ لَهُۥ جَنَّةٌۭ مِّن …",
+     "difficulty": "medium",
+     "difficultyScore": 52,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 3,
+      "ayah": 152,
+      "surahName": "سورة آل عمران",
+      "page": 69,
+      "line": 6
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 154,
+      "surahName": "سورة آل عمران",
+      "page": 70,
+      "line": 8
+     },
+     "textLines": 18,
+     "opening": "وَلَقَدْ صَدَقَكُمُ ٱللَّهُ وَعْدَهُۥٓ إِذْ تَحُسُّونَهُم بِإِذْنِهِۦ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 26,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 195,
+      "surahName": "سورة البقرة",
+      "page": 30,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 198,
+      "surahName": "سورة البقرة",
+      "page": 31,
+      "line": 8
+     },
+     "textLines": 16,
+     "opening": "وَأَنفِقُوا۟ فِى سَبِيلِ ٱللَّهِ وَلَا تُلْقُوا۟ بِأَيْدِيكُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 73,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 48,
+      "surahName": "سورة آل عمران",
+      "page": 56,
+      "line": 4
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 55,
+      "surahName": "سورة آل عمران",
+      "page": 57,
+      "line": 6
+     },
+     "textLines": 18,
+     "opening": "وَيُعَلِّمُهُ ٱلْكِتَـٰبَ وَٱلْحِكْمَةَ وَٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 10,
+      "surahName": "سورة النساء",
+      "page": 78,
+      "line": 6
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 12,
+      "surahName": "سورة النساء",
+      "page": 79,
+      "line": 11
+     },
+     "textLines": 21,
+     "opening": "إِنَّ ٱلَّذِينَ يَأْكُلُونَ أَمْوَٰلَ ٱلْيَتَـٰمَىٰ ظُلْمًا إِنَّمَا …",
+     "difficulty": "medium",
+     "difficultyScore": 42,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 9,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 27,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 77,
+      "surahName": "سورة البقرة",
+      "page": 12,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 83,
+      "surahName": "سورة البقرة",
+      "page": 12,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "أَوَلَا يَعْلَمُونَ أَنَّ ٱللَّهَ يَعْلَمُ مَا يُسِرُّونَ …",
+     "difficulty": "medium",
+     "difficultyScore": 55,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 113,
+      "surahName": "سورة آل عمران",
+      "page": 64,
+      "line": 10
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 119,
+      "surahName": "سورة آل عمران",
+      "page": 65,
+      "line": 12
+     },
+     "textLines": 18,
+     "opening": "۞ لَيْسُوا۟ سَوَآءًۭ ۗ مِّنْ أَهْلِ ٱلْكِتَـٰبِ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 66,
+      "surahName": "سورة النساء",
+      "page": 89,
+      "line": 1
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 74,
+      "surahName": "سورة النساء",
+      "page": 89,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَلَوْ أَنَّا كَتَبْنَا عَلَيْهِمْ أَنِ ٱقْتُلُوٓا۟ أَنفُسَكُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 60,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 28,
+   "difficultyTotal": 185,
+   "difficultyAvg": 61.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 66,
+      "surahName": "سورة البقرة",
+      "page": 10,
+      "line": 8
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 74,
+      "surahName": "سورة البقرة",
+      "page": 11,
+      "line": 11
+     },
+     "textLines": 19,
+     "opening": "فَجَعَلْنَـٰهَا نَكَـٰلًۭا لِّمَا بَيْنَ يَدَيْهَا وَمَا خَلْفَهَا …",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 133,
+      "surahName": "سورة آل عمران",
+      "page": 67,
+      "line": 1
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 140,
+      "surahName": "سورة آل عمران",
+      "page": 67,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ وَسَارِعُوٓا۟ إِلَىٰ مَغْفِرَةٍۢ مِّن رَّبِّكُمْ وَجَنَّةٍ …",
+     "difficulty": "medium",
+     "difficultyScore": 50,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 52,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 55,
+      "surahName": "سورة النساء",
+      "page": 87,
+      "line": 5
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 61,
+      "surahName": "سورة النساء",
+      "page": 88,
+      "line": 6
+     },
+     "textLines": 17,
+     "opening": "فَمِنْهُم مَّنْ ءَامَنَ بِهِۦ وَمِنْهُم مَّن صَدَّ …",
+     "difficulty": "hard",
+     "difficultyScore": 65,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 29,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 49,
+      "surahName": "سورة البقرة",
+      "page": 8,
+      "line": 1
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 57,
+      "surahName": "سورة البقرة",
+      "page": 8,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَإِذْ نَجَّيْنَـٰكُم مِّنْ ءَالِ فِرْعَوْنَ يَسُومُونَكُمْ سُوٓءَ …",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 19,
+      "surahName": "سورة آل عمران",
+      "page": 52,
+      "line": 5
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 25,
+      "surahName": "سورة آل عمران",
+      "page": 53,
+      "line": 6
+     },
+     "textLines": 17,
+     "opening": "إِنَّ ٱلدِّينَ عِندَ ٱللَّهِ ٱلْإِسْلَـٰمُ ۗ وَمَا …",
+     "difficulty": "hard",
+     "difficultyScore": 65,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 39,
+      "surahName": "سورة النساء",
+      "page": 85,
+      "line": 3
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 46,
+      "surahName": "سورة النساء",
+      "page": 86,
+      "line": 6
+     },
+     "textLines": 19,
+     "opening": "وَمَاذَا عَلَيْهِمْ لَوْ ءَامَنُوا۟ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ …",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 30,
+   "difficultyTotal": 186,
+   "difficultyAvg": 62.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 2,
+      "ayah": 92,
+      "surahName": "سورة البقرة",
+      "page": 14,
+      "line": 10
+     },
+     "end": {
+      "surah": 2,
+      "ayah": 98,
+      "surahName": "سورة البقرة",
+      "page": 15,
+      "line": 10
+     },
+     "textLines": 16,
+     "opening": "۞ وَلَقَدْ جَآءَكُم مُّوسَىٰ بِٱلْبَيِّنَـٰتِ ثُمَّ ٱتَّخَذْتُمُ …",
+     "difficulty": "hard",
+     "difficultyScore": 68,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 2,
+      "surahLength": 14,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 3,
+      "ayah": 92,
+      "surahName": "سورة آل عمران",
+      "page": 62,
+      "line": 1
+     },
+     "end": {
+      "surah": 3,
+      "ayah": 100,
+      "surahName": "سورة آل عمران",
+      "page": 62,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ …",
+     "difficulty": "hard",
+     "difficultyScore": 61,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 4,
+      "ayah": 16,
+      "surahName": "سورة النساء",
+      "page": 80,
+      "line": 4
+     },
+     "end": {
+      "surah": 4,
+      "ayah": 21,
+      "surahName": "سورة النساء",
+      "page": 81,
+      "line": 5
+     },
+     "textLines": 17,
+     "opening": "وَٱلَّذَانِ يَأْتِيَـٰنِهَا مِنكُمْ فَـَٔاذُوهُمَا ۖ فَإِن تَابَا …",
+     "difficulty": "medium",
+     "difficultyScore": 57,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 14,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  }
+ ]
+}

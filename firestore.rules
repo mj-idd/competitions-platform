@@ -1,0 +1,89 @@
+rules_version = '2';
+// قواعد أمان «منصة المسابقات»
+// - المتسابق (دخول مجهول) لا يقرأ النماذج ولا النتائج ولا ترتيب النماذج خلف البطاقات؛ يرى أرقام البطاقات فقط.
+// - لا يرصد إلا محكّم مسجّل، ولا يعدّل محكّم رصدًا أرسله نهائيًّا؛ ذلك للإدارة.
+// - إدارة البنين لا ترى نتائج البنات، والعكس؛ والإدارة العليا ترى القسمين.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function staffPath() { return /databases/$(db)/documents/staff/$(request.auth.uid); }
+    function isStaff() { return signed() && exists(staffPath()); }
+    function role() { return get(staffPath()).data.role; }
+    function sec() { return get(staffPath()).data.section; }
+    function isAdmin() { return isStaff() && role() == 'admin'; }
+    function isSuper() { return isAdmin() && sec() == 'all'; }
+    function inSection(s) { return isStaff() && (sec() == 'all' || sec() == s); }
+    function adminOf(s) { return isAdmin() && (sec() == 'all' || sec() == s); }
+    function setupDone() { return exists(/databases/$(db)/documents/meta/setup); }
+
+    match /meta/setup {
+      allow read: if true;
+      allow create: if signed() && !setupDone()
+        && getAfter(staffPath()).data.role == 'admin' && getAfter(staffPath()).data.section == 'all';
+    }
+
+    match /staff/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSuper()
+        || (isAdmin() && request.resource.data.role == 'judge' && request.resource.data.section == sec())
+        || (request.auth.uid == uid && !setupDone() && existsAfter(/databases/$(db)/documents/meta/setup)
+            && request.resource.data.role == 'admin' && request.resource.data.section == 'all');
+      allow update: if isSuper();
+      allow delete: if isSuper() || (isAdmin() && resource.data.role == 'judge' && resource.data.section == sec());
+    }
+
+    match /settings/{id} {
+      allow read: if signed();
+      allow write: if isSuper();
+    }
+
+    match /forms/{pathId} {
+      allow read: if isStaff();
+      allow write: if isSuper();
+    }
+
+    // البطاقات المستخدمة: يضيف المتسابق بطاقته فقط (زيادة واحدة دون حذف)، والإدارة تعيد التهيئة
+    match /usage/{key} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.cards.size() == 1;
+      allow update: if (signed() && request.resource.data.cards.size() == resource.data.cards.size() + 1
+                        && request.resource.data.cards.hasAll(resource.data.cards))
+                    || adminOf(resource.data.section);
+      allow delete: if adminOf(resource.data.section);
+    }
+
+    // ترتيب النماذج خلف البطاقات (سرّي)
+    match /usagePrivate/{key} {
+      allow read, create: if isStaff();
+      allow update, delete: if isAdmin();
+    }
+
+    match /sessions/{sid} {
+      allow read: if signed();
+      allow create: if isStaff() && inSection(request.resource.data.section);
+      allow update: if isStaff() && inSection(resource.data.section);
+
+      match /entries/{eid} {
+        allow read: if signed();
+        allow create: if signed() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.status == 'chosen'
+          && get(/databases/$(db)/documents/sessions/$(sid)).data.status == 'open';
+        allow update: if isStaff();
+      }
+    }
+
+    match /results/{rid} {
+      allow read: if isStaff() && (resource == null || inSection(resource.data.section));
+      allow create: if isStaff() && inSection(request.resource.data.section);
+      allow update: if isStaff() && inSection(resource.data.section) && (resource.data.locked != true || isAdmin());
+      allow delete: if isSuper();
+
+      match /scores/{uid} {
+        allow read: if isStaff();
+        allow create, update: if (request.auth.uid == uid && isStaff()
+                                   && (resource == null || resource.data.submitted != true))
+                              || isAdmin();
+      }
+    }
+  }
+}
