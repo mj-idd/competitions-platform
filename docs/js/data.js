@@ -20,14 +20,25 @@ export function mergeSettings(s) {
     questions,
     linesPerQuestion: s.linesPerQuestion ?? CFG.linesPerQuestion,
     difficultyTargets: { ...CFG.difficultyTargets, ...(s.difficultyTargets || {}) },
-    timerSeconds: s.timerSeconds ?? SCORING.timerSeconds,
+    // درجات المجالات لكل فرع: من الخطة، وتعدّلها الإدارة العليا من الإعدادات
+    fields: Object.fromEntries(CFG.branches.map(b => [b.id, { ...b.scores, ...(s.fields?.[b.id] || {}) }])),
     scoring: {
       ...SCORING,
-      markValues: { ...SCORING.markValues, ...(s.scoring?.markValues || {}) },
-      perQuestion: SCORING.perQuestion.map(p => ({ ...p, max: s.scoring?.max?.[p.id] ?? p.max })),
       noAnswerZeroesQuestion: s.scoring?.noAnswerZeroesQuestion ?? SCORING.noAnswerZeroesQuestion,
     },
   };
+}
+// درجات الفرع ووصف أسئلته الإضافية (الدراية أو التفسير)
+export function scoringFor(settings, branchId) {
+  const b = branchOf(branchId);
+  return { F: settings.fields[branchId] || b.scores, X: b.extra || null };
+}
+// الحقول المرصودة في نتيجة محفوظة (النتائج القديمة: الحفظ والتجويد والتلاوة)
+export function resultFields(r) {
+  if (r && r.fields) return Object.keys(r.fields).filter(k => r.fields[k] != null);
+  const b = r && branchOf(r.branch);
+  if (r && r.final && r.final.parts) return Object.keys(r.final.parts);
+  return b ? Object.keys(b.scores) : [];
 }
 
 export const branchOf = id => CFG.branches.find(b => b.id === id);
@@ -50,6 +61,17 @@ export async function getForms(pathId) {
   return formsCache.get(pathId);
 }
 export function clearFormsCache() { formsCache.clear(); }
+
+// شرط العمر (خطة المسابقة): تاريخ الميلاد الهجري لا يسبق التاريخ المحدد للفرع
+export const hijriCmp = (a, b) => (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]);
+export function checkAge(branchId, birth) {
+  const b = branchOf(branchId);
+  if (!b || !b.birthNotBefore) return { ok: true };
+  const ok = hijriCmp(birth, b.birthNotBefore) >= 0;
+  return { ok, maxAge: b.maxAge, cutoff: b.birthNotBefore };
+}
+export const KS = 'king-salman';
+export const isKS = id => (id || KS) === KS;
 
 export const usageKey = (comp, assoc, section, pathId) => `${comp}_${encodeURIComponent(assoc).replace(/%/g, '')}_${section}_${pathId}`;
 

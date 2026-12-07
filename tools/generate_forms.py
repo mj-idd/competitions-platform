@@ -7,8 +7,8 @@
 
 القواعد المطبّقة:
   1) كل سؤال يبدأ ببداية آية داخل حدود المسار.
-  2) مقدار القراءة: يُعدّ (linesPerQuestion) سطرًا من أسطر النص في مصحف المدينة ابتداءً من سطر آية السؤال
-     (أسطر أسماء السور والبسملة لا تُعدّ)، ثم تمتدّ القراءة إلى تمام الآية التي ينتهي بها السطر الأخير.
+  2) مقدار القراءة لا يتجاوز (linesPerQuestion) سطرًا من أسطر النص في مصحف المدينة ابتداءً من سطر آية السؤال
+     (أسطر أسماء السور والبسملة لا تُعدّ)، وينتهي بتمام آخر آية تتمّ داخل هذه الأسطر؛ ولا يقل عن عشرة أسطر.
      ولا يُقبل سؤال تتجاوز نهايته حدود المسار.
   3) لا تتكرر آية افتتاحية في أكثر من نموذج داخل المسار، ولا تتداخل مواضع أسئلة النموذج الواحد.
   4) يُقسَم المسار إلى مقاطع متتالية بعدد أسئلة النموذج، ويُؤخذ من كل مقطع سؤال واحد لكل نموذج،
@@ -101,15 +101,105 @@ def difficulty(v, sim, surah_pages, ayat):
                 factors=dict(position=round(ps), similarity=round(ms), surahLength=ls, rarity=rr),
                 notes=notes)
 
+# ---------------------------------------------------------------- أسئلة الدراية (الفرع الأول) وأسئلة التفسير (الفرع الثاني)
+SRC = os.path.join(ROOT, 'tools', 'src')
+EXTRA = {}
+
+def arnum(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+def build_dirayah(F, per_form=10, durrah_share=3):
+    """
+    أسئلة الدراية من المراجع المعتمدة في الخطة: متن الشاطبية (أبواب الأصول والفرش) ومتن الدرة المضية.
+    السؤال: يُلقى صدر البيت فيُكمله المتسابق ويبيّن معناه وما تضمّنه من مسائل القراءات.
+    تؤخذ الأبيات متباعدة على امتداد المتن كله، ولا يتكرر بيت في نموذجين.
+    """
+    shat = []
+    for ln in open(os.path.join(SRC, 'shatibiyyah.txt'), encoding='utf-8'):
+        if ln.startswith('#'): continue
+        n, ch, a, b = ln.rstrip('\n').split('|')
+        n, ch = int(n), int(ch)
+        if 2 <= ch <= 76:                    # الأصول والفرش (دون المقدمة وباب التكبير والمخارج والخاتمة)
+            shat.append({'n': n, 'chapter': ch, 'sadr': a.strip(), 'ajuz': b.strip()})
+    dur = []
+    for ln in open(os.path.join(SRC, 'durrah.txt'), encoding='utf-8'):
+        if ln.startswith('#') or not ln.strip(): continue
+        n, pg, t = ln.rstrip('\n').split('|')
+        a, b = [x.strip() for x in t.split('...')]
+        dur.append({'n': int(n), 'page': int(pg), 'sadr': a, 'ajuz': b})
+    ns, nd = per_form - durrah_share, durrah_share
+    def spread(lst, k):
+        step = len(lst) / k
+        return [lst[int(i * step + step / 2)] for i in range(k)]
+    S = spread(shat, F * ns); D = spread(dur, F * nd)
+    out = []
+    for f in range(F):
+        items = []
+        for k in range(ns):
+            b = S[f + k * F]
+            items.append({'source': 'shatibiyyah', 'sourceName': 'متن الشاطبية', 'bayt': b['n'], 'chapter': b['chapter'],
+                          'prompt': b['sadr'], 'answer': f"{b['sadr']} ... {b['ajuz']}",
+                          'ref': f"متن الشاطبية، البيت {arnum(b['n'])}", 'url': 'https://shamela.ws/book/7754'})
+        for k in range(nd):
+            b = D[f + k * F]
+            items.append({'source': 'durrah', 'sourceName': 'متن الدرة المضية', 'bayt': b['n'],
+                          'prompt': b['sadr'], 'answer': f"{b['sadr']} ... {b['ajuz']}",
+                          'ref': f"متن الدرة المضية، البيت {arnum(b['n'])}", 'url': f"https://shamela.ws/book/7749/{b['page']}"})
+        for i, it in enumerate(items): it['n'] = i + 1
+        out.append({'type': 'dirayah', 'name': 'أسئلة الدراية', 'instruction': 'يُلقى صدر البيت، فيُكمله المتسابق ويبيّن معناه وما تضمّنه من مسائل القراءات.', 'items': items})
+    return out
+
+def build_tafsir(F, verses, surahs, per_form=10):
+    """
+    أسئلة تفسير المفردات (الفرع الثاني): كلمة غريبة في آية بعينها، موزّعة على القرآن كله، لا تتكرر.
+    المرجع المعتمد في الخطة: «المُيسَّر في غريب القرآن الكريم» (مجمع الملك فهد).
+    اختيار الكلمات ومعناها المساعد للمحكّم من بيانات «السراج في بيان غريب القرآن» للخضيري (tools/src/siraj-gharib.json)،
+    إلى أن تُضاف بيانات الميسَّر؛ ويُنبَّه المحكّم إلى أن العمدة في الحكم الميسَّر.
+    """
+    data = json.load(open(os.path.join(SRC, 'siraj-gharib.json'), encoding='utf-8'))
+    vidx = {(v['s'], v['a']): v for v in verses}
+    seen, cand = set(), []
+    for d in data:
+        try: s, a = int(d['surah_no']), int(d['ayah_no'])
+        except (TypeError, ValueError): continue
+        k = plain_words(d['kalima'])
+        if (s, a) not in vidx or not k or len(''.join(k)) < 4 or d.get('span', 1) not in (1, '1'): continue
+        key = ' '.join(k)
+        if key in seen: continue
+        seen.add(key)
+        cand.append({'surah': s, 'ayah': a, 'word': d['kalima'].strip(), 'meaning': d['tafsir'].strip()})
+    step = len(cand) / (F * per_form)
+    pick = [cand[int(i * step + step / 2)] for i in range(F * per_form)]
+    out = []
+    for f in range(F):
+        items = []
+        for k in range(per_form):
+            c = pick[f + k * F]
+            v = vidx[(c['surah'], c['ayah'])]
+            items.append({'n': k + 1, 'surah': c['surah'], 'ayah': c['ayah'], 'surahName': surahs[c['surah']]['name'], 'page': v['sp'],
+                          'word': c['word'], 'ayahText': v['text'],
+                          'prompt': f"ما معنى «{c['word']}» في قوله تعالى في {surahs[c['surah']]['name']} (الآية {arnum(c['ayah'])})؟",
+                          'helper': c['meaning'], 'helperSource': 'السراج في بيان غريب القرآن (للاستئناس)',
+                          'ref': 'المُيسَّر في غريب القرآن الكريم — مجمع الملك فهد'})
+        out.append({'type': 'tafsir', 'name': 'أسئلة تفسير المفردات', 'instruction': 'يُسأل المتسابق عن معنى الكلمة في موضعها، والمعتمد في الحكم كتاب «المُيسَّر في غريب القرآن الكريم».', 'items': items})
+    return out
+
 # ---------------------------------------------------------------- القراءة
+MIN_LINES = 10
+
 def reading_end(i, verses, line_verse_last, lines_n, path_end_i):
-    """يعيد فهرس آية النهاية أو None إن تجاوزت حدود المسار."""
+    """
+    نهاية القراءة: آخر آية تتمّ قبل نهاية السطر الخامس عشر أو عنده (لا يتجاوز السؤال 15 سطرًا).
+    يعيد فهرس آية النهاية، أو None إن لم يتحقق ذلك داخل حدود المسار أو قصرت القراءة عن MIN_LINES.
+    """
     v = verses[i]
-    last_line = v['si'] + lines_n - 1
-    if last_line >= len(line_verse_last):
+    limit = v['si'] + lines_n - 1
+    j = i
+    while j + 1 <= path_end_i and j + 1 < len(verses) and verses[j + 1]['ei'] <= limit:
+        j += 1
+    if verses[j]['ei'] > limit:            # آية البداية وحدها أطول من 15 سطرًا
         return None
-    j = line_verse_last[last_line]          # الآية التي تحتوي آخر كلمة في السطر الأخير
-    if j > path_end_i:
+    if verses[j]['ei'] - v['si'] + 1 < MIN_LINES:
         return None
     return j
 
@@ -148,6 +238,8 @@ def main():
     sim = build_similarity(verses)
 
     os.makedirs(os.path.join(DATA, 'forms'), exist_ok=True)
+    global EXTRA
+    EXTRA = {'dirayah': build_dirayah(cfg['formsPerPath']), 'tafsir': build_tafsir(cfg['formsPerPath'], verses, surahs)}
     summary = {}
     for br in cfg['branches']:
         Q = br['questions']
@@ -259,8 +351,18 @@ def main():
                         'factors': c['d']['factors'],
                         'notes': c['d']['notes'],
                     })
+                if br['id'] == 'b1':
+                    # لكل سؤال رواية مختلفة: خمس روايات لخمسة قرّاء مختلفين، تتناوب على النماذج
+                    R = cfg['riwayat']
+                    for qi, q in enumerate(qs):
+                        rw = R[(fi * Q + qi) % len(R)]
+                        gen = {'أبو عمرو': 'أبي عمرو', 'أبو جعفر': 'أبي جعفر'}.get(rw[1], rw[1])
+                        q['riwaya'] = {'rawi': rw[0], 'qari': rw[1], 'label': f'رواية {rw[0]} عن {gen}'}
                 sc = [q['difficultyScore'] for q in qs]
-                out_forms.append({'form': fi + 1, 'difficultyTotal': sum(sc), 'difficultyAvg': round(sum(sc) / len(sc), 1), 'questions': qs})
+                fo = {'form': fi + 1, 'difficultyTotal': sum(sc), 'difficultyAvg': round(sum(sc) / len(sc), 1), 'questions': qs}
+                if br.get('extra'):
+                    fo['extra'] = EXTRA[br['extra']['type']][fi]
+                out_forms.append(fo)
             doc = {
                 'path': path['id'], 'pathName': path['name'], 'pathLabel': path['label'],
                 'branch': br['id'], 'branchName': br['name'],

@@ -120,11 +120,13 @@ def main():
                     nl = i1 - i0 + 1
                     if nl != q['textLines']:
                         pe.append(f'{tag}: عدد الأسطر المخزّن {q["textLines"]} والمحسوب {nl}')
-                    if nl < N:
-                        pe.append(f'{tag}: الأسطر {nl} أقل من {N}')
-                    lastline_verse = line_last_verse[i0 + N - 1][0]
-                    if lastline_verse != en:
-                        pe.append(f'{tag}: النهاية لا تطابق تمام آية السطر {N}')
+                    if nl > N:
+                        pe.append(f'{tag}: الأسطر {nl} أكثر من {N}')
+                    if nl < 10:
+                        pe.append(f'{tag}: الأسطر {nl} أقل من 10')
+                    nxt = order[pos[en] + 1] if pos[en] + 1 < len(order) else None
+                    if nxt and pos[nxt] <= hi and VB[nxt][1][2] - i0 + 1 <= N:
+                        pe.append(f'{tag}: كان يمكن أن تتم آية أخرى داخل {N} سطرًا')
                     minl, maxl = min(minl, nl), max(maxl, nl)
                     openings[st].append(fm['form'])
                     if st in mism_verses or en in mism_verses:
@@ -134,6 +136,21 @@ def main():
                 for x, y in zip(spans, spans[1:]):
                     if y[0] <= x[1]:
                         pe.append(f'{x[2]} و{y[2]}: تداخل في المواضع')
+            # الروايات (الفرع الأول) والأسئلة الإضافية (الدراية/التفسير)
+            extra_keys = defaultdict(list)
+            for fm in f['forms']:
+                rw = [q.get('riwaya', {}).get('label') for q in fm['questions'] if q.get('riwaya')]
+                if rw and len(set(rw)) != len(rw):
+                    pe.append(f'النموذج {fm["form"]}: تكررت رواية')
+                if br.get('extra'):
+                    items = (fm.get('extra') or {}).get('items', [])
+                    if len(items) != br['extra']['count']:
+                        pe.append(f'النموذج {fm["form"]}: عدد أسئلة {br["extra"]["name"]} {len(items)}')
+                    for it in items:
+                        k = (it.get('source'), it.get('bayt')) if 'bayt' in it else (it['surah'], it['ayah'], it['word'])
+                        extra_keys[k].append(fm['form'])
+            for k, v in extra_keys.items():
+                if len(v) > 1: pe.append(f'سؤال {k} مكرر في النماذج {v}')
             dup = {k: v for k, v in openings.items() if len(v) > 1}
             for k, v in dup.items():
                 pe.append(f'الآية {k} افتتاحية في النماذج {v}')
@@ -164,13 +181,16 @@ def main():
     L.append('## ثالثًا: ما فُحص في كل سؤال\n')
     L.append('1. وجود آية البداية وآية النهاية، ووقوعهما داخل حدود المسار.')
     L.append('2. مطابقة صفحة البداية وسطرها، وصفحة النهاية وسطرها، للمصدر المرجعي المستقل.')
-    L.append(f'3. أن عدد أسطر القراءة لا يقل عن {N} سطرًا من أسطر النص (لا تُعدّ أسطر أسماء السور والبسملة)، وأن النهاية هي تمام الآية التي ينتهي بها السطر {N}.')
+    L.append(f'3. أن مقدار القراءة لا يتجاوز {N} سطرًا من أسطر النص (لا تُعدّ أسطر أسماء السور والبسملة) ولا يقل عن 10، وأن النهاية تمام آخر آية تتمّ داخل هذه الأسطر.')
     L.append('4. عدم تكرار الآية الافتتاحية في أكثر من نموذج داخل المسار.')
-    L.append('5. عدم تداخل مواضع أسئلة النموذج الواحد.\n')
+    L.append('5. عدم تداخل مواضع أسئلة النموذج الواحد.')
+    L.append('6. الفرع الأول: اختلاف رواية كل سؤال داخل النموذج، وعشرة أسئلة دراية لا يتكرر بيتها بين النماذج. الفرع الثاني: عشرة أسئلة تفسير مفردات لا تتكرر.\n')
     L.append('## رابعًا: المصادر\n')
     L.append('- تخطيط مصحف المدينة النبوية (604 صفحات، 15 سطرًا) ورسم صفحاته: مجمع الملك فهد لطباعة المصحف الشريف، الإصدار الثاني (QPC V2)، عبر بيانات Quran.com المنشورة في مستودع zonetecde/mushaf-layout.')
     L.append('- المصدر المرجعي للمطابقة: قاعدة بيانات المكتبة القرآنية الشاملة (QUL — qul.tarteel.ai) المبنية على بيانات المجمع، عبر مستودع manaf/KFGQPC-Madinah-Mushaf.')
-    L.append('- لم يُكتب أي نص قرآني من الذاكرة؛ نصوص بدايات الأسئلة منقولة آليًّا من ملفات المصدر.\n')
+    L.append('- أسئلة الدراية: متن الشاطبية (المكتبة الشاملة، الكتاب 7754، والنص من مستودع me7me7/Shatibiya المطابق له)، ومتن الدرة المضية (المكتبة الشاملة، الكتاب 7749) مع استبعاد الأبيات التي دخلها في المصدر كلام مُقحَم.')
+    L.append('- أسئلة التفسير: اختيار الكلمات والمعنى المساعد من «السراج في بيان غريب القرآن» للخضيري، والمعتمد في الحكم «المُيسَّر في غريب القرآن الكريم» (مجمع الملك فهد) بحسب الخطة.')
+    L.append('- لم يُكتب أي نص قرآني ولا بيت من الذاكرة؛ كل نص منقول آليًّا من ملفات المصدر.\n')
     if warnings:
         L.append('## ملاحظات\n')
         L.append(f'اختلف المصدران في سطر {len(warnings)} كلمات فقط من أصل {len(common)} كلمة، في ثلاث صفحات، وهو فرق في موضع انكسار السطر داخل آية واحدة، ولا يقع أيٌّ منها في آية بداية سؤال أو نهايته (فُحص ذلك آليًّا). وتعتمد المنصة في العرض المصدرَ الأول:\n')

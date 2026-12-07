@@ -39,6 +39,24 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // بيانات المتسابقين الكاملة (تاريخ الميلاد والجنسية والإقرارات): للإدارة والمحكّمين في القسم فقط
+    match /contestants/{id} {
+      allow read: if isStaff() && inSection(resource.data.section);
+      allow create: if adminOf(request.resource.data.section);
+      allow update, delete: if adminOf(resource.data.section);
+    }
+
+    // قائمة الأسماء التي يختار منها المتسابق اسمه (الاسم والجمعية والفرع فقط)
+    // يقيّد المتسابق اسمه مرة واحدة عند اختيار النموذج، والإدارة تتيحه من جديد
+    match /roster/{id} {
+      allow read: if signed();
+      allow create: if adminOf(request.resource.data.section);
+      allow delete: if adminOf(resource.data.section);
+      allow update: if adminOf(resource.data.section)
+        || (signed() && !('entryId' in resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['entryId', 'usedAt']));
+    }
+
     match /settings/{id} {
       allow read: if signed();
       allow write: if isSuper();

@@ -1,9 +1,9 @@
 // صفحة المحكّم: الدخول باسم المستخدم ← اختيار المسابقة والجلسة ← استلام اختيار المتسابق لحظيًّا ← الأسئلة سؤالًا سؤالًا ← الإرسال النهائي
 import { store, MODE } from './store.js';
-import { cfg, getSettings, getForms, pathOf, pathFull, sectionName, usageKey, listCompetitions, compName } from './data.js';
-import { $, $$, esc, ar, fmt, toast, confirmBox, levelPill, fmtClock, toggleFullscreen, randomCode, shuffle, timeAr } from './ui.js';
+import { cfg, getSettings, getForms, pathOf, pathFull, sectionName, usageKey, listCompetitions, compName, scoringFor, branchOf, isKS } from './data.js';
+import { $, $$, esc, ar, fmt, toast, confirmBox, levelPill, toggleFullscreen, randomCode, shuffle, timeAr } from './ui.js';
 import { mountMushaf, renderOpening, prefetch } from './mushaf.js';
-import { emptyScore, compute, average } from './scoring.js';
+import { emptyScore, compute, average, fieldList, dedOf } from './scoring.js';
 import { onLeave, refreshUserChip } from './app.js';
 
 const toLatinDigits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -152,14 +152,17 @@ async function sessionView(v, me, sid) {
         let priv = await tx.get(`usagePrivate/${key}`);
         if (!priv || !priv.map) { priv = { map: shuffle(Array.from({ length: cfg().formsPerPath }, (_, i) => i + 1)), section: cur.section }; tx.set(`usagePrivate/${key}`, priv); }
         const formNumber = priv.map[cur.card - 1];
-        const Q = settings.questions[pathOf(cur.path).branch.id];
+        const bid = pathOf(cur.path).branch.id;
+        const Q = settings.questions[bid];
+        const { F, X } = scoringFor(settings, bid);
         tx.set(`results/${e.id}`, {
+          fields: F, extra: X, contestantId: cur.contestantId || null,
           entryId: e.id, sessionId: sid, competitionId: comp, competitionName: cur.competitionName || session?.competitionName || '',
           name: cur.name, section: cur.section, association: cur.association,
           branch: pathOf(cur.path).branch.id, path: cur.path, card: cur.card, formNumber, Q,
           createdAt: Date.now(), locked: false, status: 'testing', judgeNames: session?.judgeNames || {},
         });
-        tx.update(`sessions/${sid}/entries/${e.id}`, { status: 'received', receivedAt: Date.now(), Q, receivedBy: me.name });
+        tx.update(`sessions/${sid}/entries/${e.id}`, { status: 'received', receivedAt: Date.now(), Q, extraName: X ? X.name : '', receivedBy: me.name });
       });
     } catch (err) { console.warn(err); }
   }
@@ -176,7 +179,11 @@ async function sessionView(v, me, sid) {
     const Q = Math.min(res.Q || form.questions.length, form.questions.length);
     const questions = form.questions.slice(0, Q);
     prefetch(questions.flatMap(q => [q.start.page, q.end.page]));
-    ctx = entryView(body, { me, sid, entry, res, questions, Q, settings, getSession: () => session });
+    const sf = scoringFor(settings, res.branch);
+    const F = res.fields || sf.F, X = res.extra === undefined ? sf.X : res.extra;
+    const extra = X ? form.extra : null;
+    if (X && !extra) { body.innerHTML = '<div class="card notice">نماذج هذا الفرع في قاعدة البيانات قديمة بلا أسئلة الدراية أو التفسير؛ تُرفع النماذج من جديد من لوحة الإدارة.</div>'; return; }
+    ctx = entryView(body, { me, sid, entry, res, questions, Q, F, X, extra, settings, getSession: () => session });
   }
 }
 
@@ -185,21 +192,28 @@ function statusPill(s) {
 }
 
 // ---------------------------------------------------------------------------- الاختبار والرصد: سؤالًا سؤالًا
-function entryView(host, { me, sid, entry, res, questions, Q, settings, getSession }) {
+function entryView(host, { me, sid, entry, res, questions, Q, F, X, extra, settings, getSession }) {
   const S = settings.scoring;
+  const FL = fieldList(S, F, X);
+  const QF = FL.filter(f => !f.extra);
   const scorePath = `results/${entry.id}/scores/${me.uid}`;
-  let score = emptyScore(Q, S), submitted = false, cur = 0, timerTick = null, saveT = null;
+  const E = X ? Q : -1;              // تبويب أسئلة الدراية أو التفسير
+  const FIN = Q + (X ? 1 : 0);       // تبويب المراجعة والإرسال
+  let score = emptyScore(Q, S, F, X), submitted = false, cur = 0, saveT = null;
   let live = entry;
+  const isB1 = res.branch === 'b1';
   const started = () => ['testing', 'done'].includes(live.status);
-  const firstOpen = () => { const i = score.q.findIndex(q => !q.done); return i < 0 ? Q : i; };
-  const allDone = () => score.q.every(q => q.done);
+  const firstOpen = () => { const i = score.q.findIndex(q => !q.done); if (i >= 0) return i; if (X && !score.xDone) return E; return FIN; };
+  const allDone = () => score.q.every(q => q.done) && (!X || score.xDone);
+  const C = () => compute(score, S, Q, F, X);
+  const compLogo = isKS(res.competitionId) ? '<img src="assets/king-salman-title.png" alt="" class="comp-logo">' : '';
 
   host.innerHTML = `
     <div class="card" style="padding:18px 20px">
       <div class="qhead">
         <div><div class="muted" style="font-size:13px">المتسابق</div><h2 style="font-size:28px;color:var(--bronze-deep)">${esc(entry.name)}</h2>
           <div class="muted">${esc(entry.association)} · ${esc(sectionName(entry.section))} · ${esc(pathFull(entry.path))}</div></div>
-        <span class="sp"></span>
+        <span class="sp"></span>${compLogo}
         <div class="center"><div class="muted" style="font-size:13px">النموذج</div><div class="num" style="font-size:40px;color:var(--gold);line-height:1">${ar(res.formNumber)}</div><div class="muted" style="font-size:12px">البطاقة ${ar(entry.card)}</div></div>
       </div>
     </div>
@@ -208,11 +222,11 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
 
   function drawStartGate() {
     main.innerHTML = `<div class="card center" style="padding:46px 20px">
-      <h2 style="color:var(--bronze-deep);font-size:26px">النموذج ${ar(res.formNumber)} — ${ar(Q)} أسئلة</h2>
+      <h2 style="color:var(--bronze-deep);font-size:26px">النموذج ${ar(res.formNumber)}: ${ar(Q)} ${Q > 2 && Q < 11 ? 'أسئلة' : 'سؤالًا'} في التلاوة${X ? ` وعشرة أسئلة في ${esc(S.fieldNames[X.type])}` : ''}</h2>
       <p class="muted">تظهر لدى المتسابق حالة «استلم المحكّم اختيارك». اضغط «بدء الاختبار» ليظهر لك السؤال الأول.</p>
       <button class="btn primary lg" data-go>بدء الاختبار</button></div>`;
     $('[data-go]', main).onclick = async () => {
-      await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { status: 'testing', currentQ: 1, timer: { duration: settings.timerSeconds, remaining: settings.timerSeconds, running: false } });
+      await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { status: 'testing', currentQ: 1 });
     };
   }
 
@@ -227,78 +241,119 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
       </div>`;
     $('[data-tabs]', main).onclick = e => {
       const b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
-      cur = +b.dataset.i; drawTabs(); drawQuestion(); drawSide();
+      cur = +b.dataset.i; redraw();
     };
   }
+  const redraw = () => { drawTabs(); drawQuestion(); drawSide(); };
 
   function drawTabs() {
     const open = firstOpen();
     $('[data-tabs]', main).innerHTML = questions.map((q, i) => `<button class="qtab ${i === cur ? 'on' : ''} ${score.q[i].done ? 'done' : ''}" data-i="${i}" ${i > open ? 'disabled title="يُفتح بعد اعتماد السؤال السابق"' : ''}>السؤال <span class="num">${ar(i + 1)}</span></button>`).join('')
-      + (allDone() ? `<button class="qtab ${cur === Q ? 'on' : ''}" data-i="${Q}">الإرسال النهائي</button>` : '');
+      + (X ? `<button class="qtab ${cur === E ? 'on' : ''} ${score.xDone ? 'done' : ''}" data-i="${E}" ${E > open ? 'disabled title="يُفتح بعد اعتماد أسئلة التلاوة"' : ''}>${esc(S.fieldNames[X.type])}</button>` : '')
+      + (allDone() ? `<button class="qtab ${cur === FIN ? 'on' : ''}" data-i="${FIN}">الإرسال النهائي</button>` : '');
   }
 
   function drawQuestion() {
     const qEl = $('[data-q]', main);
-    if (cur === Q) {
-      qEl.innerHTML = `<h3 style="font-size:20px;color:var(--bronze-deep)">مراجعة الرصد قبل الإرسال</h3><p class="muted">اعتُمدت الأسئلة كلها. راجع المجموع، واكتب الملحوظات إن وُجدت، ثم أرسل.</p>`;
+    if (cur === FIN) {
+      qEl.innerHTML = `<h3 style="font-size:20px;color:var(--bronze-deep)">مراجعة الرصد قبل الإرسال</h3><p class="muted">اعتُمدت الأسئلة كلها. راجع المجموع، واكتب الملحوظات العامة إن وُجدت، ثم أرسل.</p>`;
       $('[data-mushaf]', main).innerHTML = '';
       return;
     }
+    if (cur === E) { drawExtra(qEl); $('[data-mushaf]', main).innerHTML = ''; return; }
     const q = questions[cur];
     qEl.innerHTML = `
-      <div class="qhead"><h3 style="font-size:22px;color:var(--bronze-deep)">السؤال ${ar(cur + 1)} من ${ar(Q)}</h3>${levelPill(q.difficulty)}<span class="pill">${esc(q.position)}</span></div>
+      <div class="qhead"><h3 style="font-size:22px;color:var(--bronze-deep)">السؤال ${ar(cur + 1)} من ${ar(Q)}</h3>${levelPill(q.difficulty)}<span class="pill">${esc(q.position)}</span>${q.riwaya ? `<span class="pill riwaya">${esc(q.riwaya.label)}</span>` : ''}</div>
+      ${q.riwaya ? `<div class="notice info" style="margin-top:10px">يقرأ المتسابق هذا السؤال <b>ب${esc(q.riwaya.label)}</b> من طريق الشاطبية والدرة. المصحف المعروض برواية حفص عن عاصم لتحديد الموضع؛ والخطأ في الرواية يُعدّ خطأً في الحفظ.</div>` : ''}
       <div class="opening" data-open style="font-size:34px;line-height:1.9;text-align:center"></div>
       <div class="qref">
         <div><span class="muted">البداية</span><b>${esc(q.start.surahName)} : ${ar(q.start.ayah)}</b>الصفحة ${ar(q.start.page)} — السطر ${ar(q.start.line)}</div>
         <div><span class="muted">النهاية</span><b>${esc(q.end.surahName)} : ${ar(q.end.ayah)}</b>الصفحة ${ar(q.end.page)} — السطر ${ar(q.end.line)}</div>
-        <div><span class="muted">مقدار القراءة</span><b>${ar(q.textLines)} سطرًا</b>إلى تمام الآية</div>
+        <div><span class="muted">مقدار القراءة</span><b>${ar(q.textLines)} سطرًا</b>لا يتجاوز ${ar(cfg().linesPerQuestion)} سطرًا</div>
       </div>`;
     renderOpening($('[data-open]', qEl), q.start, 9);
     mountMushaf($('[data-mushaf]', main), q);
   }
 
-  const stepper = (k, label, sub) => `<div class="drow"><div class="t"><b>${label}</b><small>${sub}</small></div>
-    <div class="stepper" data-k="${k}"><button type="button" data-d="1" aria-label="زيادة">+</button><output>٠</output><button type="button" data-d="-1" aria-label="إنقاص">−</button></div></div>`;
+  function drawExtra(qEl) {
+    const steps = S.extraSteps;
+    const per = F[X.type] / X.count;
+    qEl.innerHTML = `
+      <div class="qhead"><h3 style="font-size:22px;color:var(--bronze-deep)">${esc(extra.name)}</h3><span class="pill">${ar(X.count)} أسئلة · لكل سؤال ${fmt(per)} درجة</span></div>
+      <p class="muted" style="margin:6px 0 12px">${esc(extra.instruction)}</p>
+      <div class="xlist">${extra.items.map((it, i) => `
+        <div class="xitem ${score.x[i] != null ? 'set' : ''}">
+          <div class="xn num">${ar(i + 1)}</div>
+          <div class="xb">
+            ${X.type === 'dirayah'
+              ? `<div class="xsrc">${esc(it.ref)}</div><div class="bayt">${esc(it.prompt)} <span class="muted">…</span></div>
+                 <details><summary>تمام البيت</summary><div class="bayt">${esc(it.answer)}</div></details>`
+              : `<div class="xsrc">${esc(it.surahName)} · الآية ${ar(it.ayah)} · الصفحة ${ar(it.page)}</div><div class="xq">${esc(it.prompt)}</div>
+                 <div class="ayah">${esc(it.ayahText)}</div>
+                 <details><summary>معنى مساعد للمحكّم</summary><div>${esc(it.helper)}</div><div class="hint">${esc(it.helperSource)}. والمعتمد في الحكم: ${esc(it.ref)}.</div></details>`}
+          </div>
+          <div class="seg xgrade" data-x="${i}">${steps.map(v => `<button type="button" data-v="${v}" class="${score.x[i] === v ? 'on' : ''}">${fmt(v)}</button>`).join('')}</div>
+        </div>`).join('')}</div>`;
+    $$('.xgrade', qEl).forEach(g => g.onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b || submitted) return;
+      score.x[+g.dataset.x] = +b.dataset.v; score.xDone = false;
+      $$('button', g).forEach(x => x.classList.toggle('on', x === b)); g.closest('.xitem').classList.add('set');
+      drawSide(); drawTabs(); save();
+    });
+    if (submitted) $$('.xgrade button', qEl).forEach(b => b.disabled = true);
+  }
+
+  const stepper = (k, m) => `<div class="drow"><div class="t"><b>${esc(m.name)}</b><small>${esc(m.hint || '')}</small></div>
+    <div class="stepper" data-k="${k}.${m.id}"><button type="button" data-d="1" aria-label="زيادة">+</button><output>٠</output><button type="button" data-d="-1" aria-label="إنقاص">−</button></div></div>`;
+  const rulesBox = () => `<details class="rules"><summary>نظام لجنة التحكيم في خطة المسابقة</summary><ul>${S.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>`;
 
   function drawSide() {
     const side = $('[data-side]', main);
-    const c = compute(score, S, Q);
+    const c = C();
     const lockedMsg = submitted ? '<div class="notice info" style="margin-bottom:12px">أُرسل الرصد نهائيًّا وقُفلت الدرجة؛ لا تُعدَّل إلا بصلاحية الإدارة.</div>' : '';
     let inner = '';
     if (cur < Q) {
       const qs = score.q[cur]; const pq = c.perQ[cur];
-      const isLast = cur === Q - 1;
+      const next = cur === Q - 1 ? (X ? S.fieldNames[X.type] : 'المراجعة') : `السؤال ${ar(cur + 2)}`;
       inner = `
-        <div class="card-h" style="margin-bottom:10px"><h2 style="font-size:19px">رصد السؤال ${ar(cur + 1)}</h2><span class="sp"></span>${timerHtml()}</div>
+        <div class="card-h" style="margin-bottom:10px"><h2 style="font-size:19px">رصد السؤال ${ar(cur + 1)}</h2></div>
         <div class="seg" data-status style="margin-bottom:12px;width:100%">${S.questionStatus.map(s => `<button type="button" data-v="${s.id}" class="${qs.status === s.id ? 'on' : ''}" style="flex:1">${s.name}</button>`).join('')}</div>
         <div class="deduct">
-          ${S.perQuestion.map(p => `
-            <div class="sec-h">${esc(p.name)}<span>${fmt(pq[p.id])} <small class="muted" style="font-family:var(--sans);font-size:12px">من ${fmt(pq[p.id + 'Max'])}</small></span></div>
-            ${stepper(p.id + '.s', 'علامة نصف الدرجة', 'خصم ' + fmt(S.markValues.small) + ' لكل علامة')}
-            ${stepper(p.id + '.f', 'علامة الدرجة', 'خصم ' + fmt(S.markValues.full) + ' لكل علامة')}
-            ${p.id === 'tilawa' ? `<div class="chips" data-crit>${S.tilawaCriteria.map(cr => `<button type="button" class="chip ${(qs.tilawaNotes || []).includes(cr.id) ? 'on' : ''}" data-c="${cr.id}">${esc(cr.name)}</button>`).join('')}</div><div class="hint" style="margin-top:2px">اضغط على المعيار الذي وقع فيه الخلل (للتوثيق في التقرير).</div>` : ''}`).join('')}
+          ${QF.map(f => `
+            <div class="sec-h">${esc(f.name)}<span>${fmt(pq[f.id])} <small class="muted" style="font-family:var(--sans);font-size:12px">من ${fmt(pq[f.id + 'Max'])}</small></span></div>
+            ${S.marks[f.id].map(m => stepper(f.id, m)).join('')}
+            ${f.id === 'adaa' ? `<div class="chips" data-crit>${S.adaaCriteria.map(cr => `<button type="button" class="chip ${(qs.adaaNotes || []).includes(cr.id) ? 'on' : ''}" data-c="${cr.id}">${esc(cr.name)}</button>`).join('')}</div><div class="hint" style="margin-top:2px">اضغط على المعيار الذي وقع فيه الخلل (للتوثيق في التقرير).</div>` : ''}`).join('')}
         </div>
+        <label class="f" style="margin-top:12px"><span>${esc(S.questionNotesLabel)}</span><textarea class="in" rows="2" data-qnotes placeholder="مثال: نُبِّه في الآية كذا…">${esc(qs.notes || '')}</textarea></label>
         <div class="score-box" style="margin-top:12px;padding:10px"><span class="num" style="font-size:32px">${fmt(pq.total)}</span><small>درجة السؤال من ${fmt(pq.max)}</small></div>
-        ${submitted ? '' : `<button class="btn ${qs.done ? '' : 'primary'} lg" style="width:100%;margin-top:12px" data-approve>${qs.done ? (isLast ? 'معتمد ✓ — إلى المراجعة' : `معتمد ✓ — إلى السؤال ${ar(cur + 2)}`) : (isLast ? 'اعتماد السؤال الأخير' : `اعتماد السؤال والانتقال إلى السؤال ${ar(cur + 2)}`)}</button>`}`;
+        ${submitted ? '' : `<button class="btn ${qs.done ? '' : 'primary'} lg" style="width:100%;margin-top:12px" data-approve>${qs.done ? `معتمد ✓ — إلى ${esc(next)}` : `اعتماد السؤال والانتقال إلى ${esc(next)}`}</button>`}
+        ${rulesBox()}`;
+    } else if (cur === E) {
+      const n = score.x.filter(v => v != null).length;
+      inner = `<div class="card-h" style="margin-bottom:10px"><h2 style="font-size:19px">رصد ${esc(S.fieldNames[X.type])}</h2></div>
+        <p class="muted" style="margin-top:0">قدّر درجة كل سؤال بأنصاف الدرجات (من صفر إلى ${fmt(F[X.type] / X.count)}).</p>
+        <div class="score-box" style="padding:10px"><span class="num" style="font-size:32px">${fmt(c.parts[X.type])}</span><small>من ${fmt(F[X.type])} · رُصد ${ar(n)} من ${ar(X.count)}</small></div>
+        ${submitted ? '' : `<button class="btn ${score.xDone ? '' : 'primary'} lg" style="width:100%;margin-top:12px" data-xapprove ${n < X.count ? 'disabled' : ''}>${score.xDone ? 'معتمد ✓ — إلى المراجعة' : (n < X.count ? `بقي ${ar(X.count - n)} بلا رصد` : `اعتماد ${esc(S.fieldNames[X.type])}`)}</button>`}`;
     } else {
       inner = `<div class="card-h" style="margin-bottom:10px"><h2 style="font-size:19px">المجموع والإرسال</h2></div>
-        <div class="table-wrap"><table class="t"><thead><tr><th>السؤال</th>${S.perQuestion.map(p => `<th>${esc(p.name)}</th>`).join('')}<th>المجموع</th></tr></thead><tbody>
-        ${c.perQ.map((r, i) => `<tr><td class="num">${ar(i + 1)}</td>${S.perQuestion.map(p => `<td>${fmt(r[p.id])}</td>`).join('')}<td><b>${fmt(r.total)}</b></td></tr>`).join('')}</tbody></table></div>
-        <label class="f" style="margin-top:12px"><span>الملحوظات</span><textarea class="in" rows="3" data-notes placeholder="${esc(S.notesLabel)}">${esc(score.notes || '')}</textarea></label>`;
+        <div class="table-wrap"><table class="t"><thead><tr><th>السؤال</th>${QF.map(f => `<th>${esc(f.name)}</th>`).join('')}<th>المجموع</th></tr></thead><tbody>
+        ${c.perQ.map((r, i) => `<tr><td class="num">${ar(i + 1)}</td>${QF.map(f => `<td>${fmt(r[f.id])}</td>`).join('')}<td><b>${fmt(r.total)}</b></td></tr>`).join('')}
+        ${c.extra ? `<tr><td colspan="${QF.length + 1}">${esc(c.extra.name)}</td><td><b>${fmt(c.parts[c.extra.id])}</b></td></tr>` : ''}</tbody></table></div>
+        <label class="f" style="margin-top:12px"><span>الملحوظات العامة</span><textarea class="in" rows="3" data-notes placeholder="${esc(S.notesLabel)}">${esc(score.notes || '')}</textarea></label>`;
     }
     side.innerHTML = `${lockedMsg}${inner}
       <div class="ornament" style="margin:16px 0 10px">المجموع الكلي</div>
-      <div class="grid g3" style="gap:8px;text-align:center;font-size:13px">${S.perQuestion.map(p => `<div><div class="muted">${esc(p.name.replace('تطبيق أحكام ', ''))}</div><b class="num" style="font-size:20px">${fmt(c.parts[p.id])}</b><div class="muted">من ${ar(p.max)}</div></div>`).join('')}</div>
-      <div class="score-box" style="margin-top:10px"><span class="num">${fmt(c.total)}</span><small>من ${ar(S.total)}</small></div>
-      ${cur === Q && !submitted ? '<button class="btn primary lg" style="width:100%;margin-top:14px" data-submit>إرسال نهائي</button>' : ''}
-      ${!allDone() && !submitted ? `<div class="lock-note">الإرسال النهائي بعد اعتماد الأسئلة كلها (${ar(score.q.filter(q => q.done).length)} من ${ar(Q)})</div>` : ''}
+      <div class="grid g${Math.min(FL.length, 4)}" style="gap:8px;text-align:center;font-size:13px">${FL.map(f => `<div><div class="muted">${esc(f.name)}</div><b class="num" style="font-size:20px">${fmt(c.parts[f.id])}</b><div class="muted">من ${ar(f.max)}</div></div>`).join('')}</div>
+      <div class="score-box" style="margin-top:10px"><span class="num">${fmt(c.total)}</span><small>من ${ar(c.max)}</small></div>
+      ${cur === FIN && !submitted ? '<button class="btn primary lg" style="width:100%;margin-top:14px" data-submit>إرسال نهائي</button>' : ''}
+      ${!allDone() && !submitted ? `<div class="lock-note">الإرسال النهائي بعد اعتماد الأسئلة كلها (${ar(score.q.filter(q => q.done).length + (X && score.xDone ? 1 : 0))} من ${ar(Q + (X ? 1 : 0))})</div>` : ''}
       <div class="muted center" style="font-size:12px;margin-top:6px" data-saved></div>`;
     $$('.stepper', side).forEach(st => {
       const [k, f] = st.dataset.k.split('.');
       st.querySelector('output').textContent = ar(score.q[cur]?.[k]?.[f] || 0);
       if (submitted) st.style.opacity = .5;
     });
-    if (submitted) $$('button, textarea', side).forEach(b => { if (!b.closest('[data-timer]')) b.disabled = true; });
+    if (submitted) $$('button, textarea', side).forEach(b => { if (!b.closest('details')) b.disabled = true; });
     bindSide(side);
   }
 
@@ -312,28 +367,40 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
     $$('[data-status] button', side).forEach(b => b.onclick = () => { if (submitted) return; score.q[cur].status = b.dataset.v; changed(); });
     $$('[data-crit] .chip', side).forEach(b => b.onclick = () => {
       if (submitted) return;
-      const l = new Set(score.q[cur].tilawaNotes || []); l.has(b.dataset.c) ? l.delete(b.dataset.c) : l.add(b.dataset.c);
-      score.q[cur].tilawaNotes = [...l]; changed();
+      const l = new Set(score.q[cur].adaaNotes || []); l.has(b.dataset.c) ? l.delete(b.dataset.c) : l.add(b.dataset.c);
+      score.q[cur].adaaNotes = [...l]; changed();
     });
+    const qn = $('[data-qnotes]', side); if (qn) qn.oninput = () => { score.q[cur].notes = qn.value; save(); };
     const n = $('[data-notes]', side); if (n) n.oninput = () => { score.notes = n.value; save(); };
     const ap = $('[data-approve]', side); if (ap) ap.onclick = approve;
+    const xa = $('[data-xapprove]', side); if (xa) xa.onclick = approveExtra;
     const sb = $('[data-submit]', side); if (sb) sb.onclick = submit;
-    bindTimer(side);
   }
 
+  const partsLine = c => QF.map(f => `${esc(f.name)} ${fmt(c[f.id])}`).join(' · ');
   async function approve() {
     const q = score.q[cur];
     if (!q.done) {
-      const c = compute(score, S, Q).perQ[cur];
+      const c = C().perQ[cur];
       const st = S.questionStatus.find(s => s.id === q.status)?.name;
-      const ok = await confirmBox({ title: `اعتماد السؤال ${ar(cur + 1)}`, body: `الحالة: <b>${esc(st)}</b><br>درجة السؤال: <b class="num" style="font-size:20px">${fmt(c.total)}</b> من ${fmt(c.max)}<br><span class="muted">(الحفظ ${fmt(c.hifz)} · التجويد ${fmt(c.tajweed)} · التلاوة ${fmt(c.tilawa)})</span>`, ok: 'اعتماد' });
+      const ok = await confirmBox({ title: `اعتماد السؤال ${ar(cur + 1)}`, body: `الحالة: <b>${esc(st)}</b><br>درجة السؤال: <b class="num" style="font-size:20px">${fmt(c.total)}</b> من ${fmt(c.max)}<br><span class="muted">(${partsLine(c)})</span>${q.notes ? `<br>الملحوظة: ${esc(q.notes)}` : ''}`, ok: 'اعتماد' });
       if (!ok) return;
       q.done = true; save(true);
     }
     cur = cur + 1;
-    if (cur < Q) await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { currentQ: cur + 1, timer: { duration: settings.timerSeconds, remaining: settings.timerSeconds, running: false } }).catch(() => { });
-    drawTabs(); drawQuestion(); drawSide();
+    if (cur < Q) await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { currentQ: cur + 1 }).catch(() => { });
+    else if (cur === E) await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { currentQ: Q + 1 }).catch(() => { });
+    redraw();
     window.scrollTo({ top: main.offsetTop - 90, behavior: 'smooth' });
+  }
+  async function approveExtra() {
+    if (!score.xDone) {
+      const c = C();
+      const ok = await confirmBox({ title: `اعتماد ${S.fieldNames[X.type]}`, body: `الدرجة: <b class="num" style="font-size:20px">${fmt(c.parts[X.type])}</b> من ${fmt(F[X.type])}`, ok: 'اعتماد' });
+      if (!ok) return;
+      score.xDone = true; save(true);
+    }
+    cur = FIN; redraw();
   }
 
   function changed() { drawSide(); drawTabs(); save(); }
@@ -341,17 +408,17 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
     clearTimeout(saveT);
     saveT = setTimeout(async () => {
       try {
-        await store.setDoc(scorePath, { judgeUid: me.uid, judgeName: me.name, score, computed: compute(score, S, Q), submitted: false, updatedAt: Date.now() });
+        await store.setDoc(scorePath, { judgeUid: me.uid, judgeName: me.name, score, computed: C(), submitted: false, updatedAt: Date.now() });
         const el = $('[data-saved]', main); if (el) el.textContent = 'حُفظ تلقائيًّا ' + timeAr(Date.now());
       } catch (e) { toast('تعذّر الحفظ: ' + e.message, 'err'); }
     }, now ? 0 : 500);
   }
 
   async function submit() {
-    const c = compute(score, S, Q);
+    const c = C();
     const ok = await confirmBox({
       title: 'الإرسال النهائي',
-      body: `الدرجة النهائية: <b class="num" style="font-size:22px">${fmt(c.total)}</b> من ${ar(S.total)}<br>الحفظ ${fmt(c.parts.hifz)} · التجويد ${fmt(c.parts.tajweed)} · التلاوة ${fmt(c.parts.tilawa)}<p>بعد الإرسال تُقفل الدرجة ولا تُعدَّل إلا بصلاحية الإدارة.</p>`,
+      body: `الدرجة النهائية: <b class="num" style="font-size:22px">${fmt(c.total)}</b> من ${ar(c.max)}<br>${FL.map(f => `${esc(f.name)} ${fmt(c.parts[f.id])}`).join(' · ')}<p>بعد الإرسال تُقفل الدرجة ولا تُعدَّل إلا بصلاحية الإدارة.</p>`,
       ok: 'إرسال نهائي',
     });
     if (!ok) return;
@@ -360,7 +427,7 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
     submitted = true;
     await aggregate();
     toast('أُرسل الرصد إلى إدارة الشؤون التعليمية', 'ok');
-    drawSide();
+    redraw();
   }
 
   async function aggregate() {
@@ -377,48 +444,20 @@ function entryView(host, { me, sid, entry, res, questions, Q, settings, getSessi
     if (done) await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { status: 'done', doneAt: Date.now() });
   }
 
-  // ----- المؤقّت (يظهر لحظيًّا على شاشة المتسابق)
-  const T = () => live.timer || { duration: settings.timerSeconds, remaining: settings.timerSeconds, running: false };
-  const remaining = () => { const t = T(); return t.running ? t.remaining - (Date.now() - t.startedAt) / 1000 : t.remaining; };
-  function timerHtml() {
-    const t = T(); const mine = (live.currentQ || 1) === cur + 1; const r = mine ? remaining() : settings.timerSeconds;
-    return `<div data-timer class="btn-row" style="gap:6px">
-      <span class="timer num ${r < 30 && mine ? 'low' : ''}" style="font-size:24px">${fmtClock(r)}</span>
-      <button class="btn sm" data-t="${mine && t.running ? 'pause' : 'start'}">${mine && t.running ? 'إيقاف' : 'تشغيل'}</button>
-      <button class="btn sm ghost" data-t="reset" title="إعادة المؤقّت">↺</button></div>`;
-  }
-  function bindTimer(side) {
-    $$('[data-t]', side).forEach(b => b.onclick = async () => {
-      const a = b.dataset.t; const t = T(); const mine = (live.currentQ || 1) === cur + 1;
-      let nt;
-      if (a === 'start') nt = { duration: settings.timerSeconds, remaining: mine ? remaining() : settings.timerSeconds, running: true, startedAt: Date.now() };
-      if (a === 'pause') nt = { ...t, remaining: remaining(), running: false };
-      if (a === 'reset') nt = { duration: settings.timerSeconds, remaining: settings.timerSeconds, running: false };
-      await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { status: 'testing', currentQ: cur + 1, timer: nt });
-    });
-  }
-  timerTick = setInterval(() => { const el = $('[data-timer] .timer', main); if (el && T().running && (live.currentQ || 1) === cur + 1) { const r = remaining(); el.textContent = fmtClock(r); el.classList.toggle('low', r < 30); } }, 500);
-
   let laidOut = false;
   function render() {
     if (!started()) { laidOut = false; drawStartGate(); return; }
-    if (!laidOut) { laidOut = true; layout(); cur = Math.min(firstOpen(), Q); if (cur === Q && !allDone()) cur = 0; drawTabs(); drawQuestion(); drawSide(); }
+    if (!laidOut) { laidOut = true; layout(); cur = Math.min(firstOpen(), FIN); if (cur === FIN && !allDone()) cur = 0; redraw(); }
   }
 
   (async () => {
     const prev = await store.getDoc(scorePath).catch(() => null);
-    if (prev && prev.score && prev.score.q && prev.score.q[0] && 'done' in prev.score.q[0]) { score = prev.score; submitted = !!prev.submitted; }
+    if (prev && prev.score && prev.score.v === 2) { score = prev.score; submitted = !!prev.submitted; }
     render();
   })();
 
   return {
-    update(e) {
-      live = e;
-      if (!laidOut) { render(); return; }
-      const side = $('[data-side]', main);
-      const tEl = side && $('[data-timer]', side);
-      if (tEl) { tEl.outerHTML = timerHtml(); bindTimer(side); }
-    },
-    destroy() { clearInterval(timerTick); clearTimeout(saveT); },
+    update(e) { live = e; if (!laidOut) render(); },
+    destroy() { clearTimeout(saveT); },
   };
 }

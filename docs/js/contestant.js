@@ -1,7 +1,7 @@
-// شاشة المتسابق: رمز الجلسة ← البيانات ← بطاقات النماذج ← حالة الاستلام ← عرض القاعة
+// شاشة المتسابق: رمز الجلسة ← اختيار الاسم المسجّل ← بطاقات النماذج ← حالة الاستلام ← عرض القاعة
 import { cstore as store } from './store.js';
-import { cfg, pathOf, branchOf, usageKey, sectionName, pathFull, getSettings } from './data.js';
-import { $, $$, h, esc, ar, toast, confirmBox, STAR, fmtClock, toggleFullscreen } from './ui.js';
+import { cfg, usageKey, sectionName, pathFull } from './data.js';
+import { $, $$, esc, ar, toast, confirmBox, STAR, toggleFullscreen } from './ui.js';
 import { onLeave } from './app.js';
 
 const LS = 'cp-contestant';
@@ -32,35 +32,38 @@ function sessionView(v) {
   };
 }
 
+// يختار المتسابق اسمه من قائمة المسجّلين مسبقًا (تسجّلهم إدارة الشؤون التعليمية بعد التحقق من الشروط)
 function dataView(v, { sid, session }) {
-  const C = cfg();
+  const comp = session.competitionId || 'king-salman';
   v.innerHTML = `
-    <div class="card" style="max-width:760px;margin:10px auto">
-      <div class="card-h"><h2>بيانات المتسابق</h2><span class="sp"></span><span class="pill">${esc(session.competitionName || '')}</span><span class="pill">${esc(session.association)} — ${esc(sectionName(session.section))}</span></div>
-      <form id="f" class="grid g2">
-        <label class="f" style="grid-column:1/-1"><span>اسم المتسابق</span><input class="in" name="name" required minlength="5" placeholder="الاسم الرباعي"></label>
-        <label class="f"><span>القسم</span><div class="seg" data-seg="section">${C.sections.map(s => `<button type="button" data-v="${s.id}" class="${s.id === session.section ? 'on' : ''}">${s.name}</button>`).join('')}</div></label>
-        <label class="f"><span>الجمعية</span><select class="in" name="association">${C.associations.map(a => `<option ${a === session.association ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
-        <label class="f"><span>الفرع</span><select class="in" name="branch">${C.branches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></label>
-        <label class="f"><span>المسار داخل الفرع</span><select class="in" name="path"></select><div class="hint" data-label></div></label>
-        <div class="btn-row" style="grid-column:1/-1;margin-top:6px"><button class="btn primary lg" style="flex:1">عرض النماذج</button><button type="button" class="btn lg" data-back>رجوع</button></div>
-      </form>
+    <div class="card" style="max-width:820px;margin:10px auto">
+      <div class="card-h"><h2>اختر اسمك</h2><span class="sp"></span><span class="pill">${esc(session.competitionName || '')}</span><span class="pill">${esc(session.association)} — ${esc(sectionName(session.section))}</span></div>
+      <p class="muted" style="margin-top:-6px">الأسماء المسجّلة من إدارة الشؤون التعليمية لهذه الجمعية. إن لم تجد اسمك فراجع المشرف.</p>
+      <input class="in" data-q placeholder="ابحث باسمك…" style="margin-bottom:12px">
+      <div class="roster" data-list><div class="muted">جارٍ التحميل…</div></div>
+      <div class="btn-row" style="margin-top:14px"><button type="button" class="btn" data-back>رجوع</button></div>
     </div>`;
-  const f = $('#f', v);
-  let section = session.section;
-  $$('[data-seg="section"] button', v).forEach(b => b.onclick = () => { section = b.dataset.v; $$('[data-seg="section"] button', v).forEach(x => x.classList.toggle('on', x === b)); });
-  const fillPaths = () => {
-    const b = branchOf(f.branch.value);
-    f.path.innerHTML = b.paths.map(p => `<option value="${p.id}">${esc(b.paths.length > 1 ? p.name + ': ' + p.label : p.label)}</option>`).join('');
-    f.path.parentElement.style.display = '';
-    $('[data-label]', v).textContent = b.paths.length > 1 ? '' : 'لهذا الفرع مسار واحد.';
-  };
-  f.branch.onchange = fillPaths; fillPaths();
   $('[data-back]', v).onclick = () => sessionView(v);
-  f.onsubmit = e => {
-    e.preventDefault();
-    const d = { name: f.name.value.trim().replace(/\s+/g, ' '), section, association: f.association.value, branch: f.branch.value, path: f.path.value };
-    cardsView(v, { sid, session, d });
+  let list = [];
+  const draw = () => {
+    const q = $('[data-q]', v).value.trim();
+    const l = list.filter(c => !q || c.name.includes(q));
+    $('[data-list]', v).innerHTML = l.map(c => `<button type="button" class="rcard" data-id="${esc(c.id)}" ${c.entryId ? 'disabled' : ''}>
+        <b>${esc(c.name)}</b><small>${esc(pathFull(c.path))}</small>${c.entryId ? '<span class="pill ok">اختار نموذجه</span>' : ''}</button>`).join('')
+      || '<div class="notice">لا توجد أسماء مسجّلة لهذه الجمعية في هذه المسابقة.</div>';
+  };
+  $('[data-q]', v).oninput = draw;
+  const un = store.listenQuery('roster', [['competitionId', '==', comp], ['association', '==', session.association], ['section', '==', session.section]], l => {
+    list = l.sort((a, b) => a.name.localeCompare(b.name, 'ar')); draw();
+  });
+  onLeave(un);
+  $('[data-list]', v).onclick = async e => {
+    const b = e.target.closest('[data-id]'); if (!b || b.disabled) return;
+    const c = list.find(x => x.id === b.dataset.id);
+    const ok = await confirmBox({ title: c.name, body: `${esc(pathFull(c.path))}<br>هل هذا اسمك؟`, ok: 'نعم، متابعة' });
+    if (!ok) return;
+    un();
+    cardsView(v, { sid, session, d: { name: c.name, section: c.section, association: c.association, branch: c.branch, path: c.path, contestantId: c.id } });
   };
 }
 
@@ -69,7 +72,7 @@ function cardsView(v, { sid, session, d }) {
   const key = usageKey(session.competitionId || 'king-salman', d.association, d.section, d.path);
   v.innerHTML = `
     <div class="card">
-      <div class="card-h"><h2>اختر نموذجك</h2><span class="sub">${esc(d.name)} — ${esc(pathFull(d.path))}</span><span class="sp"></span><button class="btn sm ghost" data-back>تعديل البيانات</button></div>
+      <div class="card-h"><h2>اختر نموذجك</h2><span class="sub">${esc(d.name)} — ${esc(pathFull(d.path))}</span><span class="sp"></span><button class="btn sm ghost" data-back>تغيير الاسم</button></div>
       <p class="muted" style="margin-top:-6px">ثلاثون نموذجًا مرقّمًا، لا يُكشف محتواها. اضغط بطاقة واحدة لاختيارها.</p>
       <div class="forms-grid">${Array.from({ length: C.formsPerPath }, (_, i) => `
         <button class="fcard" data-n="${i + 1}" style="animation-delay:${i * 22}ms" aria-label="النموذج ${ar(i + 1)}">
@@ -95,6 +98,10 @@ function cardsView(v, { sid, session, d }) {
         const u = await tx.get(`usage/${key}`);
         const cards = (u && u.cards) || [];
         if (cards.includes(n)) throw new Error('هذا النموذج اختاره متسابق آخر، اختر غيره');
+        const ro = await tx.get(`roster/${d.contestantId}`);
+        if (!ro) throw new Error('الاسم غير مسجّل؛ راجع المشرف');
+        if (ro.entryId) throw new Error('سبق أن اختير نموذج لهذا الاسم');
+        tx.update(`roster/${d.contestantId}`, { entryId, usedAt: Date.now() });
         tx.set(`usage/${key}`, { cards: [...cards, n], competitionId: session.competitionId || 'king-salman', association: d.association, section: d.section, path: d.path, updatedAt: Date.now() });
         tx.set(`sessions/${sid}/entries/${entryId}`, { ...d, competitionId: session.competitionId || 'king-salman', competitionName: session.competitionName || '', card: n, uid: store.currentUid(), status: 'chosen', createdAt: Date.now(), sessionId: sid });
       });
@@ -111,7 +118,6 @@ const STEPS = [['chosen', 'اختيار النموذج'], ['received', 'استل
 const stepIndex = s => ({ chosen: 0, received: 1, testing: 2, done: 3 }[s] ?? 0);
 
 async function statusView(v, st) {
-  const settings = await getSettings().catch(() => null);
   v.innerHTML = `
     <div class="card" id="stcard" style="max-width:860px;margin:0 auto">
       <div class="card-h"><h2>${esc(st.name)}</h2><span class="sub">${esc(st.competitionName || '')} · ${esc(st.association)} — ${esc(pathFull(st.path))}</span><span class="sp"></span>
@@ -126,7 +132,7 @@ async function statusView(v, st) {
     sessionStorage.removeItem(LS); toggleFullscreen(false); renderContestant(v);
   };
   const hall = $('[data-hall]', v);
-  let tick = null, entry = null;
+  let entry = null;
   const draw = () => {
     if (!entry) return;
     const i = stepIndex(entry.status);
@@ -136,21 +142,14 @@ async function statusView(v, st) {
     } else if (entry.status === 'received') {
       hall.innerHTML = `<div class="muted">النموذج المختار</div><div class="big">${ar(st.card)}</div><p class="live">استلم المحكّم اختيارك — استعدّ، بارك الله فيك</p>`;
     } else if (entry.status === 'testing') {
-      const t = entry.timer || {};
-      const Q = entry.Q || '';
-      const dur = t.duration || settings?.timerSeconds || 300;
-      const rem = t.running ? (t.remaining ?? dur) - (Date.now() - t.startedAt) / 1000 : (t.remaining ?? dur);
-      const frac = Math.max(0, Math.min(1, rem / dur));
-      const C = 2 * Math.PI * 46;
-      hall.innerHTML = `<div class="name">السؤال ${ar(entry.currentQ || 1)} ${Q ? 'من ' + ar(Q) : ''}</div>
-        <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}" style="${rem < 30 ? 'stroke:var(--err)' : ''}"/></svg>
-        <div class="inner"><span class="timer ${rem < 30 ? 'low' : ''}" style="font-size:clamp(44px,9vw,92px)">${fmtClock(rem)}</span></div></div>
-        <p class="muted">${t.running ? 'الوقت يجري' : 'متوقف'}</p>`;
+      const Q = entry.Q || 0; const n = entry.currentQ || 1;
+      hall.innerHTML = Q && n > Q && entry.extraName
+        ? `<div class="muted">الاختبار جارٍ</div><div class="big" style="font-size:clamp(40px,7vw,88px)">${esc(entry.extraName)}</div>`
+        : `<div class="muted">الاختبار جارٍ</div><div class="big">السؤال ${ar(n)}</div>${Q ? `<p class="name" style="font-weight:500">من ${ar(Q)} ${Q > 2 && Q < 11 ? 'أسئلة' : 'سؤالًا'}${entry.extraName ? ' ثم ' + esc(entry.extraName) : ''}</p>` : ''}`;
     } else if (entry.status === 'done') {
       hall.innerHTML = `<div class="big" style="font-size:clamp(36px,6vw,72px)">انتهى الاختبار</div><p class="name" style="font-weight:500">جزاك الله خيرًا، وبارك في حفظك</p>`;
     }
   };
   const un = store.listen(`sessions/${st.sid}/entries/${st.entryId}`, e => { entry = e; draw(); });
-  tick = setInterval(() => entry && entry.status === 'testing' && entry.timer?.running && draw(), 500);
-  onLeave(() => { un(); clearInterval(tick); });
+  onLeave(() => un());
 }

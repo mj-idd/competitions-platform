@@ -1,9 +1,9 @@
 // لوحة إدارة الشؤون التعليمية: النتائج، التقارير، المحكّمون، الإعدادات، النماذج، التحقق — والتهيئة الأولى
 import { store, MODE } from './store.js';
-import { cfg, getSettings, mergeSettings, pathOf, pathFull, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName } from './data.js';
+import { cfg, getSettings, mergeSettings, pathOf, pathFull, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName, checkAge, isKS, KS } from './data.js';
 import { $, $$, h, esc, ar, fmt, toast, confirmBox, promptBox, levelPill, randomCode, timeAr, dateAr } from './ui.js';
 import { loginView } from './judge.js';
-import { printIndividual, printBranch, printAssociation, printGeneral, exportExcel, rankRows, PDF_HINT } from './reports.js';
+import { printIndividual, printBranch, printAssociation, printGeneral, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX } from './reports.js';
 import { mountMushaf } from './mushaf.js';
 import { onLeave, refreshUserChip } from './app.js';
 
@@ -11,7 +11,7 @@ export async function renderAdmin(v, args) {
   const me = await store.currentStaff();
   if (!me || me.role !== 'admin') return loginView(v, { title: 'دخول إدارة الشؤون التعليمية', roles: ['admin'], onOk: () => renderAdmin(v, args) });
   const tab = args[0] || 'results';
-  const TABS = [['results', 'النتائج'], ['reports', 'التقارير'], ['competitions', 'المسابقات'], ['judges', 'المحكّمون والمشرفون'], ['settings', 'الإعدادات'], ['forms', 'النماذج'], ['verify', 'تقرير التحقق']];
+  const TABS = [['contestants', 'المتسابقون'], ['results', 'النتائج'], ['reports', 'التقارير'], ['competitions', 'المسابقات'], ['judges', 'المحكّمون والمشرفون'], ['settings', 'الإعدادات'], ['forms', 'النماذج'], ['verify', 'تقرير التحقق']];
   if (me.section === 'all') await ensureDefaultCompetition();
   v.innerHTML = `
     <div class="card-h"><div><h2>${esc(me.name)}</h2><div class="muted">${esc(me.title || 'إدارة الشؤون التعليمية')} — ${esc(sectionName(me.section))}</div></div></div>
@@ -19,7 +19,7 @@ export async function renderAdmin(v, args) {
     <div data-body></div>`;
   $('.tabs', v).onclick = e => { const b = e.target.closest('[data-t]'); if (b) location.hash = `#/admin/${b.dataset.t}`; };
   const body = $('[data-body]', v);
-  ({ results: resultsTab, reports: reportsTab, competitions: competitionsTab, judges: judgesTab, settings: settingsTab, forms: formsTab, verify: verifyTab }[tab] || resultsTab)(body, me);
+  ({ contestants: contestantsTab, results: resultsTab, reports: reportsTab, competitions: competitionsTab, judges: judgesTab, settings: settingsTab, forms: formsTab, verify: verifyTab }[tab] || resultsTab)(body, me);
 }
 
 async function ensureDefaultCompetition() {
@@ -29,6 +29,176 @@ async function ensureDefaultCompetition() {
 
 const secWhere = me => (me.section === 'all' ? [] : [['section', '==', me.section]]);
 function listenResults(me, cb) { const u = store.listenQuery('results', secWhere(me), cb); onLeave(u); return u; }
+
+// ---------------------------------------------------------------- المتسابقون: تسجيلهم والتحقق من شروط المشاركة (خطة المسابقة)
+const HM = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+const hijriText = b => b ? `${ar(b[2])} ${HM[b[1] - 1]} ${ar(b[0])}هـ` : '—';
+const cutoffText = b => `${ar(b[2])}/${ar(b[1])}/${ar(b[0])}هـ`;
+
+// يعيد قائمة أسباب عدم الاستيفاء (فارغة إن استوفى المتسابق الشروط)
+export function eligibilityProblems(d) {
+  if (!isKS(d.competitionId)) return [];
+  const C = cfg(); const out = [];
+  if (d.nationality !== 'saudi') out.push('شرط الجنسية: أن يكون المتسابق سعوديَّ الجنسية.');
+  const b = branchOf(d.branch);
+  if (!d.birth || d.birth.some(x => !x) || d.birth[1] > 12 || d.birth[2] > 30) out.push('تاريخ الميلاد الهجري غير مكتمل أو غير صحيح.');
+  else {
+    const a = checkAge(d.branch, d.birth);
+    if (!a.ok) out.push(`تجاوز العمر المسموح في ${b.short}: ألّا يزيد على ${ar(a.maxAge)} سنة، أي أن يكون من مواليد ${cutoffText(a.cutoff)} فما بعد.`);
+  }
+  const need = C.eligibility.filter(e => !e.branches || e.branches.includes(d.branch)).map(e => e.id);
+  if (need.some(id => !(d.declarations || []).includes(id))) out.push('لم يُقرَّ باستيفاء بقية شروط المشاركة.');
+  return out;
+}
+
+async function saveContestant(d, me) {
+  const id = d.id || ('k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  const base = { name: d.name, association: d.association, section: d.section, competitionId: d.competitionId, branch: d.branch, path: d.path };
+  await store.setDoc(`contestants/${id}`, { ...base, competitionName: d.competitionName || '', birth: d.birth, nationality: d.nationality, declarations: d.declarations || [], createdAt: Date.now(), createdBy: me.name });
+  await store.setDoc(`roster/${id}`, { ...base, createdAt: Date.now() });
+  return id;
+}
+
+function contestantForm(me, comps, preset = {}) {
+  const C = cfg();
+  return new Promise(res => {
+    const secs = me.section === 'all' ? C.sections : C.sections.filter(s => s.id === me.section);
+    const m = h(`<div class="modal-bg"><form class="modal wide"><h3>تسجيل متسابق</h3>
+      <div class="grid g2" style="gap:12px">
+        <label class="f" style="grid-column:1/-1"><span>اسم المتسابق الرباعي</span><input class="in" name="name" required minlength="5" value="${esc(preset.name || '')}"></label>
+        <label class="f"><span>المسابقة</span><select class="in" name="competitionId">${comps.map(c => `<option value="${esc(c.id)}" ${c.id === (preset.competitionId || KS) ? 'selected' : ''}>${esc(compName(c))}</option>`).join('')}</select></label>
+        <label class="f"><span>الجمعية</span><select class="in" name="association">${C.associations.map(a => `<option ${a === preset.association ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+        <label class="f"><span>القسم</span><select class="in" name="section">${secs.map(s => `<option value="${s.id}" ${s.id === preset.section ? 'selected' : ''}>${s.name}</option>`).join('')}</select></label>
+        <label class="f"><span>الجنسية</span><select class="in" name="nationality"><option value="saudi">سعودي</option><option value="other">غير سعودي</option></select></label>
+        <label class="f"><span>الفرع</span><select class="in" name="branch">${C.branches.map(b => `<option value="${b.id}" ${b.id === preset.branch ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>
+        <label class="f"><span>المسار</span><select class="in" name="path"></select></label>
+        <div class="f" style="grid-column:1/-1"><span>تاريخ الميلاد (هجري)</span>
+          <div class="btn-row" style="flex-wrap:nowrap"><input class="in" name="bd" type="number" min="1" max="30" placeholder="اليوم" required>
+          <select class="in" name="bm">${HM.map((x, i) => `<option value="${i + 1}">${x}</option>`).join('')}</select>
+          <input class="in" name="by" type="number" min="1380" max="1450" placeholder="السنة" required></div><div class="hint" data-cut></div></div>
+        <div class="f" style="grid-column:1/-1"><span>شروط المشاركة (يُقرّ بها المشرف بعد التحقق)</span><div data-decl class="grid" style="gap:6px"></div></div>
+      </div>
+      <div data-prob style="margin-top:12px"></div>
+      <div class="btn-row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-c>تراجع</button><button class="btn primary" data-ok>تسجيل</button></div></form></div>`);
+    const f = m.querySelector('form');
+    const fillPaths = () => { const b = branchOf(f.branch.value); f.path.innerHTML = b.paths.map(p => `<option value="${p.id}" ${p.id === preset.path ? 'selected' : ''}>${esc(b.paths.length > 1 ? p.name + ': ' + p.label : p.label)}</option>`).join(''); };
+    const fillDecl = () => {
+      const keep = new Set([...f.querySelectorAll('[data-decl] input:checked')].map(i => i.value));
+      f.querySelector('[data-decl]').innerHTML = C.eligibility.filter(e => !e.branches || e.branches.includes(f.branch.value))
+        .map(e => `<label class="chk"><input type="checkbox" value="${e.id}" ${keep.has(e.id) ? 'checked' : ''}> <span>${esc(e.text)}</span></label>`).join('');
+    };
+    const read = () => ({
+      name: f.name.value.trim().replace(/\s+/g, ' '), competitionId: f.competitionId.value, competitionName: compName(comps.find(c => c.id === f.competitionId.value)),
+      association: f.association.value, section: f.section.value, nationality: f.nationality.value, branch: f.branch.value, path: f.path.value,
+      birth: [+f.by.value, +f.bm.value, +f.bd.value], declarations: [...f.querySelectorAll('[data-decl] input:checked')].map(i => i.value),
+    });
+    const check = () => {
+      const d = read(); const b = branchOf(d.branch);
+      f.querySelector('[data-cut]').textContent = isKS(d.competitionId) && b.birthNotBefore ? `شرط العمر في ${b.short}: ألّا يزيد على ${ar(b.maxAge)} سنة (من مواليد ${cutoffText(b.birthNotBefore)} فما بعد).` : '';
+      const p = eligibilityProblems(d);
+      const partial = !f.by.value || !f.bd.value;
+      f.querySelector('[data-prob]').innerHTML = p.length && !partial ? `<div class="notice err"><b>المتسابق غير مستوفٍ شروط المشاركة، ولا تُكمل بياناته:</b><ul style="margin:6px 0 0">${p.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+      f.querySelector('[data-ok]').disabled = p.length > 0;
+      return p;
+    };
+    f.branch.onchange = () => { fillPaths(); fillDecl(); check(); };
+    f.oninput = f.onchange = check;
+    f.branch.onchange = () => { fillPaths(); fillDecl(); check(); };
+    fillPaths(); fillDecl();
+    if (preset.birth) { f.by.value = preset.birth[0]; f.bm.value = preset.birth[1]; f.bd.value = preset.birth[2]; }
+    check();
+    m.querySelector('[data-c]').onclick = () => { m.remove(); res(null); };
+    f.onsubmit = e => { e.preventDefault(); if (check().length) return; const d = read(); m.remove(); res(d); };
+    document.body.appendChild(m); f.name.focus();
+  });
+}
+
+async function contestantsTab(body, me) {
+  const C = cfg();
+  const comps = await listCompetitions(store);
+  const st = { competitionId: KS, association: '', branch: '', q: '' };
+  let rows = [];
+  body.innerHTML = `
+    <div class="card">
+      <div class="card-h"><h2>المتسابقون</h2><span class="sub">تُسجَّل بياناتهم هنا، فيختار كل متسابق اسمه في شاشته</span><span class="sp"></span>
+        <button class="btn primary" data-add>تسجيل متسابق</button><button class="btn" data-imp>استيراد من Excel</button><button class="btn ghost" data-tpl>قالب الاستيراد</button></div>
+      <div class="notice info" style="margin-bottom:14px">في «مسابقة الملك سلمان» تُطبَّق شروط المشاركة في خطة المسابقة: الجنسية السعودية، والعمر بحسب الفرع (الأول: ٢٩ سنة فأقل؛ ومن الثاني إلى الخامس: ٢٤ سنة فأقل؛ والسادس: ١٨ سنة فأقل)، وإقرار المشرف ببقية الشروط. ومن لم يستوفِها لا تُكمل بياناته.</div>
+      <div class="filters">
+        <input class="in" data-f="q" placeholder="بحث بالاسم…">
+        <select class="in" data-f="competitionId">${comps.map(c => `<option value="${esc(c.id)}" ${c.id === KS ? 'selected' : ''}>${esc(compName(c))}</option>`).join('')}</select>
+        <select class="in" data-f="association"><option value="">كل الجمعيات</option>${C.associations.map(a => `<option>${esc(a)}</option>`).join('')}</select>
+        <select class="in" data-f="branch"><option value="">كل الفروع</option>${C.branches.map(b => `<option value="${b.id}">${esc(b.short)}</option>`).join('')}</select>
+      </div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>#</th><th>الاسم</th><th>الجمعية</th>${me.section === 'all' ? '<th>القسم</th>' : ''}<th>الفرع والمسار</th><th>تاريخ الميلاد</th><th>الحالة</th><th></th></tr></thead><tbody data-rows></tbody></table></div>
+    </div>`;
+  $$('[data-f]', body).forEach(el => el[el.tagName === 'INPUT' ? 'oninput' : 'onchange'] = () => { st[el.dataset.f] = el.value; draw(); });
+  let roster = {};
+  function draw() {
+    const l = rows.filter(r => (r.competitionId || KS) === st.competitionId && (!st.association || r.association === st.association) && (!st.branch || r.branch === st.branch) && (!st.q || r.name.includes(st.q.trim())))
+      .sort((a, b) => (a.association + a.name).localeCompare(b.association + b.name, 'ar'));
+    $('[data-rows]', body).innerHTML = l.map((r, i) => { const used = roster[r.id]?.entryId; return `<tr><td class="num">${ar(i + 1)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.association)}</td>${me.section === 'all' ? `<td>${esc(sectionName(r.section))}</td>` : ''}
+      <td>${esc(pathFull(r.path))}</td><td>${hijriText(r.birth)}</td><td>${used ? '<span class="pill ok">اختار نموذجه</span>' : '<span class="pill">لم يُختبر</span>'}</td>
+      <td><div class="btn-row" style="flex-wrap:nowrap">${used ? `<button class="btn sm ghost" data-free="${r.id}">إتاحة من جديد</button>` : `<button class="btn sm" data-edit="${r.id}">تعديل</button>`}<button class="btn sm danger" data-del="${r.id}">حذف</button></div></td></tr>`; }).join('')
+      || `<tr><td colspan="8" class="muted center" style="padding:26px">لا يوجد متسابقون مسجّلون بهذه التصفية.</td></tr>`;
+  }
+  const u1 = store.listenQuery('contestants', secWhere(me), l => { rows = l; draw(); });
+  const u2 = store.listenQuery('roster', secWhere(me), l => { roster = Object.fromEntries(l.map(r => [r.id, r])); draw(); });
+  onLeave(() => { u1(); u2(); });
+  $('[data-add]', body).onclick = async () => {
+    const d = await contestantForm(me, comps, { competitionId: st.competitionId, association: st.association || undefined, branch: st.branch || undefined, section: me.section === 'all' ? undefined : me.section });
+    if (!d) return;
+    if (rows.some(r => r.name === d.name && r.competitionId === d.competitionId && r.association === d.association)) return toast('هذا الاسم مسجّل من قبل في الجمعية نفسها', 'err');
+    try { await saveContestant(d, me); toast(`سُجّل ${d.name}`, 'ok'); } catch (e) { toast(e.message, 'err'); }
+  };
+  $('[data-rows]', body).onclick = async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const r = rows.find(x => x.id === (t.dataset.del || t.dataset.edit || t.dataset.free));
+    if (t.dataset.del && await confirmBox({ title: 'حذف المتسابق', body: `سيُحذف «${esc(r.name)}» من قائمة المسجّلين. نتيجته إن وُجدت تبقى محفوظة.`, ok: 'حذف', danger: true })) {
+      await store.deleteDoc(`roster/${r.id}`); await store.deleteDoc(`contestants/${r.id}`); toast('حُذف', 'ok');
+    }
+    if (t.dataset.edit) {
+      const d = await contestantForm(me, comps, r); if (!d) return;
+      await saveContestant({ ...d, id: r.id }, me); toast('حُفظ', 'ok');
+    }
+    if (t.dataset.free && await confirmBox({ title: 'إتاحة الاسم من جديد', body: `يستطيع «${esc(r.name)}» اختيار نموذج جديد. استعمل هذا عند إعادة الاختبار بقرار اللجنة فقط.`, ok: 'إتاحة' })) {
+      const { entryId, usedAt, id, ...rest } = roster[r.id]; await store.setDoc(`roster/${r.id}`, rest); toast('أُتيح الاسم', 'ok');
+    }
+  };
+  const COLS = ['الاسم الرباعي', 'يوم الميلاد', 'شهر الميلاد (رقم)', 'سنة الميلاد (هجري)', 'الجنسية (سعودي/غير سعودي)', 'الجمعية', 'القسم (بنين/بنات)', 'الفرع (من ١ إلى ٦)', 'المسار (رقم، عند تعدد المسارات)'];
+  $('[data-tpl]', body).onclick = async () => {
+    const X = await loadXLSX().catch(e => toast(e.message, 'err')); if (!X) return;
+    const ws = X.utils.aoa_to_sheet([COLS, ['', 1, 9, 1430, 'سعودي', C.associations[0], 'بنين', 3, 1]]);
+    ws['!cols'] = COLS.map(c => ({ wch: c.length + 4 }));
+    const wb = X.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; X.utils.book_append_sheet(wb, ws, 'المتسابقون'); X.writeFile(wb, 'قالب-تسجيل-المتسابقين.xlsx');
+  };
+  $('[data-imp]', body).onclick = () => {
+    const inp = h('<input type="file" accept=".xlsx,.xls,.csv" hidden>'); document.body.appendChild(inp);
+    inp.onchange = async () => {
+      const file = inp.files[0]; inp.remove(); if (!file) return;
+      const X = await loadXLSX().catch(e => toast(e.message, 'err')); if (!X) return;
+      const wb = X.read(await file.arrayBuffer()); const aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' }).slice(1).filter(r => String(r[0]).trim());
+      const latin = x => +String(x).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+      let agreed = false; const onChg = ev => { if (ev.target.matches?.('[data-agree]')) agreed = ev.target.checked; };
+      document.addEventListener('change', onChg);
+      const ok = await confirmBox({ title: `استيراد ${ar(aoa.length)} متسابقًا`, body: `<label class="chk"><input type="checkbox" data-agree> <span>أُقرّ بأن المتسابقين في الملف مستوفون بقية شروط المشاركة في الخطة (غير الجنسية والعمر).</span></label><p class="muted">يُرفض كل صف لا يستوفي الجنسية أو العمر، ويظهر سبب رفضه.</p>`, ok: 'استيراد' });
+      document.removeEventListener('change', onChg);
+      if (!ok) return;
+      const good = [], bad = [];
+      for (const [i, r] of aoa.entries()) {
+        const b = C.branches[latin(r[7]) - 1]; const sec = String(r[6]).includes('بنات') ? 'girls' : 'boys';
+        const d = { name: String(r[0]).trim().replace(/\s+/g, ' '), birth: [latin(r[3]), latin(r[2]), latin(r[1])], nationality: String(r[4]).includes('غير') ? 'other' : 'saudi',
+          association: String(r[5]).trim(), section: sec, competitionId: st.competitionId, competitionName: compName(comps.find(c => c.id === st.competitionId)),
+          branch: b?.id, path: b ? (b.paths[(latin(r[8]) || 1) - 1] || b.paths[0]).id : '', declarations: agreed ? C.eligibility.map(e => e.id) : [] };
+        const p = !b ? ['رقم الفرع غير صحيح.'] : !C.associations.includes(d.association) ? ['اسم الجمعية غير مطابق لقائمة الجمعيات.'] : (me.section !== 'all' && sec !== me.section) ? ['القسم ليس من صلاحيتك.'] : eligibilityProblems(d);
+        if (rows.some(x => x.name === d.name && x.competitionId === d.competitionId && x.association === d.association)) p.push('مسجّل من قبل.');
+        (p.length ? bad : good).push({ row: i + 2, d, p });
+      }
+      for (const g of good) await saveContestant(g.d, me);
+      await confirmBox({ title: 'نتيجة الاستيراد', body: `سُجّل ${ar(good.length)} متسابقًا.${bad.length ? `<p><b>لم يُسجَّل ${ar(bad.length)}:</b></p><ul>${bad.map(x => `<li>الصف ${ar(x.row)} — ${esc(x.d.name)}: ${esc(x.p.join(' '))}</li>`).join('')}</ul>` : ''}`, ok: 'حسنًا', cancel: 'إغلاق' });
+    };
+    inp.click();
+  };
+}
 
 // ---------------------------------------------------------------- النتائج
 async function resultsTab(body, me) {
@@ -50,7 +220,7 @@ async function resultsTab(body, me) {
       <div class="btn-row" style="margin-bottom:12px"><span class="live">تصل النتائج لحظيًّا</span><span class="sp"></span><button class="btn sm" data-xl>تصدير Excel</button></div>
       <div class="table-wrap"><table class="t"><thead><tr>
         <th data-s="rank">الترتيب</th><th data-s="name">المتسابق</th><th data-s="association">الجمعية</th>${me.section === 'all' ? '<th data-s="section">القسم</th>' : ''}<th data-s="path">الفرع والمسار</th><th data-s="formNumber">النموذج</th>
-        <th data-s="hifz">الحفظ</th><th data-s="tajweed">التجويد</th><th data-s="tilawa">التلاوة</th><th data-s="total">المجموع</th><th>الحالة</th><th></th></tr></thead><tbody data-rows></tbody></table></div>
+        <th>درجات المجالات</th><th data-s="total">المجموع</th><th>الحالة</th><th></th></tr></thead><tbody data-rows></tbody></table></div>
     </div>`;
   const fillPaths = () => {
     const sel = $('[data-f="path"]', body);
@@ -60,10 +230,10 @@ async function resultsTab(body, me) {
   };
   fillPaths();
   $$('[data-f]', body).forEach(el => el[el.tagName === 'INPUT' ? 'oninput' : 'onchange'] = () => { st[el.dataset.f] = el.value; if (el.dataset.f === 'branch') fillPaths(); draw(); });
-  $$('th[data-s]', body).forEach(th => th.onclick = () => { const k = th.dataset.s; st.dir = st.sort === k ? -st.dir : (['total', 'hifz', 'tajweed', 'tilawa'].includes(k) ? -1 : 1); st.sort = k; draw(); });
+  $$('th[data-s]', body).forEach(th => th.onclick = () => { const k = th.dataset.s; st.dir = st.sort === k ? -st.dir : (k === 'total' ? -1 : 1); st.sort = k; draw(); });
   const filtered = () => rows.filter(r => (!st.q || r.name.includes(st.q.trim())) && (!st.competitionId || (r.competitionId || 'king-salman') === st.competitionId) && (!st.section || r.section === st.section) && (!st.branch || r.branch === st.branch) && (!st.path || r.path === st.path) && (!st.association || r.association === st.association));
   $('[data-xl]', body).onclick = () => exportExcel(filtered()).catch(e => toast(e.message, 'err'));
-  const val = (r, k) => ({ rank: r._rank ?? 9999, total: r.final?.total ?? -1, hifz: r.final?.parts.hifz ?? -1, tajweed: r.final?.parts.tajweed ?? -1, tilawa: r.final?.parts.tilawa ?? -1, path: pathFull(r.path) }[k] ?? r[k]);
+  const val = (r, k) => ({ rank: r._rank ?? 9999, total: r.final?.total ?? -1, path: pathFull(r.path) }[k] ?? r[k]);
   function draw() {
     const list = filtered().sort((a, b) => { const x = val(a, st.sort), y = val(b, st.sort); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
     const fin = rows.filter(r => r.locked);
@@ -74,16 +244,16 @@ async function resultsTab(body, me) {
     $('[data-rows]', body).innerHTML = list.map(r => `<tr>
       <td class="rank">${r._rank ? ar(r._rank) : '—'}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.association)}</td>${me.section === 'all' ? `<td>${esc(sectionName(r.section))}</td>` : ''}
       <td>${esc(pathFull(r.path))}<br><small class="muted">${esc(r.competitionName || '')}</small></td><td class="num">${ar(r.formNumber)}</td>
-      <td>${fmt(r.final?.parts.hifz)}</td><td>${fmt(r.final?.parts.tajweed)}</td><td>${fmt(r.final?.parts.tilawa)}</td><td><b class="num" style="font-size:17px">${fmt(r.final?.total)}</b></td>
+      <td style="white-space:normal;min-width:150px"><small>${esc(partsText(r))}</small></td><td><b class="num" style="font-size:17px">${fmt(r.final?.total)}</b></td>
       <td>${r.locked ? '<span class="pill ok">نهائية</span>' : `<span class="pill warn">${ar(r.submittedCount || 0)} من ${ar(r.expectedJudges || r.Q && Object.keys(r.judgeNames || {}).length || 1)}</span>`}</td>
-      <td><div class="btn-row" style="flex-wrap:nowrap"><button class="btn sm" data-p="${r.id}" title="${PDF_HINT}">نتيجة المتسابق PDF</button><button class="btn sm ghost" data-u="${r.id}">فتح القفل</button></div></td></tr>`).join('')
+      <td><div class="btn-row" style="flex-wrap:nowrap"><button class="btn sm" data-p="${r.id}" title="${PDF_HINT}">نتيجة المتسابق</button><button class="btn sm ghost" data-u="${r.id}">فتح القفل</button></div></td></tr>`).join('')
       || `<tr><td colspan="12" class="muted center" style="padding:30px">لا نتائج بعد.</td></tr>`;
   }
   $('[data-rows]', body).onclick = async e => {
     const p = e.target.closest('[data-p]')?.dataset.p, u = e.target.closest('[data-u]')?.dataset.u;
     if (p) {
       const r = rows.find(x => x.id === p); const scores = await store.query(`results/${p}/scores`, []); const s = await getSettings();
-      printIndividual(r, scores, s.scoring);
+      printIndividual(r, scores, s);
     }
     if (u) unlock(rows.find(x => x.id === u));
   };
@@ -117,12 +287,12 @@ async function reportsTab(body, me) {
       <form class="card" data-r="branch"><div class="card-h"><h2>كشف نتائج فرع</h2><span class="sub">مرتّب بحسب الدرجات</span></div>
         <div class="grid" style="gap:10px">${compSel}<label class="f"><span>الفرع والمسار</span><select class="in" name="path">${paths}</select></label>${secSel}
         <label class="f"><span>الجمعية (اختياري)</span><select class="in" name="association"><option value="">كل الجمعيات</option>${C.associations.map(a => `<option>${esc(a)}</option>`).join('')}</select></label>
-        <button class="btn primary">تصدير PDF</button></div></form>
+        <button class="btn primary">معاينة وتنزيل PDF</button></div></form>
       <form class="card" data-r="assoc"><div class="card-h"><h2>تقرير إحصائي لجمعية</h2></div>
         <div class="grid" style="gap:10px">${compSel}<label class="f"><span>الجمعية</span><select class="in" name="association">${C.associations.map(a => `<option>${esc(a)}</option>`).join('')}</select></label>${secSel}
-        <button class="btn primary">تصدير PDF</button></div></form>
+        <button class="btn primary">معاينة وتنزيل PDF</button></div></form>
       <form class="card" data-r="general"><div class="card-h"><h2>التقرير العام</h2></div>
-        <div class="grid" style="gap:10px">${compSel}${secSel}<button class="btn primary">تصدير PDF</button></div></form>
+        <div class="grid" style="gap:10px">${compSel}${secSel}<button class="btn primary">معاينة وتنزيل PDF</button></div></form>
       <div class="card"><div class="card-h"><h2>نتيجة كل متسابق</h2></div>
         <p class="muted">من تبويب «النتائج» زر «نتيجة المتسابق PDF»: أسماء لجنة التحكيم، ودرجات كل محكّم، والمتوسط محسوبًا تلقائيًّا، واستمارة كل محكّم؛ ويُحفظ الملف باسم المتسابق.</p>
         <button class="btn" data-xl>تصدير جميع النتائج Excel</button></div>
@@ -132,9 +302,9 @@ async function reportsTab(body, me) {
   const cname = f => compName(comps.find(c => c.id === f.comp.value));
   $$('form[data-r]', body).forEach(f => f.onsubmit = e => {
     e.preventDefault();
-    if (f.dataset.r === 'branch') printBranch(byComp(f), { path: f.path.value, section: sec(f), association: f.association.value, competition: cname(f) });
-    if (f.dataset.r === 'assoc') printAssociation(byComp(f), f.association.value, sec(f), cname(f));
-    if (f.dataset.r === 'general') printGeneral(byComp(f), sec(f), cname(f));
+    if (f.dataset.r === 'branch') printBranch(byComp(f), { path: f.path.value, section: sec(f), association: f.association.value, competition: cname(f), competitionId: f.comp.value });
+    if (f.dataset.r === 'assoc') printAssociation(byComp(f), f.association.value, sec(f), cname(f), f.comp.value);
+    if (f.dataset.r === 'general') printGeneral(byComp(f), sec(f), cname(f), f.comp.value);
   });
   $('[data-xl]', body).onclick = () => exportExcel(rows).catch(e => toast(e.message, 'err'));
   listenResults(me, l => { rows = l; });
@@ -225,41 +395,41 @@ async function settingsTab(body, me) {
   const s = mergeSettings(raw);
   const S = s.scoring;
   const can = me.section === 'all';
-  const mx = id => S.perQuestion.find(p => p.id === id).max;
+  const KEYS = ['hifz', 'adaa', 'tajweed', 'dirayah', 'tafsir'];
   body.innerHTML = `<form class="card" data-f>
     <div class="card-h"><h2>الإعدادات العامة</h2>${can ? '' : '<span class="pill warn">التعديل للإدارة العليا</span>'}</div>
-    <div class="notice info" style="margin-bottom:16px">في كل سؤال ثلاثة بنود: الحفظ، وتطبيق أحكام التجويد، والتلاوة والترتيل؛ تُقسم درجة كل بند على أسئلة النموذج، ويرصد المحكّم علامة لنصف الدرجة وعلامة للدرجة.</div>
-    <h3 style="font-size:18px;margin:6px 0 10px;color:var(--bronze-deep)">عدد الأسئلة في كل نموذج</h3>
-    <div class="grid g4">${C.branches.map(b => `<label class="f"><span>${esc(b.name)}</span><input class="in" type="number" min="1" max="${b.questions}" name="q_${b.id}" value="${s.questions[b.id]}"><div class="hint">الحد الأعلى ${ar(b.questions)} (عدد أسئلة النماذج المولّدة)</div></label>`).join('')}</div>
-    <h3 style="font-size:18px;margin:18px 0 10px;color:var(--bronze-deep)">الدرجات</h3>
-    <div class="grid g4">
-      <label class="f"><span>الحفظ</span><input class="in" type="number" step="0.5" name="m_hifz" value="${mx('hifz')}"></label>
-      <label class="f"><span>تطبيق أحكام التجويد</span><input class="in" type="number" step="0.5" name="m_tajweed" value="${mx('tajweed')}"></label>
-      <label class="f"><span>التلاوة والترتيل</span><input class="in" type="number" step="0.5" name="m_tilawa" value="${mx('tilawa')}"></label>
-      <label class="f"><span>مدة المؤقّت لكل سؤال (بالدقائق)</span><input class="in" type="number" step="0.5" min="0.5" name="timer" value="${s.timerSeconds / 60}"></label>
-      <label class="f"><span>قيمة العلامة الصغرى</span><input class="in" type="number" step="0.25" name="mv_s" value="${S.markValues.small}"><div class="hint">الآن: نصف درجة</div></label>
-      <label class="f"><span>قيمة علامة الدرجة</span><input class="in" type="number" step="0.25" name="mv_f" value="${S.markValues.full}"></label>
-      <label class="f" style="grid-column:span 2"><span>السؤال الذي «لم يُجب» فيه المتسابق</span><select class="in" name="noans"><option value="1" ${S.noAnswerZeroesQuestion ? 'selected' : ''}>تُصفَّر درجاته الثلاث في ذلك السؤال</option><option value="0" ${!S.noAnswerZeroesQuestion ? 'selected' : ''}>تُحسب بالعلامات المرصودة فقط</option></select></label>
+    <div class="notice info" style="margin-bottom:16px">الدرجات ونظام الحسم مأخوذة من «نظام لجنة التحكيم» في خطة المسابقة: في الحفظ يُحسم بالتنبيه درجة، وبالفتح بعده درجة أخرى، وبالفتح دون تنبيه درجتان؛ وفي التجويد نصف درجة لكل خطأ؛ وفي حسن الأداء علامة لنصف الدرجة وعلامة للدرجة؛ ولكل سؤال من أسئلة الدراية أو التفسير درجتان.</div>
+    <h3 style="font-size:18px;margin:6px 0 10px;color:var(--bronze-deep)">عدد أسئلة التلاوة في كل نموذج</h3>
+    <div class="grid g3">${C.branches.map(b => `<label class="f"><span>${esc(b.name)}</span><input class="in" type="number" min="1" max="${b.questions}" name="q_${b.id}" value="${s.questions[b.id]}"><div class="hint">بحسب الخطة: ${ar(b.questions)}${b.extra ? ` ومعها ${ar(b.extra.count)} أسئلة في ${esc(S.fieldNames[b.extra.type])}` : ''}</div></label>`).join('')}</div>
+    <h3 style="font-size:18px;margin:18px 0 10px;color:var(--bronze-deep)">درجات المجالات في كل فرع</h3>
+    <div class="table-wrap"><table class="t"><thead><tr><th>الفرع</th>${KEYS.map(k => `<th>${esc(S.fieldNames[k])}</th>`).join('')}<th>المجموع</th></tr></thead><tbody>
+      ${C.branches.map(b => `<tr><td>${esc(b.short)}</td>${KEYS.map(k => `<td>${b.scores[k] != null ? `<input class="in sm" style="width:70px" type="number" step="0.5" min="0" name="f_${b.id}_${k}" value="${s.fields[b.id][k]}">` : '—'}</td>`).join('')}<td class="num" data-sum="${b.id}"></td></tr>`).join('')}</tbody></table></div>
+    <div class="grid g2" style="margin-top:14px">
+      <label class="f"><span>السؤال الذي «لم يُجب» فيه المتسابق</span><select class="in" name="noans"><option value="1" ${S.noAnswerZeroesQuestion ? 'selected' : ''}>تُصفَّر درجاته في ذلك السؤال</option><option value="0" ${!S.noAnswerZeroesQuestion ? 'selected' : ''}>تُحسب بالعلامات المرصودة فقط</option></select></label>
     </div>
     <h3 style="font-size:18px;margin:18px 0 10px;color:var(--bronze-deep)">توليد النماذج</h3>
     <div class="grid g4">
-      <label class="f"><span>مقدار القراءة (أسطر)</span><input class="in" type="number" name="lines" value="${s.linesPerQuestion}"></label>
+      <label class="f"><span>الحد الأعلى لمقدار القراءة (أسطر)</span><input class="in" type="number" name="lines" value="${s.linesPerQuestion}"></label>
       <label class="f"><span>نسبة السهل</span><input class="in" type="number" step="0.05" name="d_easy" value="${s.difficultyTargets.easy}"></label>
       <label class="f"><span>نسبة المتوسط</span><input class="in" type="number" step="0.05" name="d_medium" value="${s.difficultyTargets.medium}"></label>
       <label class="f"><span>نسبة الصعب</span><input class="in" type="number" step="0.05" name="d_hard" value="${s.difficultyTargets.hard}"></label>
     </div>
-    <div class="hint">النماذج الحالية مولّدة بـ${ar(C.linesPerQuestion)} سطرًا. تغيير هذه الحقول الثلاثة الأخيرة يُطبَّق عند إعادة توليد النماذج (انظر README).</div>
+    <div class="hint">النماذج الحالية: لا يتجاوز السؤال ${ar(C.linesPerQuestion)} سطرًا في جميع الفروع. تغيير حقول التوليد يُطبَّق عند إعادة توليد النماذج (انظر README).</div>
     <div class="btn-row" style="margin-top:18px"><button class="btn primary" ${can ? '' : 'disabled'}>حفظ الإعدادات</button></div></form>`;
-  $('[data-f]', body).onsubmit = async e => {
-    e.preventDefault(); const f = e.target;
-    const tot = +f.m_hifz.value + +f.m_tajweed.value + +f.m_tilawa.value;
-    if (Math.abs(tot - 100) > 1e-6 && !(await confirmBox({ title: 'تنبيه', body: `مجموع الدرجات ${fmt(tot)} لا يساوي ١٠٠. هل تريد الحفظ؟`, ok: 'حفظ' }))) return;
+  const f = $('[data-f]', body);
+  const sums = () => C.branches.forEach(b => { $(`[data-sum="${b.id}"]`, body).textContent = fmt(KEYS.reduce((t, k) => t + (b.scores[k] != null ? +f[`f_${b.id}_${k}`].value : 0), 0)); });
+  f.oninput = sums; sums();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const fields = Object.fromEntries(C.branches.map(b => [b.id, Object.fromEntries(KEYS.filter(k => b.scores[k] != null).map(k => [k, +f[`f_${b.id}_${k}`].value]))]));
+    const bad = C.branches.filter(b => Math.abs(Object.values(fields[b.id]).reduce((x, y) => x + y, 0) - 100) > 1e-6);
+    if (bad.length && !(await confirmBox({ title: 'تنبيه', body: `مجموع الدرجات لا يساوي ١٠٠ في: ${bad.map(b => esc(b.short)).join('، ')}. هل تريد الحفظ؟`, ok: 'حفظ' }))) return;
     await store.setDoc('settings/main', {
       questions: Object.fromEntries(C.branches.map(b => [b.id, Math.min(b.questions, Math.max(1, +f['q_' + b.id].value))])),
-      timerSeconds: Math.round(+f.timer.value * 60),
+      fields,
       linesPerQuestion: +f.lines.value,
       difficultyTargets: { easy: +f.d_easy.value, medium: +f.d_medium.value, hard: +f.d_hard.value },
-      scoring: { max: { hifz: +f.m_hifz.value, tajweed: +f.m_tajweed.value, tilawa: +f.m_tilawa.value }, markValues: { small: +f.mv_s.value, full: +f.mv_f.value }, noAnswerZeroesQuestion: f.noans.value === '1' },
+      scoring: { noAnswerZeroesQuestion: f.noans.value === '1' },
       updatedAt: Date.now(), updatedBy: me.name,
     });
     toast('حُفظت الإعدادات', 'ok');

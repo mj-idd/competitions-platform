@@ -3,7 +3,7 @@
  "pathName": "المسار الثاني",
  "pathLabel": "من الناس إلى الأحقاف (الأجزاء 26 إلى 30)",
  "branch": "b5",
- "branchName": "خمسة أجزاء",
+ "branchName": "الفرع السادس: خمسة أجزاء",
  "bounds": {
   "from": [
    46,
@@ -26,709 +26,6 @@
     {
      "n": 1,
      "start": {
-      "surah": 53,
-      "ayah": 27,
-      "surahName": "سورة النجم",
-      "page": 527,
-      "line": 1
-     },
-     "end": {
-      "surah": 53,
-      "ayah": 44,
-      "surahName": "سورة النجم",
-      "page": 527,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "إِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ لَيُسَمُّونَ ٱلْمَلَـٰٓئِكَةَ …",
-     "difficulty": "hard",
-     "difficultyScore": 75,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 25,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة",
-      "متشابه لفظي (4 مواضع)"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 56,
-      "ayah": 45,
-      "surahName": "سورة الواقعة",
-      "page": 535,
-      "line": 12
-     },
-     "end": {
-      "surah": 56,
-      "ayah": 70,
-      "surahName": "سورة الواقعة",
-      "page": 536,
-      "line": 12
-     },
-     "textLines": 16,
-     "opening": "إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُتْرَفِينَ",
-     "difficulty": "hard",
-     "difficultyScore": 72,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 57,
-      "similarity": 3,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 80,
-      "ayah": 41,
-      "surahName": "سورة عبس",
-      "page": 586,
-      "line": 1
-     },
-     "end": {
-      "surah": 82,
-      "ayah": 5,
-      "surahName": "سورة الإنفطار",
-      "page": 587,
-      "line": 5
-     },
-     "textLines": 16,
-     "opening": "تَرْهَقُهَا قَتَرَةٌ",
-     "difficulty": "easy",
-     "difficultyScore": 21,
-     "position": "خاتمة السورة",
-     "factors": {
-      "position": 30,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 2,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 54,
-      "ayah": 28,
-      "surahName": "سورة القمر",
-      "page": 530,
-      "line": 1
-     },
-     "end": {
-      "surah": 54,
-      "ayah": 49,
-      "surahName": "سورة القمر",
-      "page": 530,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "وَنَبِّئْهُمْ أَنَّ ٱلْمَآءَ قِسْمَةٌۢ بَيْنَهُمْ ۖ كُلُّ …",
-     "difficulty": "medium",
-     "difficultyScore": 53,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 58,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 65,
-      "ayah": 6,
-      "surahName": "سورة الطلاق",
-      "page": 559,
-      "line": 1
-     },
-     "end": {
-      "surah": 65,
-      "ayah": 12,
-      "surahName": "سورة الطلاق",
-      "page": 559,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "أَسْكِنُوهُنَّ مِنْ حَيْثُ سَكَنتُم مِّن وُجْدِكُمْ وَلَا …",
-     "difficulty": "medium",
-     "difficultyScore": 47,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 56,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 71,
-      "ayah": 5,
-      "surahName": "سورة نوح",
-      "page": 570,
-      "line": 11
-     },
-     "end": {
-      "surah": 71,
-      "ayah": 24,
-      "surahName": "سورة نوح",
-      "page": 571,
-      "line": 10
-     },
-     "textLines": 15,
-     "opening": "قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا",
-     "difficulty": "hard",
-     "difficultyScore": 70,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 25,
-      "surahLength": 0,
-      "rarity": 0
-     },
-     "notes": [
-      "متشابه لفظي (9 مواضع)"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 3,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 48,
-      "ayah": 25,
-      "surahName": "سورة الفتح",
-      "page": 514,
-      "line": 3
-     },
-     "end": {
-      "surah": 48,
-      "ayah": 29,
-      "surahName": "سورة الفتح",
-      "page": 515,
-      "line": 6
-     },
-     "textLines": 19,
-     "opening": "هُمُ ٱلَّذِينَ كَفَرُوا۟ وَصَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ …",
-     "difficulty": "medium",
-     "difficultyScore": 51,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 69,
-      "ayah": 13,
-      "surahName": "سورة الحاقة",
-      "page": 567,
-      "line": 3
-     },
-     "end": {
-      "surah": 69,
-      "ayah": 41,
-      "surahName": "سورة الحاقة",
-      "page": 568,
-      "line": 3
-     },
-     "textLines": 16,
-     "opening": "فَإِذَا نُفِخَ فِى ٱلصُّورِ نَفْخَةٌۭ وَٰحِدَةٌۭ",
-     "difficulty": "hard",
-     "difficultyScore": 69,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 48,
-      "similarity": 8,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 72,
-      "ayah": 14,
-      "surahName": "سورة الجن",
-      "page": 573,
-      "line": 1
-     },
-     "end": {
-      "surah": 72,
-      "ayah": 28,
-      "surahName": "سورة الجن",
-      "page": 573,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "وَأَنَّا مِنَّا ٱلْمُسْلِمُونَ وَمِنَّا ٱلْقَـٰسِطُونَ ۖ فَمَنْ …",
-     "difficulty": "medium",
-     "difficultyScore": 50,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 57,
-      "similarity": 2,
-      "surahLength": 0,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 4,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 48,
-      "ayah": 16,
-      "surahName": "سورة الفتح",
-      "page": 513,
-      "line": 1
-     },
-     "end": {
-      "surah": 48,
-      "ayah": 23,
-      "surahName": "سورة الفتح",
-      "page": 513,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "قُل لِّلْمُخَلَّفِينَ مِنَ ٱلْأَعْرَابِ سَتُدْعَوْنَ إِلَىٰ قَوْمٍ …",
-     "difficulty": "medium",
-     "difficultyScore": 52,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 57,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 58,
-      "ayah": 10,
-      "surahName": "سورة المجادلة",
-      "page": 543,
-      "line": 10
-     },
-     "end": {
-      "surah": 58,
-      "ayah": 17,
-      "surahName": "سورة المجادلة",
-      "page": 544,
-      "line": 10
-     },
-     "textLines": 16,
-     "opening": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَـٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا۟ …",
-     "difficulty": "hard",
-     "difficultyScore": 67,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 75,
-      "ayah": 4,
-      "surahName": "سورة القيامة",
-      "page": 577,
-      "line": 9
-     },
-     "end": {
-      "surah": 75,
-      "ayah": 39,
-      "surahName": "سورة القيامة",
-      "page": 578,
-      "line": 9
-     },
-     "textLines": 16,
-     "opening": "بَلَىٰ قَـٰدِرِينَ عَلَىٰٓ أَن نُّسَوِّىَ بَنَانَهُۥ",
-     "difficulty": "medium",
-     "difficultyScore": 51,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 43,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 5,
-   "difficultyTotal": 169,
-   "difficultyAvg": 56.3,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 53,
-      "ayah": 45,
-      "surahName": "سورة النجم",
-      "page": 528,
-      "line": 1
-     },
-     "end": {
-      "surah": 54,
-      "ayah": 9,
-      "surahName": "سورة القمر",
-      "page": 529,
-      "line": 3
-     },
-     "textLines": 16,
-     "opening": "وَأَنَّهُۥ خَلَقَ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰ",
-     "difficulty": "medium",
-     "difficultyScore": 45,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 50,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 64,
-      "ayah": 3,
-      "surahName": "سورة التغابن",
-      "page": 556,
-      "line": 4
-     },
-     "end": {
-      "surah": 64,
-      "ayah": 11,
-      "surahName": "سورة التغابن",
-      "page": 557,
-      "line": 4
-     },
-     "textLines": 16,
-     "opening": "خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ وَصَوَّرَكُمْ فَأَحْسَنَ صُوَرَكُمْ …",
-     "difficulty": "hard",
-     "difficultyScore": 71,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 44,
-      "similarity": 18,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (3 مواضع)"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 79,
-      "ayah": 19,
-      "surahName": "سورة النازعات",
-      "page": 584,
-      "line": 1
-     },
-     "end": {
-      "surah": 80,
-      "ayah": 3,
-      "surahName": "سورة عبس",
-      "page": 585,
-      "line": 2
-     },
-     "textLines": 15,
-     "opening": "وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ",
-     "difficulty": "medium",
-     "difficultyScore": 53,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 54,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": -1
-     },
-     "notes": [
-      "أول الصفحة",
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 6,
-   "difficultyTotal": 169,
-   "difficultyAvg": 56.3,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 51,
-      "ayah": 40,
-      "surahName": "سورة الذاريات",
-      "page": 522,
-      "line": 6
-     },
-     "end": {
-      "surah": 51,
-      "ayah": 58,
-      "surahName": "سورة الذاريات",
-      "page": 523,
-      "line": 5
-     },
-     "textLines": 15,
-     "opening": "فَأَخَذْنَـٰهُ وَجُنُودَهُۥ فَنَبَذْنَـٰهُمْ فِى ٱلْيَمِّ وَهُوَ مُلِيمٌۭ",
-     "difficulty": "hard",
-     "difficultyScore": 73,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 52,
-      "similarity": 8,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 60,
-      "ayah": 1,
-      "surahName": "سورة الممتحنة",
-      "page": 549,
-      "line": 2
-     },
-     "end": {
-      "surah": 60,
-      "ayah": 6,
-      "surahName": "سورة الممتحنة",
-      "page": 550,
-      "line": 2
-     },
-     "textLines": 16,
-     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَّخِذُوا۟ عَدُوِّى وَعَدُوَّكُمْ …",
-     "difficulty": "easy",
-     "difficultyScore": 18,
-     "position": "بداية السورة",
-     "factors": {
-      "position": 2,
-      "similarity": 25,
-      "surahLength": 0,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة",
-      "متشابه لفظي (88 مواضع)"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 83,
-      "ayah": 10,
-      "surahName": "سورة المطففين",
-      "page": 588,
-      "line": 3
-     },
-     "end": {
-      "surah": 83,
-      "ayah": 36,
-      "surahName": "سورة المطففين",
-      "page": 589,
-      "line": 2
-     },
-     "textLines": 15,
-     "opening": "وَيْلٌۭ يَوْمَئِذٍۢ لِّلْمُكَذِّبِينَ",
-     "difficulty": "hard",
-     "difficultyScore": 78,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 49,
-      "similarity": 25,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": [
-      "متشابه لفظي (11 مواضع)"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 7,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 49,
-      "ayah": 8,
-      "surahName": "سورة الحجرات",
-      "page": 516,
-      "line": 7
-     },
-     "end": {
-      "surah": 49,
-      "ayah": 14,
-      "surahName": "سورة الحجرات",
-      "page": 517,
-      "line": 8
-     },
-     "textLines": 17,
-     "opening": "فَضْلًۭا مِّنَ ٱللَّهِ وَنِعْمَةًۭ ۚ وَٱللَّهُ عَلِيمٌ …",
-     "difficulty": "hard",
-     "difficultyScore": 60,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 59,
-      "ayah": 3,
-      "surahName": "سورة الحشر",
-      "page": 545,
-      "line": 14
-     },
-     "end": {
-      "surah": 59,
-      "ayah": 9,
-      "surahName": "سورة الحشر",
-      "page": 546,
-      "line": 15
-     },
-     "textLines": 17,
-     "opening": "وَلَوْلَآ أَن كَتَبَ ٱللَّهُ عَلَيْهِمُ ٱلْجَلَآءَ لَعَذَّبَهُمْ …",
-     "difficulty": "hard",
-     "difficultyScore": 60,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 43,
-      "similarity": 4,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 76,
-      "ayah": 7,
-      "surahName": "سورة الانسان",
-      "page": 579,
-      "line": 1
-     },
-     "end": {
-      "surah": 76,
-      "ayah": 25,
-      "surahName": "سورة الانسان",
-      "page": 579,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "يُوفُونَ بِٱلنَّذْرِ وَيَخَافُونَ يَوْمًۭا كَانَ شَرُّهُۥ مُسْتَطِيرًۭا",
-     "difficulty": "medium",
-     "difficultyScore": 50,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 47,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": -1
-     },
-     "notes": [
-      "أول الصفحة",
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 8,
-   "difficultyTotal": 171,
-   "difficultyAvg": 57.0,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
       "surah": 55,
       "ayah": 39,
       "surahName": "سورة الرحمن",
@@ -737,12 +34,12 @@
      },
      "end": {
       "surah": 55,
-      "ayah": 63,
+      "ayah": 62,
       "surahName": "سورة الرحمن",
       "page": 533,
-      "line": 13
+      "line": 12
      },
-     "textLines": 16,
+     "textLines": 15,
      "opening": "فَيَوْمَئِذٍۢ لَّا يُسْـَٔلُ عَن ذَنۢبِهِۦٓ إِنسٌۭ وَلَا …",
      "difficulty": "hard",
      "difficultyScore": 73,
@@ -760,59 +57,160 @@
     {
      "n": 2,
      "start": {
-      "surah": 64,
-      "ayah": 14,
-      "surahName": "سورة التغابن",
-      "page": 557,
-      "line": 6
+      "surah": 66,
+      "ayah": 1,
+      "surahName": "سورة التحريم",
+      "page": 560,
+      "line": 3
      },
      "end": {
-      "surah": 65,
-      "ayah": 2,
-      "surahName": "سورة الطلاق",
-      "page": 558,
+      "surah": 66,
+      "ayah": 7,
+      "surahName": "سورة التحريم",
+      "page": 560,
+      "line": 15
+     },
+     "textLines": 13,
+     "opening": "يَـٰٓأَيُّهَا ٱلنَّبِىُّ لِمَ تُحَرِّمُ مَآ أَحَلَّ ٱللَّهُ …",
+     "difficulty": "easy",
+     "difficultyScore": 20,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 2,
+      "similarity": 18,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 69,
+      "ayah": 21,
+      "surahName": "سورة الحاقة",
+      "page": 567,
       "line": 9
      },
-     "textLines": 17,
-     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنْ أَزْوَٰجِكُمْ وَأَوْلَـٰدِكُمْ …",
+     "end": {
+      "surah": 69,
+      "ayah": 52,
+      "surahName": "سورة الحاقة",
+      "page": 568,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ",
      "difficulty": "hard",
-     "difficultyScore": 81,
+     "difficultyScore": 75,
      "position": "وسط السورة",
      "factors": {
-      "position": 48,
-      "similarity": 25,
-      "surahLength": 0,
+      "position": 54,
+      "similarity": 8,
+      "surahLength": 4,
       "rarity": 8
      },
      "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "difficultyTotal": 167,
+   "difficultyAvg": 55.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 47,
+      "ayah": 33,
+      "surahName": "سورة محمد",
+      "page": 510,
+      "line": 6
+     },
+     "end": {
+      "surah": 48,
+      "ayah": 4,
+      "surahName": "سورة الفتح",
+      "page": 511,
+      "line": 7
+     },
+     "textLines": 15,
+     "opening": "۞ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ …",
+     "difficulty": "hard",
+     "difficultyScore": 75,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 25,
+      "surahLength": 4,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
       "تبدأ في أثناء السطر",
       "متشابه لفظي (88 مواضع)"
      ]
     },
     {
-     "n": 3,
+     "n": 2,
      "start": {
-      "surah": 78,
-      "ayah": 3,
-      "surahName": "سورة النبإ",
-      "page": 582,
-      "line": 3
+      "surah": 56,
+      "ayah": 67,
+      "surahName": "سورة الواقعة",
+      "page": 536,
+      "line": 9
      },
      "end": {
-      "surah": 78,
-      "ayah": 36,
-      "surahName": "سورة النبإ",
-      "page": 583,
-      "line": 3
+      "surah": 56,
+      "ayah": 91,
+      "surahName": "سورة الواقعة",
+      "page": 537,
+      "line": 8
      },
-     "textLines": 16,
-     "opening": "ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ",
+     "textLines": 15,
+     "opening": "بَلْ نَحْنُ مَحْرُومُونَ",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 8,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 88,
+      "ayah": 2,
+      "surahName": "سورة الغاشية",
+      "page": 592,
+      "line": 7
+     },
+     "end": {
+      "surah": 89,
+      "ayah": 10,
+      "surahName": "سورة الفجر",
+      "page": 593,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "وُجُوهٌۭ يَوْمَئِذٍ خَـٰشِعَةٌ",
      "difficulty": "easy",
-     "difficultyScore": 17,
+     "difficultyScore": 21,
      "position": "بداية السورة",
      "factors": {
       "position": 9,
-      "similarity": 0,
+      "similarity": 4,
       "surahLength": 0,
       "rarity": 8
      },
@@ -823,133 +221,33 @@
    ]
   },
   {
-   "form": 9,
-   "difficultyTotal": 171,
-   "difficultyAvg": 57.0,
+   "form": 3,
+   "difficultyTotal": 170,
+   "difficultyAvg": 56.7,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 52,
-      "ayah": 31,
-      "surahName": "سورة الطور",
-      "page": 524,
-      "line": 15
-     },
-     "end": {
-      "surah": 52,
-      "ayah": 49,
-      "surahName": "سورة الطور",
-      "page": 525,
-      "line": 14
-     },
-     "textLines": 15,
-     "opening": "قُلْ تَرَبَّصُوا۟ فَإِنِّى مَعَكُم مِّنَ ٱلْمُتَرَبِّصِينَ",
-     "difficulty": "hard",
-     "difficultyScore": 66,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 54,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 57,
-      "ayah": 25,
-      "surahName": "سورة الحديد",
-      "page": 541,
-      "line": 1
-     },
-     "end": {
-      "surah": 57,
-      "ayah": 29,
-      "surahName": "سورة الحديد",
-      "page": 541,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "لَقَدْ أَرْسَلْنَا رُسُلَنَا بِٱلْبَيِّنَـٰتِ وَأَنزَلْنَا مَعَهُمُ ٱلْكِتَـٰبَ …",
-     "difficulty": "medium",
-     "difficultyScore": 42,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 98,
-      "ayah": 5,
-      "surahName": "سورة البينة",
-      "page": 598,
+      "surah": 46,
+      "ayah": 28,
+      "surahName": "سورة الأحقاف",
+      "page": 505,
       "line": 14
      },
      "end": {
-      "surah": 100,
-      "ayah": 9,
-      "surahName": "سورة العاديات",
-      "page": 600,
-      "line": 2
+      "surah": 46,
+      "ayah": 34,
+      "surahName": "سورة الأحقاف",
+      "page": 506,
+      "line": 12
      },
-     "textLines": 15,
-     "opening": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ …",
-     "difficulty": "hard",
-     "difficultyScore": 63,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 10,
-   "difficultyTotal": 171,
-   "difficultyAvg": 57.0,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 54,
-      "ayah": 8,
-      "surahName": "سورة القمر",
-      "page": 529,
-      "line": 2
-     },
-     "end": {
-      "surah": 54,
-      "ayah": 29,
-      "surahName": "سورة القمر",
-      "page": 530,
-      "line": 2
-     },
-     "textLines": 16,
-     "opening": "مُّهْطِعِينَ إِلَى ٱلدَّاعِ ۖ يَقُولُ ٱلْكَـٰفِرُونَ هَـٰذَا …",
+     "textLines": 14,
+     "opening": "فَلَوْلَا نَصَرَهُمُ ٱلَّذِينَ ٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ …",
      "difficulty": "medium",
-     "difficultyScore": 49,
+     "difficultyScore": 51,
      "position": "وسط السورة",
      "factors": {
-      "position": 45,
+      "position": 47,
       "similarity": 0,
       "surahLength": 4,
       "rarity": 0
@@ -959,95 +257,97 @@
     {
      "n": 2,
      "start": {
-      "surah": 68,
-      "ayah": 26,
-      "surahName": "سورة القلم",
-      "page": 565,
-      "line": 5
+      "surah": 58,
+      "ayah": 6,
+      "surahName": "سورة المجادلة",
+      "page": 542,
+      "line": 14
      },
      "end": {
-      "surah": 68,
-      "ayah": 47,
-      "surahName": "سورة القلم",
-      "page": 566,
-      "line": 5
+      "surah": 58,
+      "ayah": 10,
+      "surahName": "سورة المجادلة",
+      "page": 543,
+      "line": 12
      },
-     "textLines": 16,
-     "opening": "فَلَمَّا رَأَوْهَا قَالُوٓا۟ إِنَّا لَضَآلُّونَ",
+     "textLines": 14,
+     "opening": "يَوْمَ يَبْعَثُهُمُ ٱللَّهُ جَمِيعًۭا فَيُنَبِّئُهُم بِمَا عَمِلُوٓا۟ …",
      "difficulty": "hard",
-     "difficultyScore": 70,
+     "difficultyScore": 69,
      "position": "وسط السورة",
      "factors": {
-      "position": 58,
-      "similarity": 0,
+      "position": 49,
+      "similarity": 8,
       "surahLength": 4,
       "rarity": 8
      },
      "notes": [
-      "تبدأ في أثناء السطر"
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
      ]
     },
     {
      "n": 3,
      "start": {
-      "surah": 89,
-      "ayah": 27,
-      "surahName": "سورة الفجر",
-      "page": 594,
-      "line": 3
+      "surah": 83,
+      "ayah": 6,
+      "surahName": "سورة المطففين",
+      "page": 588,
+      "line": 1
      },
      "end": {
-      "surah": 91,
-      "ayah": 8,
-      "surahName": "سورة الشمس",
-      "page": 595,
-      "line": 7
+      "surah": 83,
+      "ayah": 33,
+      "surahName": "سورة المطففين",
+      "page": 588,
+      "line": 15
      },
-     "textLines": 16,
-     "opening": "يَـٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ",
+     "textLines": 15,
+     "opening": "يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ",
      "difficulty": "medium",
-     "difficultyScore": 52,
+     "difficultyScore": 50,
      "position": "وسط السورة",
      "factors": {
-      "position": 44,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
+      "position": 45,
+      "similarity": 2,
+      "surahLength": 4,
+      "rarity": -1
      },
      "notes": [
+      "أول الصفحة",
       "تبدأ في أثناء السطر"
      ]
     }
    ]
   },
   {
-   "form": 11,
+   "form": 4,
    "difficultyTotal": 170,
    "difficultyAvg": 56.7,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 50,
-      "ayah": 10,
-      "surahName": "سورة ق",
-      "page": 518,
+      "surah": 52,
+      "ayah": 5,
+      "surahName": "سورة الطور",
+      "page": 523,
       "line": 11
      },
      "end": {
-      "surah": 50,
-      "ayah": 28,
-      "surahName": "سورة ق",
-      "page": 519,
-      "line": 11
+      "surah": 52,
+      "ayah": 24,
+      "surahName": "سورة الطور",
+      "page": 524,
+      "line": 10
      },
-     "textLines": 16,
-     "opening": "وَٱلنَّخْلَ بَاسِقَـٰتٍۢ لَّهَا طَلْعٌۭ نَّضِيدٌۭ",
+     "textLines": 15,
+     "opening": "وَٱلسَّقْفِ ٱلْمَرْفُوعِ",
      "difficulty": "medium",
-     "difficultyScore": 59,
+     "difficultyScore": 55,
      "position": "وسط السورة",
      "factors": {
-      "position": 47,
+      "position": 43,
       "similarity": 0,
       "surahLength": 4,
       "rarity": 8
@@ -1060,20 +360,220 @@
      "n": 2,
      "start": {
       "surah": 66,
-      "ayah": 5,
+      "ayah": 8,
       "surahName": "سورة التحريم",
-      "page": 560,
-      "line": 10
+      "page": 561,
+      "line": 1
      },
      "end": {
       "surah": 66,
-      "ayah": 10,
+      "ayah": 12,
       "surahName": "سورة التحريم",
       "page": 561,
-      "line": 10
+      "line": 15
      },
-     "textLines": 16,
-     "opening": "عَسَىٰ رَبُّهُۥٓ إِن طَلَّقَكُنَّ أَن يُبْدِلَهُۥٓ أَزْوَٰجًا …",
+     "textLines": 15,
+     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ تُوبُوٓا۟ إِلَى ٱللَّهِ تَوْبَةًۭ …",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة",
+      "متشابه لفظي (88 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 78,
+      "ayah": 7,
+      "surahName": "سورة النبإ",
+      "page": 582,
+      "line": 5
+     },
+     "end": {
+      "surah": 78,
+      "ayah": 37,
+      "surahName": "سورة النبإ",
+      "page": 583,
+      "line": 4
+     },
+     "textLines": 15,
+     "opening": "وَٱلْجِبَالَ أَوْتَادًۭا",
+     "difficulty": "medium",
+     "difficultyScore": 46,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 5,
+   "difficultyTotal": 172,
+   "difficultyAvg": 57.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 51,
+      "ayah": 27,
+      "surahName": "سورة الذاريات",
+      "page": 521,
+      "line": 12
+     },
+     "end": {
+      "surah": 51,
+      "ayah": 45,
+      "surahName": "سورة الذاريات",
+      "page": 522,
+      "line": 11
+     },
+     "textLines": 15,
+     "opening": "فَقَرَّبَهُۥٓ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ",
+     "difficulty": "hard",
+     "difficultyScore": 68,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 61,
+      "ayah": 13,
+      "surahName": "سورة الصف",
+      "page": 552,
+      "line": 11
+     },
+     "end": {
+      "surah": 62,
+      "ayah": 6,
+      "surahName": "سورة الجمعة",
+      "page": 553,
+      "line": 12
+     },
+     "textLines": 15,
+     "opening": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌۭ مِّنَ ٱللَّهِ وَفَتْحٌۭ …",
+     "difficulty": "medium",
+     "difficultyScore": 38,
+     "position": "خاتمة السورة",
+     "factors": {
+      "position": 30,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 79,
+      "ayah": 13,
+      "surahName": "سورة النازعات",
+      "page": 583,
+      "line": 14
+     },
+     "end": {
+      "surah": 79,
+      "ayah": 44,
+      "surahName": "سورة النازعات",
+      "page": 584,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "فَإِنَّمَا هِىَ زَجْرَةٌۭ وَٰحِدَةٌۭ",
+     "difficulty": "hard",
+     "difficultyScore": 66,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 8,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 6,
+   "difficultyTotal": 168,
+   "difficultyAvg": 56.0,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 46,
+      "ayah": 5,
+      "surahName": "سورة الأحقاف",
+      "page": 502,
+      "line": 14
+     },
+     "end": {
+      "surah": 46,
+      "ayah": 12,
+      "surahName": "سورة الأحقاف",
+      "page": 503,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "وَمَنْ أَضَلُّ مِمَّن يَدْعُوا۟ مِن دُونِ ٱللَّهِ …",
+     "difficulty": "medium",
+     "difficultyScore": 56,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 65,
+      "ayah": 5,
+      "surahName": "سورة الطلاق",
+      "page": 558,
+      "line": 14
+     },
+     "end": {
+      "surah": 65,
+      "ayah": 11,
+      "surahName": "سورة الطلاق",
+      "page": 559,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "ذَٰلِكَ أَمْرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيْكُمْ ۚ وَمَن …",
      "difficulty": "hard",
      "difficultyScore": 61,
      "position": "وسط السورة",
@@ -1090,26 +590,125 @@
     {
      "n": 3,
      "start": {
-      "surah": 89,
-      "ayah": 3,
-      "surahName": "سورة الفجر",
-      "page": 593,
+      "surah": 86,
+      "ayah": 6,
+      "surahName": "سورة الطارق",
+      "page": 591,
       "line": 5
      },
      "end": {
-      "surah": 89,
-      "ayah": 28,
-      "surahName": "سورة الفجر",
-      "page": 594,
-      "line": 4
+      "surah": 88,
+      "ayah": 5,
+      "surahName": "سورة الغاشية",
+      "page": 592,
+      "line": 8
      },
      "textLines": 15,
-     "opening": "وَٱلشَّفْعِ وَٱلْوَتْرِ",
+     "opening": "خُلِقَ مِن مَّآءٍۢ دَافِقٍۢ",
      "difficulty": "medium",
-     "difficultyScore": 50,
+     "difficultyScore": 51,
      "position": "وسط السورة",
      "factors": {
-      "position": 42,
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 7,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 54,
+      "ayah": 44,
+      "surahName": "سورة القمر",
+      "page": 530,
+      "line": 12
+     },
+     "end": {
+      "surah": 55,
+      "ayah": 14,
+      "surahName": "سورة الرحمن",
+      "page": 531,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "أَمْ يَقُولُونَ نَحْنُ جَمِيعٌۭ مُّنتَصِرٌۭ",
+     "difficulty": "hard",
+     "difficultyScore": 73,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 14,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 68,
+      "ayah": 31,
+      "surahName": "سورة القلم",
+      "page": 565,
+      "line": 8
+     },
+     "end": {
+      "surah": 68,
+      "ayah": 49,
+      "surahName": "سورة القلم",
+      "page": 566,
+      "line": 7
+     },
+     "textLines": 15,
+     "opening": "قَالُوا۟ يَـٰوَيْلَنَآ إِنَّا كُنَّا طَـٰغِينَ",
+     "difficulty": "hard",
+     "difficultyScore": 77,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 10,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 98,
+      "ayah": 2,
+      "surahName": "سورة البينة",
+      "page": 598,
+      "line": 12
+     },
+     "end": {
+      "surah": 100,
+      "ayah": 5,
+      "surahName": "سورة العاديات",
+      "page": 599,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "رَسُولٌۭ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًۭا مُّطَهَّرَةًۭ",
+     "difficulty": "easy",
+     "difficultyScore": 19,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 11,
       "similarity": 0,
       "surahLength": 0,
       "rarity": 8
@@ -1121,66 +720,169 @@
    ]
   },
   {
-   "form": 12,
-   "difficultyTotal": 172,
-   "difficultyAvg": 57.3,
+   "form": 8,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
      "start": {
       "surah": 48,
-      "ayah": 10,
+      "ayah": 26,
       "surahName": "سورة الفتح",
-      "page": 512,
-      "line": 1
+      "page": 514,
+      "line": 7
      },
      "end": {
       "surah": 48,
-      "ayah": 15,
+      "ayah": 29,
       "surahName": "سورة الفتح",
-      "page": 512,
-      "line": 15
+      "page": 515,
+      "line": 6
      },
      "textLines": 15,
-     "opening": "إِنَّ ٱلَّذِينَ يُبَايِعُونَكَ إِنَّمَا يُبَايِعُونَ ٱللَّهَ يَدُ …",
-     "difficulty": "hard",
-     "difficultyScore": 72,
+     "opening": "إِذْ جَعَلَ ٱلَّذِينَ كَفَرُوا۟ فِى قُلُوبِهِمُ ٱلْحَمِيَّةَ …",
+     "difficulty": "medium",
+     "difficultyScore": 56,
      "position": "وسط السورة",
      "factors": {
-      "position": 52,
-      "similarity": 25,
+      "position": 44,
+      "similarity": 0,
       "surahLength": 4,
-      "rarity": -9
+      "rarity": 8
      },
      "notes": [
-      "أول الصفحة"
+      "تبدأ في أثناء السطر"
      ]
     },
     {
      "n": 2,
      "start": {
-      "surah": 57,
-      "ayah": 3,
-      "surahName": "سورة الحديد",
-      "page": 537,
-      "line": 14
+      "surah": 64,
+      "ayah": 2,
+      "surahName": "سورة التغابن",
+      "page": 556,
+      "line": 3
      },
      "end": {
-      "surah": 57,
+      "surah": 64,
       "ayah": 10,
-      "surahName": "سورة الحديد",
-      "page": 538,
-      "line": 14
+      "surahName": "سورة التغابن",
+      "page": 557,
+      "line": 2
      },
-     "textLines": 16,
-     "opening": "هُوَ ٱلْأَوَّلُ وَٱلْـَٔاخِرُ وَٱلظَّـٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ …",
+     "textLines": 15,
+     "opening": "هُوَ ٱلَّذِى خَلَقَكُمْ فَمِنكُمْ كَافِرٌۭ وَمِنكُم مُّؤْمِنٌۭ …",
      "difficulty": "medium",
-     "difficultyScore": 55,
+     "difficultyScore": 42,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 9,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (4 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 72,
+      "ayah": 12,
+      "surahName": "سورة الجن",
+      "page": 572,
+      "line": 13
+     },
+     "end": {
+      "surah": 72,
+      "ayah": 25,
+      "surahName": "سورة الجن",
+      "page": 573,
+      "line": 12
+     },
+     "textLines": 15,
+     "opening": "وَأَنَّا ظَنَنَّآ أَن لَّن نُّعْجِزَ ٱللَّهَ فِى …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
      "position": "وسط السورة",
      "factors": {
-      "position": 43,
+      "position": 55,
+      "similarity": 8,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 9,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 46,
+      "ayah": 21,
+      "surahName": "سورة الأحقاف",
+      "page": 505,
+      "line": 1
+     },
+     "end": {
+      "surah": 46,
+      "ayah": 28,
+      "surahName": "سورة الأحقاف",
+      "page": 505,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "۞ وَٱذْكُرْ أَخَا عَادٍ إِذْ أَنذَرَ قَوْمَهُۥ …",
+     "difficulty": "medium",
+     "difficultyScore": 43,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
       "similarity": 0,
       "surahLength": 4,
+      "rarity": -16
+     },
+     "notes": [
+      "أول الصفحة",
+      "بداية ربع"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 61,
+      "ayah": 4,
+      "surahName": "سورة الصف",
+      "page": 551,
+      "line": 11
+     },
+     "end": {
+      "surah": 61,
+      "ayah": 11,
+      "surahName": "سورة الصف",
+      "page": 552,
+      "line": 9
+     },
+     "textLines": 14,
+     "opening": "إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَـٰتِلُونَ فِى سَبِيلِهِۦ …",
+     "difficulty": "hard",
+     "difficultyScore": 81,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 25,
+      "surahLength": 0,
       "rarity": 8
      },
      "notes": [
@@ -1221,234 +923,33 @@
    ]
   },
   {
-   "form": 13,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
+   "form": 10,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 51,
-      "ayah": 26,
-      "surahName": "سورة الذاريات",
-      "page": 521,
-      "line": 11
-     },
-     "end": {
-      "surah": 51,
-      "ayah": 45,
-      "surahName": "سورة الذاريات",
-      "page": 522,
-      "line": 11
-     },
-     "textLines": 16,
-     "opening": "فَرَاغَ إِلَىٰٓ أَهْلِهِۦ فَجَآءَ بِعِجْلٍۢ سَمِينٍۢ",
-     "difficulty": "hard",
-     "difficultyScore": 69,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 59,
-      "ayah": 21,
-      "surahName": "سورة الحشر",
-      "page": 548,
+      "surah": 49,
+      "ayah": 14,
+      "surahName": "سورة الحجرات",
+      "page": 517,
       "line": 6
      },
      "end": {
-      "surah": 60,
-      "ayah": 2,
-      "surahName": "سورة الممتحنة",
-      "page": 549,
-      "line": 8
-     },
-     "textLines": 16,
-     "opening": "لَوْ أَنزَلْنَا هَـٰذَا ٱلْقُرْءَانَ عَلَىٰ جَبَلٍۢ لَّرَأَيْتَهُۥ …",
-     "difficulty": "medium",
-     "difficultyScore": 35,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": -14
-     },
-     "notes": [
-      "موضع مشهور",
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 93,
-      "ayah": 6,
-      "surahName": "سورة الضحى",
-      "page": 596,
-      "line": 10
-     },
-     "end": {
-      "surah": 96,
-      "ayah": 12,
-      "surahName": "سورة العلق",
-      "page": 597,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ",
-     "difficulty": "hard",
-     "difficultyScore": 66,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 58,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 14,
-   "difficultyTotal": 172,
-   "difficultyAvg": 57.3,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 47,
-      "ayah": 17,
-      "surahName": "سورة محمد",
-      "page": 508,
-      "line": 11
-     },
-     "end": {
-      "surah": 47,
-      "ayah": 26,
-      "surahName": "سورة محمد",
-      "page": 509,
-      "line": 11
-     },
-     "textLines": 16,
-     "opening": "وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ",
-     "difficulty": "hard",
-     "difficultyScore": 68,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 56,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 61,
-      "ayah": 13,
-      "surahName": "سورة الصف",
-      "page": 552,
-      "line": 11
-     },
-     "end": {
-      "surah": 62,
-      "ayah": 7,
-      "surahName": "سورة الجمعة",
-      "page": 553,
-      "line": 13
-     },
-     "textLines": 16,
-     "opening": "وَأُخْرَىٰ تُحِبُّونَهَا ۖ نَصْرٌۭ مِّنَ ٱللَّهِ وَفَتْحٌۭ …",
-     "difficulty": "medium",
-     "difficultyScore": 38,
-     "position": "خاتمة السورة",
-     "factors": {
-      "position": 30,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 96,
-      "ayah": 11,
-      "surahName": "سورة العلق",
-      "page": 597,
-      "line": 15
-     },
-     "end": {
-      "surah": 98,
-      "ayah": 8,
-      "surahName": "سورة البينة",
-      "page": 599,
-      "line": 5
-     },
-     "textLines": 17,
-     "opening": "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ",
-     "difficulty": "hard",
-     "difficultyScore": 66,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 56,
-      "similarity": 2,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 15,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 48,
-      "ayah": 18,
-      "surahName": "سورة الفتح",
-      "page": 513,
+      "surah": 50,
+      "ayah": 5,
+      "surahName": "سورة ق",
+      "page": 518,
       "line": 6
      },
-     "end": {
-      "surah": 48,
-      "ayah": 25,
-      "surahName": "سورة الفتح",
-      "page": 514,
-      "line": 7
-     },
-     "textLines": 17,
-     "opening": "۞ لَّقَدْ رَضِىَ ٱللَّهُ عَنِ ٱلْمُؤْمِنِينَ إِذْ …",
+     "textLines": 14,
+     "opening": "۞ قَالَتِ ٱلْأَعْرَابُ ءَامَنَّا ۖ قُل لَّمْ …",
      "difficulty": "medium",
-     "difficultyScore": 59,
+     "difficultyScore": 53,
      "position": "وسط السورة",
      "factors": {
-      "position": 54,
+      "position": 48,
       "similarity": 0,
       "surahLength": 4,
       "rarity": 1
@@ -1461,57 +962,57 @@
     {
      "n": 2,
      "start": {
-      "surah": 62,
-      "ayah": 2,
-      "surahName": "سورة الجمعة",
-      "page": 553,
-      "line": 4
+      "surah": 59,
+      "ayah": 17,
+      "surahName": "سورة الحشر",
+      "page": 548,
+      "line": 1
      },
      "end": {
-      "surah": 62,
-      "ayah": 10,
-      "surahName": "سورة الجمعة",
-      "page": 554,
-      "line": 4
+      "surah": 59,
+      "ayah": 24,
+      "surahName": "سورة الحشر",
+      "page": 548,
+      "line": 14
      },
-     "textLines": 16,
-     "opening": "هُوَ ٱلَّذِى بَعَثَ فِى ٱلْأُمِّيِّـۧنَ رَسُولًۭا مِّنْهُمْ …",
+     "textLines": 14,
+     "opening": "فَكَانَ عَـٰقِبَتَهُمَآ أَنَّهُمَا فِى ٱلنَّارِ خَـٰلِدَيْنِ فِيهَا …",
      "difficulty": "medium",
-     "difficultyScore": 43,
-     "position": "بداية السورة",
+     "difficultyScore": 46,
+     "position": "وسط السورة",
      "factors": {
-      "position": 10,
-      "similarity": 25,
-      "surahLength": 0,
-      "rarity": 8
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": -9
      },
      "notes": [
-      "تبدأ في أثناء السطر"
+      "أول الصفحة"
      ]
     },
     {
      "n": 3,
      "start": {
       "surah": 74,
-      "ayah": 23,
+      "ayah": 31,
       "surahName": "سورة المدثر",
       "page": 576,
-      "line": 2
+      "line": 4
      },
      "end": {
       "surah": 74,
-      "ayah": 49,
+      "ayah": 52,
       "surahName": "سورة المدثر",
       "page": 577,
-      "line": 2
+      "line": 3
      },
-     "textLines": 16,
-     "opening": "ثُمَّ أَدْبَرَ وَٱسْتَكْبَرَ",
+     "textLines": 15,
+     "opening": "وَمَا جَعَلْنَآ أَصْحَـٰبَ ٱلنَّارِ إِلَّا مَلَـٰٓئِكَةًۭ ۙ …",
      "difficulty": "hard",
-     "difficultyScore": 68,
+     "difficultyScore": 70,
      "position": "وسط السورة",
      "factors": {
-      "position": 54,
+      "position": 56,
       "similarity": 2,
       "surahLength": 4,
       "rarity": 8
@@ -1523,39 +1024,137 @@
    ]
   },
   {
-   "form": 16,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
+   "form": 11,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 52,
-      "ayah": 5,
-      "surahName": "سورة الطور",
-      "page": 523,
+      "surah": 50,
+      "ayah": 10,
+      "surahName": "سورة ق",
+      "page": 518,
       "line": 11
      },
      "end": {
-      "surah": 52,
-      "ayah": 25,
-      "surahName": "سورة الطور",
-      "page": 524,
-      "line": 11
+      "surah": 50,
+      "ayah": 27,
+      "surahName": "سورة ق",
+      "page": 519,
+      "line": 10
      },
-     "textLines": 16,
-     "opening": "وَٱلسَّقْفِ ٱلْمَرْفُوعِ",
+     "textLines": 15,
+     "opening": "وَٱلنَّخْلَ بَاسِقَـٰتٍۢ لَّهَا طَلْعٌۭ نَّضِيدٌۭ",
      "difficulty": "medium",
-     "difficultyScore": 55,
+     "difficultyScore": 59,
      "position": "وسط السورة",
      "factors": {
-      "position": 43,
+      "position": 47,
       "similarity": 0,
       "surahLength": 4,
       "rarity": 8
      },
      "notes": [
       "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 59,
+      "ayah": 3,
+      "surahName": "سورة الحشر",
+      "page": 545,
+      "line": 14
+     },
+     "end": {
+      "surah": 59,
+      "ayah": 8,
+      "surahName": "سورة الحشر",
+      "page": 546,
+      "line": 12
+     },
+     "textLines": 14,
+     "opening": "وَلَوْلَآ أَن كَتَبَ ٱللَّهُ عَلَيْهِمُ ٱلْجَلَآءَ لَعَذَّبَهُمْ …",
+     "difficulty": "hard",
+     "difficultyScore": 60,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 4,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 94,
+      "ayah": 6,
+      "surahName": "سورة الشرح",
+      "page": 597,
+      "line": 2
+     },
+     "end": {
+      "surah": 97,
+      "ayah": 3,
+      "surahName": "سورة القدر",
+      "page": 598,
+      "line": 7
+     },
+     "textLines": 15,
+     "opening": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+     "difficulty": "medium",
+     "difficultyScore": 50,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 12,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 48,
+      "ayah": 16,
+      "surahName": "سورة الفتح",
+      "page": 513,
+      "line": 1
+     },
+     "end": {
+      "surah": 48,
+      "ayah": 23,
+      "surahName": "سورة الفتح",
+      "page": 513,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "قُل لِّلْمُخَلَّفِينَ مِنَ ٱلْأَعْرَابِ سَتُدْعَوْنَ إِلَىٰ قَوْمٍ …",
+     "difficulty": "medium",
+     "difficultyScore": 52,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
      ]
     },
     {
@@ -1593,27 +1192,27 @@
     {
      "n": 3,
      "start": {
-      "surah": 79,
-      "ayah": 13,
-      "surahName": "سورة النازعات",
-      "page": 583,
-      "line": 14
+      "surah": 75,
+      "ayah": 12,
+      "surahName": "سورة القيامة",
+      "page": 577,
+      "line": 12
      },
      "end": {
-      "surah": 79,
-      "ayah": 45,
-      "surahName": "سورة النازعات",
-      "page": 584,
-      "line": 14
+      "surah": 76,
+      "ayah": 2,
+      "surahName": "سورة الانسان",
+      "page": 578,
+      "line": 13
      },
-     "textLines": 16,
-     "opening": "فَإِنَّمَا هِىَ زَجْرَةٌۭ وَٰحِدَةٌۭ",
+     "textLines": 15,
+     "opening": "إِلَىٰ رَبِّكَ يَوْمَئِذٍ ٱلْمُسْتَقَرُّ",
      "difficulty": "hard",
-     "difficultyScore": 66,
+     "difficultyScore": 68,
      "position": "وسط السورة",
      "factors": {
       "position": 50,
-      "similarity": 8,
+      "similarity": 10,
       "surahLength": 0,
       "rarity": 8
      },
@@ -1625,9 +1224,304 @@
    ]
   },
   {
-   "form": 17,
+   "form": 13,
    "difficultyTotal": 170,
    "difficultyAvg": 56.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 50,
+      "ayah": 28,
+      "surahName": "سورة ق",
+      "page": 519,
+      "line": 10
+     },
+     "end": {
+      "surah": 50,
+      "ayah": 43,
+      "surahName": "سورة ق",
+      "page": 520,
+      "line": 9
+     },
+     "textLines": 15,
+     "opening": "قَالَ لَا تَخْتَصِمُوا۟ لَدَىَّ وَقَدْ قَدَّمْتُ إِلَيْكُم …",
+     "difficulty": "hard",
+     "difficultyScore": 72,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 6,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 57,
+      "ayah": 12,
+      "surahName": "سورة الحديد",
+      "page": 539,
+      "line": 1
+     },
+     "end": {
+      "surah": 57,
+      "ayah": 18,
+      "surahName": "سورة الحديد",
+      "page": 539,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "يَوْمَ تَرَى ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ يَسْعَىٰ نُورُهُم بَيْنَ …",
+     "difficulty": "medium",
+     "difficultyScore": 49,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 54,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 84,
+      "ayah": 19,
+      "surahName": "سورة الإنشقاق",
+      "page": 589,
+      "line": 13
+     },
+     "end": {
+      "surah": 85,
+      "ayah": 19,
+      "surahName": "سورة البروج",
+      "page": 590,
+      "line": 14
+     },
+     "textLines": 15,
+     "opening": "لَتَرْكَبُنَّ طَبَقًا عَن طَبَقٍۢ",
+     "difficulty": "medium",
+     "difficultyScore": 49,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 49,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 14,
+   "difficultyTotal": 173,
+   "difficultyAvg": 57.7,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 47,
+      "ayah": 17,
+      "surahName": "سورة محمد",
+      "page": 508,
+      "line": 11
+     },
+     "end": {
+      "surah": 47,
+      "ayah": 25,
+      "surahName": "سورة محمد",
+      "page": 509,
+      "line": 10
+     },
+     "textLines": 15,
+     "opening": "وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ",
+     "difficulty": "hard",
+     "difficultyScore": 68,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 56,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 67,
+      "ayah": 27,
+      "surahName": "سورة الملك",
+      "page": 564,
+      "line": 1
+     },
+     "end": {
+      "surah": 68,
+      "ayah": 19,
+      "surahName": "سورة القلم",
+      "page": 565,
+      "line": 2
+     },
+     "textLines": 15,
+     "opening": "فَلَمَّا رَأَوْهُ زُلْفَةًۭ سِيٓـَٔتْ وُجُوهُ ٱلَّذِينَ كَفَرُوا۟ …",
+     "difficulty": "medium",
+     "difficultyScore": 40,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 2,
+      "surahLength": 4,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 90,
+      "ayah": 10,
+      "surahName": "سورة البلد",
+      "page": 594,
+      "line": 11
+     },
+     "end": {
+      "surah": 92,
+      "ayah": 6,
+      "surahName": "سورة الليل",
+      "page": 595,
+      "line": 14
+     },
+     "textLines": 15,
+     "opening": "وَهَدَيْنَـٰهُ ٱلنَّجْدَيْنِ",
+     "difficulty": "hard",
+     "difficultyScore": 65,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 57,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 15,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 48,
+      "ayah": 25,
+      "surahName": "سورة الفتح",
+      "page": 514,
+      "line": 3
+     },
+     "end": {
+      "surah": 48,
+      "ayah": 28,
+      "surahName": "سورة الفتح",
+      "page": 514,
+      "line": 15
+     },
+     "textLines": 13,
+     "opening": "هُمُ ٱلَّذِينَ كَفَرُوا۟ وَصَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ …",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 2,
+      "surahLength": 4,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 57,
+      "ayah": 24,
+      "surahName": "سورة الحديد",
+      "page": 540,
+      "line": 14
+     },
+     "end": {
+      "surah": 57,
+      "ayah": 28,
+      "surahName": "سورة الحديد",
+      "page": 541,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "ٱلَّذِينَ يَبْخَلُونَ وَيَأْمُرُونَ ٱلنَّاسَ بِٱلْبُخْلِ ۗ وَمَن …",
+     "difficulty": "hard",
+     "difficultyScore": 67,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 8,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 92,
+      "ayah": 7,
+      "surahName": "سورة الليل",
+      "page": 595,
+      "line": 15
+     },
+     "end": {
+      "surah": 95,
+      "ayah": 3,
+      "surahName": "سورة التين",
+      "page": 597,
+      "line": 5
+     },
+     "textLines": 15,
+     "opening": "فَسَنُيَسِّرُهُۥ لِلْيُسْرَىٰ",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 51,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  {
+   "form": 16,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
@@ -1640,12 +1534,12 @@
      },
      "end": {
       "surah": 47,
-      "ayah": 17,
+      "ayah": 16,
       "surahName": "سورة محمد",
       "page": 508,
-      "line": 12
+      "line": 11
      },
-     "textLines": 16,
+     "textLines": 15,
      "opening": "ذَٰلِكَ بِأَنَّهُمْ كَرِهُوا۟ مَآ أَنزَلَ ٱللَّهُ فَأَحْبَطَ …",
      "difficulty": "hard",
      "difficultyScore": 72,
@@ -1659,105 +1553,6 @@
      "notes": [
       "تبدأ في أثناء السطر"
      ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 63,
-      "ayah": 4,
-      "surahName": "سورة المنافقون",
-      "page": 554,
-      "line": 13
-     },
-     "end": {
-      "surah": 63,
-      "ayah": 10,
-      "surahName": "سورة المنافقون",
-      "page": 555,
-      "line": 13
-     },
-     "textLines": 16,
-     "opening": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن …",
-     "difficulty": "medium",
-     "difficultyScore": 52,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 51,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 1
-     },
-     "notes": [
-      "بداية ربع",
-      "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 107,
-      "ayah": 6,
-      "surahName": "سورة الماعون",
-      "page": 602,
-      "line": 11
-     },
-     "end": {
-      "surah": 113,
-      "ayah": 3,
-      "surahName": "سورة الفلق",
-      "page": 604,
-      "line": 8
-     },
-     "textLines": 16,
-     "opening": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
-     "difficulty": "medium",
-     "difficultyScore": 46,
-     "position": "خاتمة السورة",
-     "factors": {
-      "position": 30,
-      "similarity": 8,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 18,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 46,
-      "ayah": 28,
-      "surahName": "سورة الأحقاف",
-      "page": 505,
-      "line": 14
-     },
-     "end": {
-      "surah": 46,
-      "ayah": 35,
-      "surahName": "سورة الأحقاف",
-      "page": 506,
-      "line": 14
-     },
-     "textLines": 16,
-     "opening": "فَلَوْلَا نَصَرَهُمُ ٱلَّذِينَ ٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ …",
-     "difficulty": "medium",
-     "difficultyScore": 51,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 47,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
     },
     {
      "n": 2,
@@ -1793,66 +1588,63 @@
     {
      "n": 3,
      "start": {
-      "surah": 73,
-      "ayah": 8,
-      "surahName": "سورة المزمل",
-      "page": 574,
-      "line": 6
+      "surah": 80,
+      "ayah": 10,
+      "surahName": "سورة عبس",
+      "page": 585,
+      "line": 5
      },
      "end": {
-      "surah": 73,
-      "ayah": 20,
-      "surahName": "سورة المزمل",
-      "page": 575,
-      "line": 7
+      "surah": 81,
+      "ayah": 7,
+      "surahName": "سورة التكوير",
+      "page": 586,
+      "line": 6
      },
-     "textLines": 17,
-     "opening": "وَٱذْكُرِ ٱسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًۭا",
-     "difficulty": "hard",
-     "difficultyScore": 70,
+     "textLines": 15,
+     "opening": "فَأَنتَ عَنْهُ تَلَهَّىٰ",
+     "difficulty": "medium",
+     "difficultyScore": 48,
      "position": "وسط السورة",
      "factors": {
-      "position": 53,
-      "similarity": 8,
+      "position": 48,
+      "similarity": 0,
       "surahLength": 0,
-      "rarity": 8
+      "rarity": 0
      },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
-     ]
+     "notes": []
     }
    ]
   },
   {
-   "form": 19,
+   "form": 17,
    "difficultyTotal": 170,
    "difficultyAvg": 56.7,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 46,
-      "ayah": 14,
-      "surahName": "سورة الأحقاف",
-      "page": 503,
-      "line": 15
+      "surah": 47,
+      "ayah": 27,
+      "surahName": "سورة محمد",
+      "page": 509,
+      "line": 12
      },
      "end": {
-      "surah": 46,
-      "ayah": 20,
-      "surahName": "سورة الأحقاف",
-      "page": 504,
-      "line": 15
+      "surah": 47,
+      "ayah": 36,
+      "surahName": "سورة محمد",
+      "page": 510,
+      "line": 11
      },
-     "textLines": 16,
-     "opening": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَنَّةِ خَـٰلِدِينَ فِيهَا جَزَآءًۢ بِمَا …",
+     "textLines": 15,
+     "opening": "فَكَيْفَ إِذَا تَوَفَّتْهُمُ ٱلْمَلَـٰٓئِكَةُ يَضْرِبُونَ وُجُوهَهُمْ وَأَدْبَـٰرَهُمْ",
      "difficulty": "medium",
      "difficultyScore": 59,
      "position": "وسط السورة",
      "factors": {
-      "position": 54,
-      "similarity": 2,
+      "position": 51,
+      "similarity": 4,
       "surahLength": 4,
       "rarity": 0
      },
@@ -1861,21 +1653,21 @@
     {
      "n": 2,
      "start": {
-      "surah": 58,
-      "ayah": 21,
-      "surahName": "سورة المجادلة",
-      "page": 544,
-      "line": 15
+      "surah": 57,
+      "ayah": 29,
+      "surahName": "سورة الحديد",
+      "page": 541,
+      "line": 13
      },
      "end": {
-      "surah": 59,
-      "ayah": 4,
-      "surahName": "سورة الحشر",
-      "page": 546,
-      "line": 2
+      "surah": 58,
+      "ayah": 5,
+      "surahName": "سورة المجادلة",
+      "page": 542,
+      "line": 14
      },
-     "textLines": 16,
-     "opening": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ …",
+     "textLines": 15,
+     "opening": "لِّئَلَّا يَعْلَمَ أَهْلُ ٱلْكِتَـٰبِ أَلَّا يَقْدِرُونَ عَلَىٰ …",
      "difficulty": "medium",
      "difficultyScore": 42,
      "position": "خاتمة السورة",
@@ -1892,21 +1684,21 @@
     {
      "n": 3,
      "start": {
-      "surah": 70,
-      "ayah": 21,
-      "surahName": "سورة المعارج",
-      "page": 569,
-      "line": 5
+      "surah": 76,
+      "ayah": 15,
+      "surahName": "سورة الانسان",
+      "page": 579,
+      "line": 7
      },
      "end": {
-      "surah": 70,
-      "ayah": 44,
-      "surahName": "سورة المعارج",
-      "page": 570,
-      "line": 4
+      "surah": 76,
+      "ayah": 31,
+      "surahName": "سورة الانسان",
+      "page": 580,
+      "line": 6
      },
      "textLines": 15,
-     "opening": "وَإِذَا مَسَّهُ ٱلْخَيْرُ مَنُوعًا",
+     "opening": "وَيُطَافُ عَلَيْهِم بِـَٔانِيَةٍۢ مِّن فِضَّةٍۢ وَأَكْوَابٍۢ كَانَتْ …",
      "difficulty": "hard",
      "difficultyScore": 69,
      "position": "وسط السورة",
@@ -1923,6 +1715,209 @@
    ]
   },
   {
+   "form": 18,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 52,
+      "ayah": 41,
+      "surahName": "سورة الطور",
+      "page": 525,
+      "line": 7
+     },
+     "end": {
+      "surah": 53,
+      "ayah": 17,
+      "surahName": "سورة النجم",
+      "page": 526,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "أَمْ عِندَهُمُ ٱلْغَيْبُ فَهُمْ يَكْتُبُونَ",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 46,
+      "similarity": 12,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 65,
+      "ayah": 3,
+      "surahName": "سورة الطلاق",
+      "page": 558,
+      "line": 9
+     },
+     "end": {
+      "surah": 65,
+      "ayah": 9,
+      "surahName": "سورة الطلاق",
+      "page": 559,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن …",
+     "difficulty": "medium",
+     "difficultyScore": 55,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 47,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 71,
+      "ayah": 11,
+      "surahName": "سورة نوح",
+      "page": 571,
+      "line": 1
+     },
+     "end": {
+      "surah": 71,
+      "ayah": 28,
+      "surahName": "سورة نوح",
+      "page": 571,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًۭا",
+     "difficulty": "medium",
+     "difficultyScore": 44,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 53,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 19,
+   "difficultyTotal": 166,
+   "difficultyAvg": 55.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 53,
+      "ayah": 27,
+      "surahName": "سورة النجم",
+      "page": 527,
+      "line": 1
+     },
+     "end": {
+      "surah": 53,
+      "ayah": 44,
+      "surahName": "سورة النجم",
+      "page": 527,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "إِنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْـَٔاخِرَةِ لَيُسَمُّونَ ٱلْمَلَـٰٓئِكَةَ …",
+     "difficulty": "hard",
+     "difficultyScore": 75,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 25,
+      "surahLength": 4,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة",
+      "متشابه لفظي (4 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 64,
+      "ayah": 11,
+      "surahName": "سورة التغابن",
+      "page": 557,
+      "line": 2
+     },
+     "end": {
+      "surah": 64,
+      "ayah": 18,
+      "surahName": "سورة التغابن",
+      "page": 557,
+      "line": 14
+     },
+     "textLines": 13,
+     "opening": "مَآ أَصَابَ مِن مُّصِيبَةٍ إِلَّا بِإِذْنِ ٱللَّهِ …",
+     "difficulty": "hard",
+     "difficultyScore": 71,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 55,
+      "similarity": 8,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 109,
+      "ayah": 2,
+      "surahName": "سورة الكافرون",
+      "page": 603,
+      "line": 3
+     },
+     "end": {
+      "surah": 114,
+      "ayah": 2,
+      "surahName": "سورة الناس",
+      "page": 604,
+      "line": 12
+     },
+     "textLines": 15,
+     "opening": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+     "difficulty": "easy",
+     "difficultyScore": 20,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 12,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
    "form": 20,
    "difficultyTotal": 168,
    "difficultyAvg": 56.0,
@@ -1930,463 +1925,64 @@
     {
      "n": 1,
      "start": {
-      "surah": 47,
-      "ayah": 29,
-      "surahName": "سورة محمد",
-      "page": 509,
-      "line": 14
-     },
-     "end": {
-      "surah": 47,
-      "ayah": 38,
-      "surahName": "سورة محمد",
-      "page": 510,
-      "line": 15
-     },
-     "textLines": 17,
-     "opening": "أَمْ حَسِبَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ أَن …",
-     "difficulty": "hard",
-     "difficultyScore": 78,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 49,
-      "similarity": 17,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (3 مواضع)"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 57,
-      "ayah": 19,
-      "surahName": "سورة الحديد",
-      "page": 540,
+      "surah": 53,
+      "ayah": 45,
+      "surahName": "سورة النجم",
+      "page": 528,
       "line": 1
      },
      "end": {
-      "surah": 57,
-      "ayah": 24,
-      "surahName": "سورة الحديد",
-      "page": 540,
-      "line": 15
+      "surah": 54,
+      "ayah": 8,
+      "surahName": "سورة القمر",
+      "page": 529,
+      "line": 2
      },
      "textLines": 15,
-     "opening": "وَٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦٓ أُو۟لَـٰٓئِكَ هُمُ ٱلصِّدِّيقُونَ …",
-     "difficulty": "hard",
-     "difficultyScore": 73,
+     "opening": "وَأَنَّهُۥ خَلَقَ ٱلزَّوْجَيْنِ ٱلذَّكَرَ وَٱلْأُنثَىٰ",
+     "difficulty": "medium",
+     "difficultyScore": 45,
      "position": "وسط السورة",
      "factors": {
-      "position": 53,
-      "similarity": 25,
+      "position": 50,
+      "similarity": 0,
       "surahLength": 4,
       "rarity": -9
      },
      "notes": [
-      "أول الصفحة",
-      "متشابه لفظي (2 مواضع)"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 85,
-      "ayah": 2,
-      "surahName": "سورة البروج",
-      "page": 590,
-      "line": 4
-     },
-     "end": {
-      "surah": 86,
-      "ayah": 8,
-      "surahName": "سورة الطارق",
-      "page": 591,
-      "line": 6
-     },
-     "textLines": 16,
-     "opening": "وَٱلْيَوْمِ ٱلْمَوْعُودِ",
-     "difficulty": "easy",
-     "difficultyScore": 17,
-     "position": "بداية السورة",
-     "factors": {
-      "position": 9,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 21,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 54,
-      "ayah": 44,
-      "surahName": "سورة القمر",
-      "page": 530,
-      "line": 12
-     },
-     "end": {
-      "surah": 55,
-      "ayah": 15,
-      "surahName": "سورة الرحمن",
-      "page": 531,
-      "line": 14
-     },
-     "textLines": 16,
-     "opening": "أَمْ يَقُولُونَ نَحْنُ جَمِيعٌۭ مُّنتَصِرٌۭ",
-     "difficulty": "hard",
-     "difficultyScore": 73,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 47,
-      "similarity": 14,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
+      "أول الصفحة"
      ]
     },
     {
      "n": 2,
      "start": {
-      "surah": 61,
-      "ayah": 3,
-      "surahName": "سورة الصف",
-      "page": 551,
+      "surah": 63,
+      "ayah": 4,
+      "surahName": "سورة المنافقون",
+      "page": 554,
+      "line": 13
+     },
+     "end": {
+      "surah": 63,
+      "ayah": 9,
+      "surahName": "سورة المنافقون",
+      "page": 555,
       "line": 11
      },
-     "end": {
-      "surah": 61,
-      "ayah": 12,
-      "surahName": "سورة الصف",
-      "page": 552,
-      "line": 11
-     },
-     "textLines": 16,
-     "opening": "كَبُرَ مَقْتًا عِندَ ٱللَّهِ أَن تَقُولُوا۟ مَا …",
+     "textLines": 14,
+     "opening": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن …",
      "difficulty": "medium",
-     "difficultyScore": 46,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 46,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 71,
-      "ayah": 3,
-      "surahName": "سورة نوح",
-      "page": 570,
-      "line": 8
-     },
-     "end": {
-      "surah": 71,
-      "ayah": 21,
-      "surahName": "سورة نوح",
-      "page": 571,
-      "line": 8
-     },
-     "textLines": 16,
-     "opening": "أَنِ ٱعْبُدُوا۟ ٱللَّهَ وَٱتَّقُوهُ وَأَطِيعُونِ",
-     "difficulty": "medium",
-     "difficultyScore": 51,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 43,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 22,
-   "difficultyTotal": 171,
-   "difficultyAvg": 57.0,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 47,
-      "ayah": 27,
-      "surahName": "سورة محمد",
-      "page": 509,
-      "line": 12
-     },
-     "end": {
-      "surah": 47,
-      "ayah": 37,
-      "surahName": "سورة محمد",
-      "page": 510,
-      "line": 12
-     },
-     "textLines": 16,
-     "opening": "فَكَيْفَ إِذَا تَوَفَّتْهُمُ ٱلْمَلَـٰٓئِكَةُ يَضْرِبُونَ وُجُوهَهُمْ وَأَدْبَـٰرَهُمْ",
-     "difficulty": "medium",
-     "difficultyScore": 59,
+     "difficultyScore": 52,
      "position": "وسط السورة",
      "factors": {
       "position": 51,
-      "similarity": 4,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 60,
-      "ayah": 7,
-      "surahName": "سورة الممتحنة",
-      "page": 550,
-      "line": 2
-     },
-     "end": {
-      "surah": 60,
-      "ayah": 12,
-      "surahName": "سورة الممتحنة",
-      "page": 551,
-      "line": 5
-     },
-     "textLines": 19,
-     "opening": "۞ عَسَى ٱللَّهُ أَن يَجْعَلَ بَيْنَكُمْ وَبَيْنَ …",
-     "difficulty": "hard",
-     "difficultyScore": 63,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 58,
       "similarity": 0,
-      "surahLength": 4,
+      "surahLength": 0,
       "rarity": 1
      },
      "notes": [
       "بداية ربع",
       "تبدأ في أثناء السطر"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 74,
-      "ayah": 49,
-      "surahName": "سورة المدثر",
-      "page": 577,
-      "line": 1
-     },
-     "end": {
-      "surah": 75,
-      "ayah": 25,
-      "surahName": "سورة القيامة",
-      "page": 578,
-      "line": 3
-     },
-     "textLines": 16,
-     "opening": "فَمَا لَهُمْ عَنِ ٱلتَّذْكِرَةِ مُعْرِضِينَ",
-     "difficulty": "medium",
-     "difficultyScore": 49,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": -1
-     },
-     "notes": [
-      "أول الصفحة",
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 23,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 55,
-      "ayah": 68,
-      "surahName": "سورة الرحمن",
-      "page": 533,
-      "line": 15
-     },
-     "end": {
-      "surah": 56,
-      "ayah": 18,
-      "surahName": "سورة الواقعة",
-      "page": 535,
-      "line": 2
-     },
-     "textLines": 16,
-     "opening": "فِيهِمَا فَـٰكِهَةٌۭ وَنَخْلٌۭ وَرُمَّانٌۭ",
-     "difficulty": "medium",
-     "difficultyScore": 49,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 58,
-      "ayah": 7,
-      "surahName": "سورة المجادلة",
-      "page": 543,
-      "line": 1
-     },
-     "end": {
-      "surah": 58,
-      "ayah": 11,
-      "surahName": "سورة المجادلة",
-      "page": 543,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "أَلَمْ تَرَ أَنَّ ٱللَّهَ يَعْلَمُ مَا فِى …",
-     "difficulty": "hard",
-     "difficultyScore": 70,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 50,
-      "similarity": 25,
-      "surahLength": 4,
-      "rarity": -9
-     },
-     "notes": [
-      "أول الصفحة",
-      "متشابه لفظي (11 مواضع)"
-     ]
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 77,
-      "ayah": 5,
-      "surahName": "سورة المرسلات",
-      "page": 580,
-      "line": 10
-     },
-     "end": {
-      "surah": 77,
-      "ayah": 39,
-      "surahName": "سورة المرسلات",
-      "page": 581,
-      "line": 10
-     },
-     "textLines": 16,
-     "opening": "فَٱلْمُلْقِيَـٰتِ ذِكْرًا",
-     "difficulty": "medium",
-     "difficultyScore": 51,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 43,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر"
-     ]
-    }
-   ]
-  },
-  {
-   "form": 24,
-   "difficultyTotal": 168,
-   "difficultyAvg": 56.0,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 49,
-      "ayah": 1,
-      "surahName": "سورة الحجرات",
-      "page": 515,
-      "line": 9
-     },
-     "end": {
-      "surah": 49,
-      "ayah": 9,
-      "surahName": "سورة الحجرات",
-      "page": 516,
-      "line": 11
-     },
-     "textLines": 18,
-     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدَىِ …",
-     "difficulty": "easy",
-     "difficultyScore": 27,
-     "position": "بداية السورة",
-     "factors": {
-      "position": 2,
-      "similarity": 25,
-      "surahLength": 0,
-      "rarity": 0
-     },
-     "notes": [
-      "متشابه لفظي (88 مواضع)"
-     ]
-    },
-    {
-     "n": 2,
-     "start": {
-      "surah": 68,
-      "ayah": 15,
-      "surahName": "سورة القلم",
-      "page": 564,
-      "line": 14
-     },
-     "end": {
-      "surah": 68,
-      "ayah": 40,
-      "surahName": "سورة القلم",
-      "page": 565,
-      "line": 14
-     },
-     "textLines": 16,
-     "opening": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ",
-     "difficulty": "hard",
-     "difficultyScore": 70,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 50,
-      "similarity": 8,
-      "surahLength": 4,
-      "rarity": 8
-     },
-     "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
      ]
     },
     {
@@ -2424,9 +2020,309 @@
    ]
   },
   {
-   "form": 25,
-   "difficultyTotal": 172,
-   "difficultyAvg": 57.3,
+   "form": 21,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 56,
+      "ayah": 9,
+      "surahName": "سورة الواقعة",
+      "page": 534,
+      "line": 12
+     },
+     "end": {
+      "surah": 56,
+      "ayah": 43,
+      "surahName": "سورة الواقعة",
+      "page": 535,
+      "line": 11
+     },
+     "textLines": 15,
+     "opening": "وَأَصْحَـٰبُ ٱلْمَشْـَٔمَةِ مَآ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ",
+     "difficulty": "medium",
+     "difficultyScore": 55,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 60,
+      "ayah": 7,
+      "surahName": "سورة الممتحنة",
+      "page": 550,
+      "line": 2
+     },
+     "end": {
+      "surah": 60,
+      "ayah": 11,
+      "surahName": "سورة الممتحنة",
+      "page": 550,
+      "line": 15
+     },
+     "textLines": 14,
+     "opening": "۞ عَسَى ٱللَّهُ أَن يَجْعَلَ بَيْنَكُمْ وَبَيْنَ …",
+     "difficulty": "hard",
+     "difficultyScore": 63,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 1
+     },
+     "notes": [
+      "بداية ربع",
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 77,
+      "ayah": 5,
+      "surahName": "سورة المرسلات",
+      "page": 580,
+      "line": 10
+     },
+     "end": {
+      "surah": 77,
+      "ayah": 38,
+      "surahName": "سورة المرسلات",
+      "page": 581,
+      "line": 9
+     },
+     "textLines": 15,
+     "opening": "فَٱلْمُلْقِيَـٰتِ ذِكْرًا",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 22,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 50,
+      "ayah": 6,
+      "surahName": "سورة ق",
+      "page": 518,
+      "line": 7
+     },
+     "end": {
+      "surah": 50,
+      "ayah": 21,
+      "surahName": "سورة ق",
+      "page": 519,
+      "line": 5
+     },
+     "textLines": 14,
+     "opening": "أَفَلَمْ يَنظُرُوٓا۟ إِلَى ٱلسَّمَآءِ فَوْقَهُمْ كَيْفَ بَنَيْنَـٰهَا …",
+     "difficulty": "medium",
+     "difficultyScore": 48,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 44,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 57,
+      "ayah": 3,
+      "surahName": "سورة الحديد",
+      "page": 537,
+      "line": 14
+     },
+     "end": {
+      "surah": 57,
+      "ayah": 9,
+      "surahName": "سورة الحديد",
+      "page": 538,
+      "line": 11
+     },
+     "textLines": 13,
+     "opening": "هُوَ ٱلْأَوَّلُ وَٱلْـَٔاخِرُ وَٱلظَّـٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ …",
+     "difficulty": "medium",
+     "difficultyScore": 55,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 105,
+      "ayah": 3,
+      "surahName": "سورة الفيل",
+      "page": 601,
+      "line": 14
+     },
+     "end": {
+      "surah": 110,
+      "ayah": 1,
+      "surahName": "سورة النصر",
+      "page": 603,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+     "difficulty": "hard",
+     "difficultyScore": 66,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 23,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 49,
+      "ayah": 1,
+      "surahName": "سورة الحجرات",
+      "page": 515,
+      "line": 9
+     },
+     "end": {
+      "surah": 49,
+      "ayah": 8,
+      "surahName": "سورة الحجرات",
+      "page": 516,
+      "line": 7
+     },
+     "textLines": 14,
+     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدَىِ …",
+     "difficulty": "easy",
+     "difficultyScore": 27,
+     "position": "بداية السورة",
+     "factors": {
+      "position": 2,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": 0
+     },
+     "notes": [
+      "متشابه لفظي (88 مواضع)"
+     ]
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 68,
+      "ayah": 15,
+      "surahName": "سورة القلم",
+      "page": 564,
+      "line": 14
+     },
+     "end": {
+      "surah": 68,
+      "ayah": 39,
+      "surahName": "سورة القلم",
+      "page": 565,
+      "line": 13
+     },
+     "textLines": 15,
+     "opening": "إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ",
+     "difficulty": "hard",
+     "difficultyScore": 70,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 50,
+      "similarity": 8,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 81,
+      "ayah": 15,
+      "surahName": "سورة التكوير",
+      "page": 586,
+      "line": 9
+     },
+     "end": {
+      "surah": 82,
+      "ayah": 17,
+      "surahName": "سورة الإنفطار",
+      "page": 587,
+      "line": 10
+     },
+     "textLines": 15,
+     "opening": "فَلَآ أُقْسِمُ بِٱلْخُنَّسِ",
+     "difficulty": "hard",
+     "difficultyScore": 72,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 6,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 24,
+   "difficultyTotal": 170,
+   "difficultyAvg": 56.7,
    "questions": [
     {
      "n": 1,
@@ -2439,12 +2335,12 @@
      },
      "end": {
       "surah": 52,
-      "ayah": 37,
+      "ayah": 36,
       "surahName": "سورة الطور",
       "page": 525,
-      "line": 5
+      "line": 4
      },
-     "textLines": 16,
+     "textLines": 15,
      "opening": "مُتَّكِـِٔينَ عَلَىٰ سُرُرٍۢ مَّصْفُوفَةٍۢ ۖ وَزَوَّجْنَـٰهُم بِحُورٍ …",
      "difficulty": "hard",
      "difficultyScore": 69,
@@ -2463,124 +2359,127 @@
      "n": 2,
      "start": {
       "surah": 67,
-      "ayah": 9,
-      "surahName": "سورة الملك",
-      "page": 562,
-      "line": 12
-     },
-     "end": {
-      "surah": 67,
-      "ayah": 22,
+      "ayah": 13,
       "surahName": "سورة الملك",
       "page": 563,
-      "line": 12
-     },
-     "textLines": 16,
-     "opening": "قَالُوا۟ بَلَىٰ قَدْ جَآءَنَا نَذِيرٌۭ فَكَذَّبْنَا وَقُلْنَا …",
-     "difficulty": "medium",
-     "difficultyScore": 54,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 50,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
-     "n": 3,
-     "start": {
-      "surah": 83,
-      "ayah": 31,
-      "surahName": "سورة المطففين",
-      "page": 588,
-      "line": 14
-     },
-     "end": {
-      "surah": 84,
-      "ayah": 24,
-      "surahName": "سورة الإنشقاق",
-      "page": 589,
-      "line": 15
-     },
-     "textLines": 15,
-     "opening": "وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ",
-     "difficulty": "medium",
-     "difficultyScore": 49,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 45,
-      "similarity": 0,
-      "surahLength": 4,
-      "rarity": 0
-     },
-     "notes": []
-    }
-   ]
-  },
-  {
-   "form": 26,
-   "difficultyTotal": 171,
-   "difficultyAvg": 57.0,
-   "questions": [
-    {
-     "n": 1,
-     "start": {
-      "surah": 46,
-      "ayah": 21,
-      "surahName": "سورة الأحقاف",
-      "page": 505,
       "line": 1
      },
      "end": {
-      "surah": 46,
-      "ayah": 28,
-      "surahName": "سورة الأحقاف",
-      "page": 505,
+      "surah": 67,
+      "ayah": 26,
+      "surahName": "سورة الملك",
+      "page": 563,
       "line": 15
      },
      "textLines": 15,
-     "opening": "۞ وَٱذْكُرْ أَخَا عَادٍ إِذْ أَنذَرَ قَوْمَهُۥ …",
+     "opening": "وَأَسِرُّوا۟ قَوْلَكُمْ أَوِ ٱجْهَرُوا۟ بِهِۦٓ ۖ إِنَّهُۥ …",
      "difficulty": "medium",
-     "difficultyScore": 43,
+     "difficultyScore": 50,
      "position": "وسط السورة",
      "factors": {
       "position": 55,
       "similarity": 0,
       "surahLength": 4,
-      "rarity": -16
+      "rarity": -9
      },
      "notes": [
-      "أول الصفحة",
-      "بداية ربع"
+      "أول الصفحة"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 71,
+      "ayah": 3,
+      "surahName": "سورة نوح",
+      "page": 570,
+      "line": 8
+     },
+     "end": {
+      "surah": 71,
+      "ayah": 20,
+      "surahName": "سورة نوح",
+      "page": 571,
+      "line": 7
+     },
+     "textLines": 15,
+     "opening": "أَنِ ٱعْبُدُوا۟ ٱللَّهَ وَٱتَّقُوهُ وَأَطِيعُونِ",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 25,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 54,
+      "ayah": 28,
+      "surahName": "سورة القمر",
+      "page": 530,
+      "line": 1
+     },
+     "end": {
+      "surah": 54,
+      "ayah": 49,
+      "surahName": "سورة القمر",
+      "page": 530,
+      "line": 15
+     },
+     "textLines": 15,
+     "opening": "وَنَبِّئْهُمْ أَنَّ ٱلْمَآءَ قِسْمَةٌۢ بَيْنَهُمْ ۖ كُلُّ …",
+     "difficulty": "medium",
+     "difficultyScore": 53,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 58,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": -9
+     },
+     "notes": [
+      "أول الصفحة"
      ]
     },
     {
      "n": 2,
      "start": {
-      "surah": 57,
-      "ayah": 7,
-      "surahName": "سورة الحديد",
-      "page": 538,
-      "line": 6
+      "surah": 62,
+      "ayah": 2,
+      "surahName": "سورة الجمعة",
+      "page": 553,
+      "line": 4
      },
      "end": {
-      "surah": 57,
-      "ayah": 13,
-      "surahName": "سورة الحديد",
-      "page": 539,
-      "line": 6
+      "surah": 62,
+      "ayah": 9,
+      "surahName": "سورة الجمعة",
+      "page": 554,
+      "line": 3
      },
-     "textLines": 16,
-     "opening": "ءَامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَأَنفِقُوا۟ مِمَّا جَعَلَكُم مُّسْتَخْلَفِينَ …",
-     "difficulty": "hard",
-     "difficultyScore": 60,
-     "position": "وسط السورة",
+     "textLines": 15,
+     "opening": "هُوَ ٱلَّذِى بَعَثَ فِى ٱلْأُمِّيِّـۧنَ رَسُولًۭا مِّنْهُمْ …",
+     "difficulty": "medium",
+     "difficultyScore": 43,
+     "position": "بداية السورة",
      "factors": {
-      "position": 48,
-      "similarity": 0,
-      "surahLength": 4,
+      "position": 10,
+      "similarity": 25,
+      "surahLength": 0,
       "rarity": 8
      },
      "notes": [
@@ -2590,66 +2489,97 @@
     {
      "n": 3,
      "start": {
-      "surah": 87,
-      "ayah": 14,
-      "surahName": "سورة الأعلى",
-      "page": 592,
-      "line": 2
+      "surah": 72,
+      "ayah": 24,
+      "surahName": "سورة الجن",
+      "page": 573,
+      "line": 10
      },
      "end": {
-      "surah": 89,
-      "ayah": 4,
-      "surahName": "سورة الفجر",
-      "page": 593,
+      "surah": 73,
+      "ayah": 14,
+      "surahName": "سورة المزمل",
+      "page": 574,
+      "line": 11
+     },
+     "textLines": 15,
+     "opening": "حَتَّىٰٓ إِذَا رَأَوْا۟ مَا يُوعَدُونَ فَسَيَعْلَمُونَ مَنْ …",
+     "difficulty": "hard",
+     "difficultyScore": 73,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 20,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 26,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 51,
+      "ayah": 40,
+      "surahName": "سورة الذاريات",
+      "page": 522,
+      "line": 6
+     },
+     "end": {
+      "surah": 51,
+      "ayah": 58,
+      "surahName": "سورة الذاريات",
+      "page": 523,
       "line": 5
      },
      "textLines": 15,
-     "opening": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+     "opening": "فَأَخَذْنَـٰهُ وَجُنُودَهُۥ فَنَبَذْنَـٰهُمْ فِى ٱلْيَمِّ وَهُوَ مُلِيمٌۭ",
      "difficulty": "hard",
-     "difficultyScore": 68,
+     "difficultyScore": 73,
      "position": "وسط السورة",
      "factors": {
-      "position": 50,
-      "similarity": 10,
-      "surahLength": 0,
+      "position": 52,
+      "similarity": 8,
+      "surahLength": 4,
       "rarity": 8
      },
      "notes": [
       "تبدأ في أثناء السطر",
       "متشابه لفظي (2 مواضع)"
      ]
-    }
-   ]
-  },
-  {
-   "form": 27,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
-   "questions": [
+    },
     {
-     "n": 1,
+     "n": 2,
      "start": {
-      "surah": 50,
-      "ayah": 28,
-      "surahName": "سورة ق",
-      "page": 519,
-      "line": 10
+      "surah": 58,
+      "ayah": 21,
+      "surahName": "سورة المجادلة",
+      "page": 544,
+      "line": 15
      },
      "end": {
-      "surah": 50,
-      "ayah": 44,
-      "surahName": "سورة ق",
-      "page": 520,
-      "line": 10
+      "surah": 59,
+      "ayah": 3,
+      "surahName": "سورة الحشر",
+      "page": 545,
+      "line": 15
      },
-     "textLines": 16,
-     "opening": "قَالَ لَا تَخْتَصِمُوا۟ لَدَىَّ وَقَدْ قَدَّمْتُ إِلَيْكُم …",
-     "difficulty": "hard",
-     "difficultyScore": 72,
-     "position": "وسط السورة",
+     "textLines": 14,
+     "opening": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ …",
+     "difficulty": "medium",
+     "difficultyScore": 42,
+     "position": "خاتمة السورة",
      "factors": {
-      "position": 54,
-      "similarity": 6,
+      "position": 30,
+      "similarity": 0,
       "surahLength": 4,
       "rarity": 8
      },
@@ -2658,69 +2588,42 @@
      ]
     },
     {
-     "n": 2,
-     "start": {
-      "surah": 64,
-      "ayah": 8,
-      "surahName": "سورة التغابن",
-      "page": 556,
-      "line": 12
-     },
-     "end": {
-      "surah": 64,
-      "ayah": 16,
-      "surahName": "سورة التغابن",
-      "page": 557,
-      "line": 12
-     },
-     "textLines": 16,
-     "opening": "فَـَٔامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَٱلنُّورِ ٱلَّذِىٓ أَنزَلْنَا ۚ …",
-     "difficulty": "medium",
-     "difficultyScore": 55,
-     "position": "وسط السورة",
-     "factors": {
-      "position": 55,
-      "similarity": 0,
-      "surahLength": 0,
-      "rarity": 0
-     },
-     "notes": []
-    },
-    {
      "n": 3,
      "start": {
-      "surah": 72,
-      "ayah": 3,
-      "surahName": "سورة الجن",
-      "page": 572,
-      "line": 5
+      "surah": 73,
+      "ayah": 4,
+      "surahName": "سورة المزمل",
+      "page": 574,
+      "line": 4
      },
      "end": {
-      "surah": 72,
-      "ayah": 18,
-      "surahName": "سورة الجن",
-      "page": 573,
-      "line": 5
+      "surah": 73,
+      "ayah": 19,
+      "surahName": "سورة المزمل",
+      "page": 574,
+      "line": 15
      },
-     "textLines": 16,
-     "opening": "وَأَنَّهُۥ تَعَـٰلَىٰ جَدُّ رَبِّنَا مَا ٱتَّخَذَ صَـٰحِبَةًۭ …",
+     "textLines": 12,
+     "opening": "أَوْ زِدْ عَلَيْهِ وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا",
      "difficulty": "medium",
-     "difficultyScore": 43,
+     "difficultyScore": 54,
      "position": "وسط السورة",
      "factors": {
-      "position": 43,
+      "position": 46,
       "similarity": 0,
       "surahLength": 0,
-      "rarity": 0
+      "rarity": 8
      },
-     "notes": []
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
     }
    ]
   },
   {
-   "form": 28,
-   "difficultyTotal": 166,
-   "difficultyAvg": 55.3,
+   "form": 27,
+   "difficultyTotal": 168,
+   "difficultyAvg": 56.0,
    "questions": [
     {
      "n": 1,
@@ -2733,12 +2636,12 @@
      },
      "end": {
       "surah": 55,
-      "ayah": 54,
+      "ayah": 53,
       "surahName": "سورة الرحمن",
       "page": 533,
-      "line": 8
+      "line": 7
      },
-     "textLines": 16,
+     "textLines": 15,
      "opening": "يَـٰمَعْشَرَ ٱلْجِنِّ وَٱلْإِنسِ إِنِ ٱسْتَطَعْتُمْ أَن تَنفُذُوا۟ …",
      "difficulty": "hard",
      "difficultyScore": 75,
@@ -2788,27 +2691,126 @@
     {
      "n": 3,
      "start": {
-      "surah": 92,
+      "surah": 83,
       "ayah": 2,
-      "surahName": "سورة الليل",
-      "page": 595,
-      "line": 13
+      "surahName": "سورة المطففين",
+      "page": 587,
+      "line": 14
      },
      "end": {
-      "surah": 94,
-      "ayah": 5,
-      "surahName": "سورة الشرح",
-      "page": 597,
-      "line": 1
+      "surah": 83,
+      "ayah": 30,
+      "surahName": "سورة المطففين",
+      "page": 588,
+      "line": 13
      },
      "textLines": 15,
-     "opening": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+     "opening": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ",
      "difficulty": "easy",
-     "difficultyScore": 18,
+     "difficultyScore": 20,
      "position": "بداية السورة",
      "factors": {
       "position": 9,
-      "similarity": 2,
+      "similarity": 3,
+      "surahLength": 0,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر"
+     ]
+    }
+   ]
+  },
+  {
+   "form": 28,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
+   "questions": [
+    {
+     "n": 1,
+     "start": {
+      "surah": 54,
+      "ayah": 8,
+      "surahName": "سورة القمر",
+      "page": 529,
+      "line": 2
+     },
+     "end": {
+      "surah": 54,
+      "ayah": 28,
+      "surahName": "سورة القمر",
+      "page": 530,
+      "line": 1
+     },
+     "textLines": 15,
+     "opening": "مُّهْطِعِينَ إِلَى ٱلدَّاعِ ۖ يَقُولُ ٱلْكَـٰفِرُونَ هَـٰذَا …",
+     "difficulty": "medium",
+     "difficultyScore": 49,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 45,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 0
+     },
+     "notes": []
+    },
+    {
+     "n": 2,
+     "start": {
+      "surah": 69,
+      "ayah": 13,
+      "surahName": "سورة الحاقة",
+      "page": 567,
+      "line": 3
+     },
+     "end": {
+      "surah": 69,
+      "ayah": 40,
+      "surahName": "سورة الحاقة",
+      "page": 568,
+      "line": 2
+     },
+     "textLines": 15,
+     "opening": "فَإِذَا نُفِخَ فِى ٱلصُّورِ نَفْخَةٌۭ وَٰحِدَةٌۭ",
+     "difficulty": "hard",
+     "difficultyScore": 69,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 48,
+      "similarity": 8,
+      "surahLength": 4,
+      "rarity": 8
+     },
+     "notes": [
+      "تبدأ في أثناء السطر",
+      "متشابه لفظي (2 مواضع)"
+     ]
+    },
+    {
+     "n": 3,
+     "start": {
+      "surah": 75,
+      "ayah": 4,
+      "surahName": "سورة القيامة",
+      "page": 577,
+      "line": 9
+     },
+     "end": {
+      "surah": 75,
+      "ayah": 38,
+      "surahName": "سورة القيامة",
+      "page": 578,
+      "line": 8
+     },
+     "textLines": 15,
+     "opening": "بَلَىٰ قَـٰدِرِينَ عَلَىٰٓ أَن نُّسَوِّىَ بَنَانَهُۥ",
+     "difficulty": "medium",
+     "difficultyScore": 51,
+     "position": "وسط السورة",
+     "factors": {
+      "position": 43,
+      "similarity": 0,
       "surahLength": 0,
       "rarity": 8
      },
@@ -2820,134 +2822,135 @@
   },
   {
    "form": 29,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 46,
-      "ayah": 5,
-      "surahName": "سورة الأحقاف",
-      "page": 502,
-      "line": 14
+      "surah": 48,
+      "ayah": 10,
+      "surahName": "سورة الفتح",
+      "page": 512,
+      "line": 1
      },
      "end": {
-      "surah": 46,
-      "ayah": 13,
-      "surahName": "سورة الأحقاف",
-      "page": 503,
-      "line": 14
+      "surah": 48,
+      "ayah": 15,
+      "surahName": "سورة الفتح",
+      "page": 512,
+      "line": 15
      },
-     "textLines": 16,
-     "opening": "وَمَنْ أَضَلُّ مِمَّن يَدْعُوا۟ مِن دُونِ ٱللَّهِ …",
-     "difficulty": "medium",
-     "difficultyScore": 56,
+     "textLines": 15,
+     "opening": "إِنَّ ٱلَّذِينَ يُبَايِعُونَكَ إِنَّمَا يُبَايِعُونَ ٱللَّهَ يَدُ …",
+     "difficulty": "hard",
+     "difficultyScore": 72,
      "position": "وسط السورة",
      "factors": {
-      "position": 44,
-      "similarity": 0,
+      "position": 52,
+      "similarity": 25,
       "surahLength": 4,
-      "rarity": 8
+      "rarity": -9
      },
      "notes": [
-      "تبدأ في أثناء السطر"
+      "أول الصفحة"
      ]
     },
     {
      "n": 2,
      "start": {
-      "surah": 67,
-      "ayah": 18,
-      "surahName": "سورة الملك",
-      "page": 563,
-      "line": 6
+      "surah": 60,
+      "ayah": 1,
+      "surahName": "سورة الممتحنة",
+      "page": 549,
+      "line": 2
      },
      "end": {
-      "surah": 67,
-      "ayah": 30,
-      "surahName": "سورة الملك",
-      "page": 564,
-      "line": 5
+      "surah": 60,
+      "ayah": 5,
+      "surahName": "سورة الممتحنة",
+      "page": 549,
+      "line": 15
      },
-     "textLines": 15,
-     "opening": "وَلَقَدْ كَذَّبَ ٱلَّذِينَ مِن قَبْلِهِمْ فَكَيْفَ كَانَ …",
-     "difficulty": "hard",
-     "difficultyScore": 68,
-     "position": "وسط السورة",
+     "textLines": 14,
+     "opening": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَّخِذُوا۟ عَدُوِّى وَعَدُوَّكُمْ …",
+     "difficulty": "easy",
+     "difficultyScore": 18,
+     "position": "بداية السورة",
      "factors": {
-      "position": 55,
-      "similarity": 2,
-      "surahLength": 4,
-      "rarity": 8
+      "position": 2,
+      "similarity": 25,
+      "surahLength": 0,
+      "rarity": -9
      },
      "notes": [
-      "تبدأ في أثناء السطر"
+      "أول الصفحة",
+      "متشابه لفظي (88 مواضع)"
      ]
     },
     {
      "n": 3,
      "start": {
-      "surah": 81,
-      "ayah": 29,
-      "surahName": "سورة التكوير",
-      "page": 586,
-      "line": 15
+      "surah": 89,
+      "ayah": 6,
+      "surahName": "سورة الفجر",
+      "page": 593,
+      "line": 6
      },
      "end": {
-      "surah": 83,
-      "ayah": 12,
-      "surahName": "سورة المطففين",
-      "page": 588,
-      "line": 4
+      "surah": 89,
+      "ayah": 30,
+      "surahName": "سورة الفجر",
+      "page": 594,
+      "line": 5
      },
-     "textLines": 16,
-     "opening": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ …",
-     "difficulty": "medium",
-     "difficultyScore": 46,
-     "position": "خاتمة السورة",
+     "textLines": 15,
+     "opening": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ",
+     "difficulty": "hard",
+     "difficultyScore": 79,
+     "position": "وسط السورة",
      "factors": {
-      "position": 30,
-      "similarity": 8,
+      "position": 46,
+      "similarity": 25,
       "surahLength": 0,
       "rarity": 8
      },
      "notes": [
       "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
+      "متشابه لفظي (3 مواضع)"
      ]
     }
    ]
   },
   {
    "form": 30,
-   "difficultyTotal": 170,
-   "difficultyAvg": 56.7,
+   "difficultyTotal": 169,
+   "difficultyAvg": 56.3,
    "questions": [
     {
      "n": 1,
      "start": {
-      "surah": 50,
-      "ayah": 6,
-      "surahName": "سورة ق",
-      "page": 518,
-      "line": 7
+      "surah": 46,
+      "ayah": 14,
+      "surahName": "سورة الأحقاف",
+      "page": 503,
+      "line": 15
      },
      "end": {
-      "surah": 50,
-      "ayah": 22,
-      "surahName": "سورة ق",
-      "page": 519,
-      "line": 7
+      "surah": 46,
+      "ayah": 19,
+      "surahName": "سورة الأحقاف",
+      "page": 504,
+      "line": 13
      },
-     "textLines": 16,
-     "opening": "أَفَلَمْ يَنظُرُوٓا۟ إِلَى ٱلسَّمَآءِ فَوْقَهُمْ كَيْفَ بَنَيْنَـٰهَا …",
+     "textLines": 14,
+     "opening": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَنَّةِ خَـٰلِدِينَ فِيهَا جَزَآءًۢ بِمَا …",
      "difficulty": "medium",
-     "difficultyScore": 48,
+     "difficultyScore": 59,
      "position": "وسط السورة",
      "factors": {
-      "position": 44,
-      "similarity": 0,
+      "position": 54,
+      "similarity": 2,
       "surahLength": 4,
       "rarity": 0
      },
@@ -2956,64 +2959,63 @@
     {
      "n": 2,
      "start": {
-      "surah": 66,
-      "ayah": 11,
-      "surahName": "سورة التحريم",
-      "page": 561,
-      "line": 11
+      "surah": 58,
+      "ayah": 10,
+      "surahName": "سورة المجادلة",
+      "page": 543,
+      "line": 10
      },
      "end": {
-      "surah": 67,
-      "ayah": 9,
-      "surahName": "سورة الملك",
-      "page": 562,
-      "line": 13
+      "surah": 58,
+      "ayah": 16,
+      "surahName": "سورة المجادلة",
+      "page": 544,
+      "line": 9
      },
-     "textLines": 16,
-     "opening": "وَضَرَبَ ٱللَّهُ مَثَلًۭا لِّلَّذِينَ ءَامَنُوا۟ ٱمْرَأَتَ فِرْعَوْنَ …",
-     "difficulty": "medium",
-     "difficultyScore": 47,
-     "position": "خاتمة السورة",
+     "textLines": 15,
+     "opening": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَـٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا۟ …",
+     "difficulty": "hard",
+     "difficultyScore": 67,
+     "position": "وسط السورة",
      "factors": {
-      "position": 30,
-      "similarity": 17,
-      "surahLength": 0,
-      "rarity": 0
+      "position": 55,
+      "similarity": 0,
+      "surahLength": 4,
+      "rarity": 8
      },
      "notes": [
-      "متشابه لفظي (3 مواضع)"
+      "تبدأ في أثناء السطر"
      ]
     },
     {
      "n": 3,
      "start": {
-      "surah": 69,
-      "ayah": 21,
-      "surahName": "سورة الحاقة",
-      "page": 567,
-      "line": 9
+      "surah": 70,
+      "ayah": 11,
+      "surahName": "سورة المعارج",
+      "page": 569,
+      "line": 1
      },
      "end": {
-      "surah": 69,
-      "ayah": 52,
-      "surahName": "سورة الحاقة",
-      "page": 568,
-      "line": 8
+      "surah": 70,
+      "ayah": 40,
+      "surahName": "سورة المعارج",
+      "page": 569,
+      "line": 15
      },
      "textLines": 15,
-     "opening": "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ",
-     "difficulty": "hard",
-     "difficultyScore": 75,
+     "opening": "يُبَصَّرُونَهُمْ ۚ يَوَدُّ ٱلْمُجْرِمُ لَوْ يَفْتَدِى مِنْ …",
+     "difficulty": "medium",
+     "difficultyScore": 43,
      "position": "وسط السورة",
      "factors": {
-      "position": 54,
-      "similarity": 8,
+      "position": 48,
+      "similarity": 0,
       "surahLength": 4,
-      "rarity": 8
+      "rarity": -9
      },
      "notes": [
-      "تبدأ في أثناء السطر",
-      "متشابه لفظي (2 مواضع)"
+      "أول الصفحة"
      ]
     }
    ]

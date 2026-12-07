@@ -356,3 +356,65 @@ table.t tr:hover td { background: #fffaf0; }
 .sec-h { display: flex; align-items: baseline; justify-content: space-between; font-weight: 700; color: var(--bronze-deep); font-size: 15px; margin-top: 6px; }
 .sec-h span { font-family: var(--display); font-size: 17px; }
 .lock-note { text-align: center; color: var(--muted); font-size: 13px; padding: 8px; }
+
+/* ---------- إضافات الدورة 28: المتسابقون المسجّلون، والدراية والتفسير، والختم، والمعاينة */
+.notice.err { border-color: #e7b9b1; background: #fbeeeb; color: #8a2b1d; }
+.modal.wide { max-width: 760px; max-height: calc(100vh - 32px); overflow: auto; }
+.modal-bg .modal { max-height: calc(100vh - 32px); overflow: auto; }
+.in.sm { padding: 6px 8px; }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.6; cursor: pointer; }
+.chk input { margin-top: 5px; accent-color: var(--bronze); width: 17px; height: 17px; flex: none; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rcard { text-align: right; border: 1px solid var(--line); background: var(--white); border-radius: 14px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: .2s var(--ease); font: inherit; }
+.rcard b { font-family: var(--display); font-size: 19px; color: var(--bronze-deep); }
+.rcard small { color: var(--muted); }
+.rcard:hover:not(:disabled) { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-2px); }
+.rcard:disabled { opacity: .55; cursor: not-allowed; }
+.comp-logo { height: 54px; width: auto; }
+.comp-card .klogo { display: block; height: 46px; width: auto; max-width: 100%; margin-bottom: 6px; }
+.pill.riwaya { background: var(--bronze-deep); color: #fff; border-color: var(--bronze-deep); }
+details.rules { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+details.rules summary { cursor: pointer; color: var(--bronze); font-weight: 700; }
+details.rules ul { margin: 8px 0 0; padding-inline-start: 18px; line-height: 1.8; }
+.xlist { display: grid; gap: 10px; }
+.xitem { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--white); }
+.xitem.set { border-color: var(--gold-soft); background: var(--gold-faint); }
+.xitem .xn { font-size: 22px; color: var(--gold); text-align: center; }
+.xitem .xsrc { font-size: 12.5px; color: var(--muted); }
+.xitem .bayt { font-family: var(--display); font-size: 20px; color: var(--ink); line-height: 1.7; }
+.xitem .xq { font-weight: 700; color: var(--bronze-deep); }
+.xitem .ayah { font-family: 'Amiri Quran', 'KFGQPC Uthmanic Script HAFS', serif; font-size: 20px; line-height: 2; color: var(--ink); }
+.xitem details { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.xitem details summary { cursor: pointer; color: var(--bronze); }
+.xgrade button { min-width: 40px; }
+@media (max-width: 720px) { .xitem { grid-template-columns: 30px 1fr; } .xgrade { grid-column: 1 / -1; } }
+/* الختم واسم المدير: كل سطر كامل لا ينكسر */
+.report .seal { display: flex; align-items: center; justify-content: flex-start; gap: 14px; margin: 22px 0 6px; break-inside: avoid; page-break-inside: avoid; }
+.report .seal .mgr { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13.5px; color: var(--ink-2); }
+.report .seal .mgr b { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--bronze-deep); }
+.report .seal .nw { white-space: nowrap; }
+.report .seal img { height: 118px; width: auto; transform: rotate(-6deg); opacity: .92; }
+.report .rh .clogo { height: 46px; width: auto; }
+/* معاينة التقرير قبل التنزيل */
+body.noscroll { overflow: hidden; }
+.rprev { position: fixed; inset: 0; z-index: 150; background: rgba(44, 36, 26, .55); display: flex; flex-direction: column; }
+.rprev-bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--paper); border-bottom: 1px solid var(--gold-soft); box-shadow: var(--shadow); }
+.rprev-bar b { font-family: var(--display); color: var(--bronze-deep); font-size: 18px; }
+.rprev-bar .sp { flex: 1; }
+.rprev-body { flex: 1; overflow: auto; padding: 24px 12px; }
+.rprev .paper { background: #fff; max-width: 210mm; margin: 0 auto; padding: 14mm 12mm; box-shadow: var(--shadow-lg); border-radius: 4px; }
+.rprev .paper .page-break { border-bottom: 2px dashed #e2d6bf; padding-bottom: 14mm; margin-bottom: 14mm; }
+.rprev .paper .page-break:last-child { border: 0; padding: 0; margin: 0; }
+.rprev-hint { background: var(--paper); text-align: center; font-size: 13px; color: var(--ink-2); padding: 8px 14px; border-top: 1px solid var(--line); }
+@media print { .rprev { display: none !important; } }
+
+.report .rh .t b { white-space: nowrap; font-size: 19px; }
+.report .rh .d { white-space: nowrap; }
+.report .kv { grid-template-columns: repeat(2, 1fr); }
+.report .rh { gap: 12px; }
+.report .rh > img:first-child { height: 60px; }
+.report .rh .t b { font-size: 17px; }
+.report .rh .clogo { height: 38px; max-width: 250px; object-fit: contain; }
+.report .rh .d { font-size: 11px; }
+.report .rh .clogo { max-width: 200px; height: auto; max-height: 38px; }
+.report .rh .t { min-width: 0; }

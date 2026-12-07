@@ -1,25 +1,40 @@
-// التقارير: طباعة/تصدير PDF بتنسيق رسمي (خط ثمانية وشعار الجمعية)، وتصدير Excel
-import { cfg, pathFull, sectionName, pathOf } from './data.js';
-import { esc, ar, fmt, dateAr } from './ui.js';
-import { compute, scoreWords } from './scoring.js';
+// التقارير: معاينة ثم حفظ PDF بتنسيق رسمي (خط ثمانية، وشعار الجمعية، وشعار المسابقة، وختم الجمعية واسم مديرها)، وتصدير Excel
+import { cfg, pathFull, sectionName, pathOf, branchOf, getForms, isKS } from './data.js';
+import { esc, ar, fmt, dateAr, h } from './ui.js';
+import { fieldList, scoreWords } from './scoring.js';
 
-const head = (title, sub = '', comp = '') => `
+const compLogo = id => isKS(id) ? '<img class="clogo" src="assets/king-salman-title.png" alt="مسابقة الملك سلمان">' : '';
+const head = (title, sub = '', comp = '', compId = '') => `
   <div class="rh"><img src="assets/logo.png" alt="">
-    <div class="t"><b>${esc(cfg().organization)}</b><span>${esc(cfg().platformName)}${comp ? ' — ' + esc(comp) : ''}</span></div>
+    <div class="t"><b>${esc(cfg().organization)}</b><span>${esc(cfg().platformName)}${comp && !isKS(compId) ? ' — ' + esc(comp) : ''}</span></div>
+    ${compLogo(compId)}
     <div class="d">تاريخ الإصدار<br>${dateAr(Date.now())}</div></div>
   <h2>${esc(title)}</h2>${sub ? `<p style="text-align:center;margin:-6px 0 12px;color:#5b5044">${sub}</p>` : ''}`;
 const foot = () => `<div class="foot">صدر من «${esc(cfg().platformName)}» — إدارة الشؤون التعليمية بجمعية رتّل لتحفيظ القرآن الكريم بنجران</div>`;
+// الاعتماد: اسم مدير الجمعية وختمها (دون توقيعات)
+const seal = () => `<div class="seal"><div class="mgr"><span class="nw">مدير جمعية رتّل</span><b class="nw">${esc(cfg().managerName)}</b></div><img src="assets/ratl-stamp.png" alt="ختم الجمعية"></div>`;
 
+// معاينة التقرير قبل التنزيل، ثم الحفظ PDF (بخط ثمانية) باسم الملف
 function printHTML(html, title) {
-  const root = document.getElementById('print-root');
-  root.innerHTML = `<div class="report">${html}</div>`;
-  const old = document.title; document.title = title;
-  const imgs = [...root.querySelectorAll('img')];
-  Promise.all([document.fonts.ready, ...imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))]).then(() => {
-    setTimeout(() => { window.print(); document.title = old; }, 150);
-  });
+  const doc = `<div class="report">${html}</div>`;
+  const m = h(`<div class="rprev"><div class="rprev-bar"><b>معاينة: ${esc(title)}</b><span class="sp"></span>
+      <button class="btn primary" data-pdf>تنزيل PDF</button><button class="btn" data-x>إغلاق</button></div>
+      <div class="rprev-body"><div class="paper">${doc}</div></div>
+      <div class="rprev-hint">${esc(PDF_HINT)}</div></div>`);
+  document.body.appendChild(m); document.body.classList.add('noscroll');
+  const close = () => { m.remove(); document.body.classList.remove('noscroll'); };
+  m.querySelector('[data-x]').onclick = close;
+  m.querySelector('[data-pdf]').onclick = () => {
+    const root = document.getElementById('print-root');
+    root.innerHTML = doc;
+    const old = document.title; document.title = title;
+    const imgs = [...root.querySelectorAll('img')];
+    Promise.all([document.fonts.ready, ...imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))]).then(() => {
+      setTimeout(() => { window.print(); document.title = old; }, 150);
+    });
+  };
 }
-export const PDF_HINT = 'تُفتح نافذة الطباعة: اختر «حفظ بتنسيق PDF» (Save as PDF) لحفظ الملف، أو اختر الطابعة للطباعة مباشرة.';
+export const PDF_HINT = 'عند الضغط على «تنزيل PDF» تُفتح نافذة الطباعة: اختر «حفظ بتنسيق PDF» (Save as PDF) فيُحفظ الملف بالاسم الظاهر، أو اختر الطابعة للطباعة مباشرة.';
 
 const totalOf = r => r.final?.total ?? null;
 export function rankRows(rows) {
@@ -33,59 +48,81 @@ export function rankRows(rows) {
   return rows;
 }
 
+// أسماء المجالات ودرجاتها العليا في نتيجة
+const NAMES = { hifz: 'الحفظ', adaa: 'حسن الأداء', tajweed: 'التجويد', dirayah: 'الدراية', tafsir: 'التفسير', tilawa: 'التلاوة والترتيل' };
+const ORDER = ['hifz', 'adaa', 'tajweed', 'tilawa', 'dirayah', 'tafsir'];
+const fieldsOfResult = r => {
+  const F = r.fields || (r.final ? Object.fromEntries(Object.keys(r.final.parts).map(k => [k, null])) : branchOf(r.branch)?.scores || {});
+  return ORDER.filter(k => k in F).map(k => ({ id: k, name: NAMES[k], max: F[k] }));
+};
+export const partsText = r => r.final ? fieldsOfResult(r).map(f => `${f.name} ${fmt(r.final.parts[f.id])}`).join(' · ') : '—';
+
 // ---------------------------------------------------------------- نتيجة المتسابق: لجنة التحكيم ودرجاتهم والمتوسط، ثم استمارة كل محكّم
-export function printIndividual(r, scores, S) {
+export async function printIndividual(r, scores, settings) {
+  const S = settings.scoring;
   const Q = r.Q;
+  const FL = r.fields ? fieldList(S, r.fields, r.extra) : fieldsOfResult(r);
+  const QF = FL.filter(f => !f.extra);
+  const total = FL.reduce((t, f) => t + (f.max || 0), 0) || 100;
+  let formExtra = null;
+  try { const fd = await getForms(r.path); formExtra = fd.forms[r.formNumber - 1]?.extra || null; } catch { }
   const subs = scores.filter(s => s.score);
   const committee = [...new Set([...Object.values(r.judgeNames || {}), ...subs.map(s => s.judgeName)])];
-  const crit = Object.fromEntries((S.tilawaCriteria || []).map(c => [c.id, c.name]));
+  const crit = Object.fromEntries((S.adaaCriteria || []).map(c => [c.id, c.name]));
   const stName = id => (S.questionStatus.find(s => s.id === id) || {}).name || '';
-  const P = S.perQuestion;
   const comp = r.competitionName || '';
   const fin = r.final;
-  const summary = `${head('نتيجة المتسابق', '', comp)}
+  const done = subs.filter(s => s.submitted);
+  const summary = `${head('نتيجة المتسابق', '', comp, r.competitionId)}
     <div class="kv"><div><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجمعية:</b> ${esc(r.association)}</div><div><b>القسم:</b> ${esc(sectionName(r.section))}</div>
-      <div><b>الفرع والمسار:</b> ${esc(pathFull(r.path))}</div><div><b>النموذج:</b> ${ar(r.formNumber)}</div><div><b>عدد الأسئلة:</b> ${ar(Q)}</div></div>
+      <div><b>الفرع والمسار:</b> ${esc(pathFull(r.path))}</div><div><b>النموذج:</b> ${ar(r.formNumber)}</div><div><b>أسئلة التلاوة:</b> ${ar(Q)}${r.extra ? ` · ${esc(NAMES[r.extra.type])}: ${ar(r.extra.count)}` : ''}</div></div>
     <h2 style="font-size:16px;text-align:right">لجنة التحكيم</h2>
-    <table><thead><tr><th style="width:40px">م</th><th>اسم المحكّم</th>${P.map(p => `<th>${esc(p.name)} (${ar(p.max)})</th>`).join('')}<th>المجموع (${ar(S.total)})</th><th>التوقيع</th></tr></thead><tbody>
-    ${committee.map((n, i) => { const s = subs.find(x => x.judgeName === n && x.submitted); const c = s?.computed;
-      return `<tr><td style="text-align:center">${ar(i + 1)}</td><td>${esc(n)}</td>${P.map(p => `<td>${c ? fmt(c.parts[p.id]) : '—'}</td>`).join('')}<td><b>${c ? fmt(c.total) : 'لم يُرسل'}</b></td><td style="width:110px"></td></tr>`; }).join('')}
-    ${fin ? `<tr><th colspan="2">الدرجة المتوسطة — عدد المحكّمين: ${ar(fin.judges)}</th>${P.map(p => `<th>${fmt(fin.parts[p.id])}</th>`).join('')}<th>${fmt(fin.total)}</th><th></th></tr>` : ''}</tbody></table>
-    ${fin ? `<p style="font-size:15px;text-align:center;margin:6px 0 4px"><b>الدرجة النهائية: ${fmt(fin.total)} من ${ar(S.total)}</b></p><p style="text-align:center;margin:0">كتابةً: ${esc(scoreWords(fin.total))}</p>
-      <p style="text-align:center;color:#8b8072;font-size:11.5px">حُسبت الدرجة المتوسطة تلقائيًّا: مجموع درجات المحكّمين ÷ عددهم (${committee.length ? subs.filter(s => s.submitted).map(s => fmt(s.computed.total)).join(' + ') + ' ÷ ' + ar(subs.filter(s => s.submitted).length) : ''}).</p>` : '<p class="center">لم تكتمل الدرجة بعد.</p>'}
-    <div class="sig"><div>رئيس لجنة التحكيم</div><div>مشرف الشؤون التعليمية</div><div>الختم</div></div>${foot()}<div class="page-break"></div>`;
+    <table><thead><tr><th style="width:40px">م</th><th>اسم المحكّم</th>${FL.map(f => `<th>${esc(f.name)}${f.max ? ` (${ar(f.max)})` : ''}</th>`).join('')}<th>المجموع (${ar(total)})</th></tr></thead><tbody>
+    ${committee.map((n, i) => { const s = done.find(x => x.judgeName === n); const c = s?.computed;
+      return `<tr><td style="text-align:center">${ar(i + 1)}</td><td>${esc(n)}</td>${FL.map(f => `<td>${c ? fmt(c.parts[f.id]) : '—'}</td>`).join('')}<td><b>${c ? fmt(c.total) : 'لم يُرسل'}</b></td></tr>`; }).join('')}
+    ${fin ? `<tr><th colspan="2">الدرجة المتوسطة — عدد المحكّمين: ${ar(fin.judges)}</th>${FL.map(f => `<th>${fmt(fin.parts[f.id])}</th>`).join('')}<th>${fmt(fin.total)}</th></tr>` : ''}</tbody></table>
+    ${fin ? `<p style="font-size:15px;text-align:center;margin:6px 0 4px"><b>الدرجة النهائية: ${fmt(fin.total)} من ${ar(total)}</b></p><p style="text-align:center;margin:0">كتابةً: ${esc(scoreWords(fin.total))}</p>
+      <p style="text-align:center;color:#8b8072;font-size:11.5px">حُسبت الدرجة المتوسطة تلقائيًّا: مجموع درجات المحكّمين ÷ عددهم (${done.map(s => fmt(s.computed.total)).join(' + ')} ÷ ${ar(done.length)}).</p>` : '<p class="center">لم تكتمل الدرجة بعد.</p>'}
+    ${seal()}${foot()}<div class="page-break"></div>`;
+  const markText = q => QF.map(f => { const t = (S.marks[f.id] || []).filter(m => q[f.id]?.[m.id]).map(m => `${m.name} ${ar(q[f.id][m.id])}`); return t.length ? `${f.name}: ${t.join('، ')}` : ''; }).filter(Boolean).join(' — ');
   const sheets = subs.map(s => {
-    const c = s.computed || compute(s.score, S, Q);
+    const c = s.computed;
     const rows = Array.from({ length: Q }, (_, i) => {
       const p = c.perQ[i] || {}; const q = s.score.q[i] || {};
-      const notes = (q.tilawaNotes || []).map(id => crit[id]).filter(Boolean).join('، ');
-      return `<tr><td style="text-align:center">${ar(i + 1)}</td>${P.map(pp => `<td>${fmt(p[pp.id])} <small style="color:#8b8072">من ${fmt(p[pp.id + 'Max'])}</small></td>`).join('')}<td><b>${fmt(p.total)}</b></td><td>${esc(stName(q.status))}</td><td style="font-size:11px">${esc(notes)}</td></tr>`;
+      const notes = [markText(q), (q.adaaNotes || q.tilawaNotes || []).map(id => crit[id]).filter(Boolean).join('، '), q.notes].filter(Boolean).map(esc).join('<br>');
+      return `<tr><td style="text-align:center">${ar(i + 1)}</td>${QF.map(f => `<td>${fmt(p[f.id])} <small style="color:#8b8072">من ${fmt(p[f.id + 'Max'])}</small></td>`).join('')}<td><b>${fmt(p.total)}</b></td><td>${esc(stName(q.status))}</td><td style="font-size:10.5px">${notes}</td></tr>`;
     }).join('');
+    const xt = c.extra ? `<table><thead><tr><th style="width:40px">م</th><th>${esc(c.extra.name)}</th><th style="width:90px">الدرجة (من ${fmt(c.extra.per)})</th></tr></thead><tbody>
+      ${c.extra.items.map((v, i) => { const it = formExtra?.items?.[i]; return `<tr><td style="text-align:center">${ar(i + 1)}</td><td>${it ? (it.bayt ? `${esc(it.ref)}: ${esc(it.prompt)} …` : `«${esc(it.word)}» — ${esc(it.surahName)}: ${ar(it.ayah)}`) : ''}</td><td>${fmt(v)}</td></tr>`; }).join('')}
+      <tr><th colspan="2">المجموع</th><th>${fmt(c.parts[c.extra.id])} من ${fmt(c.extra.max)}</th></tr></tbody></table>` : '';
     return `<div class="page-break">
       <div class="rh" style="justify-content:space-between">
         <div class="t" style="text-align:right"><b style="font-size:16px">المملكة العربية السعودية</b><b style="font-size:16px">جمعية رتّل لتحفيظ القرآن الكريم بمنطقة نجران</b><span>شهادة تسجيل رقم: ٣٦٠٩</span></div>
         <img src="assets/logo.png" style="height:72px"><img src="assets/moia.jpg" style="height:72px"><img src="assets/award.jpg" style="height:76px"></div>
-      <h2 style="font-size:17px">استمارة التحكيم — ${esc(comp)}</h2>
-      <div class="kv"><div><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجهة المرشِّحة:</b> ${esc(r.association)}</div><div><b>الفرع:</b> ${esc(pathFull(r.path))}</div></div>
-      <table><thead><tr><th style="width:40px">م</th>${P.map(p => `<th>${esc(p.name)} (${ar(p.max)})</th>`).join('')}<th>درجة السؤال</th><th>حالة السؤال</th><th>ملحوظات التلاوة</th></tr></thead><tbody>${rows}
-        <tr><th>المجموع</th>${P.map(p => `<th>${fmt(c.parts[p.id])}</th>`).join('')}<th>${fmt(c.total)}</th><th colspan="2"></th></tr></tbody></table>
-      <table><tbody><tr><th style="width:30%">المجموع الكلي رقمًا (${ar(S.total)})</th><td><b>${fmt(c.total)}</b></td></tr><tr><th>المجموع الكلي كتابةً</th><td>${esc(scoreWords(c.total))}</td></tr>
-        <tr><th>الملحوظات</th><td style="height:60px;vertical-align:top">${esc(s.score.notes || '')}</td></tr></tbody></table>
-      <div class="sig"><div>اسم المحكّم: ${esc(s.judgeName)}</div><div>التوقيع</div><div>التاريخ: ${dateAr(s.submittedAt || s.updatedAt)}</div></div>
-      ${foot()}</div>`;
+      ${isKS(r.competitionId) ? '<div style="text-align:center;margin:-4px 0 2px"><img src="assets/king-salman-title.png" alt="" style="height:44px"></div>' : ''}
+      <h2 style="font-size:17px">استمارة التحكيم${comp ? ' — ' + esc(comp) : ''}</h2>
+      <div class="kv"><div><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجهة المرشِّحة:</b> ${esc(r.association)}</div><div><b>الفرع:</b> ${esc(pathFull(r.path))}</div><div><b>اسم المحكّم:</b> ${esc(s.judgeName)}</div><div><b>التاريخ:</b> ${dateAr(s.submittedAt || s.updatedAt)}</div></div>
+      <table><thead><tr><th style="width:40px">م</th>${QF.map(f => `<th>${esc(f.name)}${f.max ? ` (${fmt(f.max)})` : ''}</th>`).join('')}<th>درجة السؤال</th><th>حالة السؤال</th><th>الحسم والملحوظات</th></tr></thead><tbody>${rows}
+        <tr><th>المجموع</th>${QF.map(f => `<th>${fmt(c.parts[f.id])}</th>`).join('')}<th>${fmt(QF.reduce((t, f) => t + c.parts[f.id], 0))}</th><th colspan="2"></th></tr></tbody></table>
+      ${xt}
+      <table><tbody><tr><th style="width:30%">المجموع الكلي رقمًا (${ar(total)})</th><td><b>${fmt(c.total)}</b></td></tr><tr><th>المجموع الكلي كتابةً</th><td>${esc(scoreWords(c.total))}</td></tr>
+        <tr><th>الملحوظات العامة</th><td style="height:46px;vertical-align:top">${esc(s.score.notes || '')}</td></tr></tbody></table>
+      ${seal()}${foot()}</div>`;
   }).join('');
   printHTML(summary + sheets, r.name);
 }
 
 // ---------------------------------------------------------------- كشف نتائج فرع/مسار
-export function printBranch(rows, { path, section, association, competition = '' }) {
+export function printBranch(rows, { path, section, association, competition = '', competitionId = '' }) {
   const list = rankRows(rows.filter(r => r.path === path && (!section || r.section === section) && (!association || r.association === association)))
     .sort((a, b) => (a._rank || 999) - (b._rank || 999));
-  const body = `${head(`كشف نتائج ${pathFull(path)}`, `${esc(pathOf(path).label)} — ${section ? 'قسم ' + esc(sectionName(section)) : 'القسمان'}${association ? ' — ' + esc(association) : ''}`, competition)}
-    <table><thead><tr><th>الترتيب</th><th>اسم المتسابق</th><th>الجمعية</th><th>النموذج</th><th>الحفظ</th><th>التجويد</th><th>التلاوة</th><th>المجموع</th><th>الحالة</th></tr></thead><tbody>
+  const b = pathOf(path).branch;
+  const FL = ORDER.filter(k => b.scores[k] != null).map(k => ({ id: k, name: NAMES[k], max: b.scores[k] }));
+  const body = `${head(`كشف نتائج ${pathFull(path)}`, `${esc(pathOf(path).label)} — ${section ? 'قسم ' + esc(sectionName(section)) : 'القسمان'}${association ? ' — ' + esc(association) : ''}`, competition, competitionId)}
+    <table><thead><tr><th>الترتيب</th><th>اسم المتسابق</th><th>الجمعية</th><th>النموذج</th>${FL.map(f => `<th>${f.name} (${ar(f.max)})</th>`).join('')}<th>المجموع</th><th>الحالة</th></tr></thead><tbody>
     ${list.map(r => `<tr><td style="text-align:center"><b>${r._rank ? ar(r._rank) : '—'}</b></td><td>${esc(r.name)}</td><td>${esc(r.association)}</td><td>${ar(r.formNumber)}</td>
-      <td>${fmt(r.final?.parts.hifz)}</td><td>${fmt(r.final?.parts.tajweed)}</td><td>${fmt(r.final?.parts.tilawa)}</td><td><b>${fmt(r.final?.total)}</b></td><td>${r.locked ? 'نهائية' : 'غير مكتملة'}</td></tr>`).join('') || '<tr><td colspan="9">لا نتائج</td></tr>'}
-    </tbody></table><div class="sig"><div>رئيس لجنة التحكيم</div><div>مشرف الشؤون التعليمية</div><div>مدير الجمعية</div></div>${foot()}`;
+      ${FL.map(f => `<td>${fmt(r.final?.parts[f.id])}</td>`).join('')}<td><b>${fmt(r.final?.total)}</b></td><td>${r.locked ? 'نهائية' : 'غير مكتملة'}</td></tr>`).join('') || `<tr><td colspan="${FL.length + 6}">لا نتائج</td></tr>`}
+    </tbody></table>${seal()}${foot()}`;
   printHTML(body, `كشف ${pathFull(path)}`);
 }
 
@@ -98,40 +135,40 @@ const statHead = first => `<thead><tr><th>${first}</th><th>المتسابقون<
 const allPaths = () => cfg().branches.flatMap(b => b.paths.map(p => p.id));
 
 // ---------------------------------------------------------------- تقرير إحصائي لجمعية
-export function printAssociation(rows, association, section, competition = '') {
+export function printAssociation(rows, association, section, competition = '', competitionId = '') {
   const list = rankRows(rows.filter(r => r.association === association && (!section || r.section === section)));
   const byPath = allPaths().map(p => [p, list.filter(r => r.path === p)]).filter(([, l]) => l.length);
   const top = [...list].filter(r => totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).slice(0, 10);
-  const body = `${head(`التقرير الإحصائي — ${association}`, section ? 'قسم ' + esc(sectionName(section)) : 'القسمان', competition)}
+  const body = `${head(`التقرير الإحصائي — ${association}`, section ? 'قسم ' + esc(sectionName(section)) : 'القسمان', competition, competitionId)}
     <table>${statHead('البيان')}<tbody>${statRow('الإجمالي', stats(list))}
       ${cfg().sections.map(s => statRow('قسم ' + s.name, stats(list.filter(r => r.section === s.id)))).join('')}</tbody></table>
     <table>${statHead('الفرع والمسار')}<tbody>${byPath.map(([p, l]) => statRow(esc(pathFull(p)), stats(l))).join('') || '<tr><td colspan="6">لا بيانات</td></tr>'}</tbody></table>
     <h2 style="font-size:16px">أعلى الدرجات</h2>
     <table><thead><tr><th>م</th><th>الاسم</th><th>القسم</th><th>الفرع والمسار</th><th>الترتيب في مساره</th><th>المجموع</th></tr></thead><tbody>
-    ${top.map((r, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(r.name)}</td><td>${esc(sectionName(r.section))}</td><td>${esc(pathFull(r.path))}</td><td>${r._rank ? ar(r._rank) : '—'}</td><td><b>${fmt(totalOf(r))}</b></td></tr>`).join('') || '<tr><td colspan="6">لا نتائج</td></tr>'}</tbody></table>${foot()}`;
+    ${top.map((r, i) => `<tr><td>${ar(i + 1)}</td><td>${esc(r.name)}</td><td>${esc(sectionName(r.section))}</td><td>${esc(pathFull(r.path))}</td><td>${r._rank ? ar(r._rank) : '—'}</td><td><b>${fmt(totalOf(r))}</b></td></tr>`).join('') || '<tr><td colspan="6">لا نتائج</td></tr>'}</tbody></table>${seal()}${foot()}`;
   printHTML(body, `تقرير ${association}`);
 }
 
 // ---------------------------------------------------------------- التقرير العام للتصفيات
-export function printGeneral(rows, section, competition = '') {
+export function printGeneral(rows, section, competition = '', competitionId = '') {
   const list = rankRows(rows.filter(r => !section || r.section === section));
   const C = cfg();
   const tops = allPaths().map(p => {
     const l = list.filter(r => r.path === p && totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).slice(0, 3);
     return l.length ? `<tr><td>${esc(pathFull(p))}</td>${[0, 1, 2].map(i => `<td>${l[i] ? `${esc(l[i].name)}<br><small>${esc(l[i].association)} — ${fmt(totalOf(l[i]))}</small>` : '—'}</td>`).join('')}</tr>` : '';
   }).join('');
-  const body = `${head('التقرير العام', section ? 'قسم ' + esc(sectionName(section)) : 'قسما البنين والبنات', competition)}
+  const body = `${head('التقرير العام', section ? 'قسم ' + esc(sectionName(section)) : 'قسما البنين والبنات', competition, competitionId)}
     <table>${statHead('البيان')}<tbody>${statRow('الإجمالي', stats(list))}${C.sections.map(s => statRow('قسم ' + s.name, stats(list.filter(r => r.section === s.id)))).join('')}</tbody></table>
     <table>${statHead('الفرع')}<tbody>${C.branches.map(b => statRow(esc(b.name), stats(list.filter(r => r.branch === b.id)))).join('')}</tbody></table>
     <table>${statHead('الجمعية')}<tbody>${C.associations.map(a => [a, list.filter(r => r.association === a)]).filter(([, l]) => l.length).map(([a, l]) => statRow(esc(a), stats(l))).join('') || '<tr><td colspan="6">لا بيانات</td></tr>'}</tbody></table>
     <h2 style="font-size:16px">المراكز الأولى في كل مسار</h2>
     <table><thead><tr><th>الفرع والمسار</th><th>الأول</th><th>الثاني</th><th>الثالث</th></tr></thead><tbody>${tops || '<tr><td colspan="4">لا نتائج</td></tr>'}</tbody></table>
-    <div class="sig"><div>رئيس لجنة التحكيم</div><div>مشرف الشؤون التعليمية</div><div>مدير الجمعية</div></div>${foot()}`;
+    ${seal()}${foot()}`;
   printHTML(body, `التقرير العام — ${competition}`);
 }
 
 // ---------------------------------------------------------------- Excel
-async function loadXLSX() {
+export async function loadXLSX() {
   if (window.XLSX) return window.XLSX;
   await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('تعذّر تحميل مكتبة Excel')); document.head.appendChild(s); });
   return window.XLSX;
@@ -141,7 +178,7 @@ export async function exportExcel(rows, name = 'نتائج-التصفيات') {
   const data = rankRows(rows).map(r => ({
     'الترتيب في المسار': r._rank || '', 'اسم المتسابق': r.name, 'القسم': sectionName(r.section), 'الجمعية': r.association,
     'المسابقة': r.competitionName || '', 'الفرع والمسار': pathFull(r.path), 'رقم البطاقة': r.card, 'النموذج': r.formNumber,
-    'الحفظ': r.final?.parts.hifz ?? '', 'التجويد': r.final?.parts.tajweed ?? '', 'التلاوة والترتيل': r.final?.parts.tilawa ?? '',
+    ...Object.fromEntries(['hifz', 'adaa', 'tajweed', 'dirayah', 'tafsir'].map(k => [NAMES[k], r.final?.parts[k] ?? ''])),
     'المجموع': r.final?.total ?? '', 'عدد المحكّمين': r.submittedCount || 0, 'لجنة التحكيم': Object.values(r.judgeNames || {}).join('، '), 'الحالة': r.locked ? 'نهائية' : 'غير مكتملة',
     'التاريخ': new Date(r.createdAt).toLocaleString('ar-SA'),
   }));
