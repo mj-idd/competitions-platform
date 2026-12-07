@@ -3,7 +3,12 @@ import { cfg, pathFull, sectionName, pathOf, branchOf, getForms, isKS } from './
 import { esc, ar, fmt, dateAr, h } from './ui.js';
 import { fieldList, scoreWords } from './scoring.js';
 
-const compLogo = id => isKS(id) ? '<img class="clogo" src="assets/king-salman-title.png" alt="مسابقة الملك سلمان">' : '';
+const compLogo = id => isKS(id) ? '<img class="clogo" src="assets/award-round.png" alt="شعار جائزة الملك سلمان">' : '';
+// التأهل: من نال 90٪ فأكثر من الدرجة الكلية
+const QP = () => (cfg().qualifyPercent ?? 90) / 100;
+export const qualifies = r => r.final?.total != null && r.locked && r.final.total >= QP() * 100 - 1e-9;
+const qualText = r => r.final?.total == null || !r.locked ? '—' : qualifies(r) ? 'مؤهّل' : 'غير مؤهّل';
+const committeeLine = names => names.length ? `<p class="committee-line"><b>أعضاء لجنة التحكيم:</b> ${names.map(esc).join('، ')}</p>` : '';
 const head = (title, sub = '', comp = '', compId = '') => `
   <div class="rh"><img src="assets/logo.png" alt="">
     <div class="t"><b>${esc(cfg().organization)}</b><span>${esc(cfg().platformName)}${comp && !isKS(compId) ? ' — ' + esc(comp) : ''}</span></div>
@@ -74,14 +79,15 @@ export async function printIndividual(r, scores, settings) {
   const fin = r.final;
   const done = subs.filter(s => s.submitted);
   const summary = `${head('نتيجة المتسابق', '', comp, r.competitionId)}
-    <div class="kv"><div><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجمعية:</b> ${esc(r.association)}</div><div><b>القسم:</b> ${esc(sectionName(r.section))}</div>
+    <div class="kv"><div class="full"><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجمعية:</b> ${esc(r.association)}</div><div><b>القسم:</b> ${esc(sectionName(r.section))}</div>
       <div><b>الفرع والمسار:</b> ${esc(pathFull(r.path))}</div><div><b>النموذج:</b> ${ar(r.formNumber)}</div><div><b>أسئلة التلاوة:</b> ${ar(Q)}${r.extra ? ` · ${esc(NAMES[r.extra.type])}: ${ar(r.extra.count)}` : ''}</div></div>
     <h2 style="font-size:16px;text-align:right">لجنة التحكيم</h2>
     <table><thead><tr><th style="width:40px">م</th><th>اسم المحكّم</th>${FL.map(f => `<th>${esc(f.name)}${f.max ? ` (${ar(f.max)})` : ''}</th>`).join('')}<th>المجموع (${ar(total)})</th></tr></thead><tbody>
     ${committee.map((n, i) => { const s = done.find(x => x.judgeName === n); const c = s?.computed;
       return `<tr><td style="text-align:center">${ar(i + 1)}</td><td>${esc(n)}</td>${FL.map(f => `<td>${c ? fmt(c.parts[f.id]) : '—'}</td>`).join('')}<td><b>${c ? fmt(c.total) : 'لم يُرسل'}</b></td></tr>`; }).join('')}
     ${fin ? `<tr><th colspan="2">الدرجة المتوسطة — عدد المحكّمين: ${ar(fin.judges)}</th>${FL.map(f => `<th>${fmt(fin.parts[f.id])}</th>`).join('')}<th>${fmt(fin.total)}</th></tr>` : ''}</tbody></table>
-    ${fin ? `<p style="font-size:15px;text-align:center;margin:6px 0 4px"><b>الدرجة النهائية: ${fmt(fin.total)} من ${ar(total)}</b></p><p style="text-align:center;margin:0">كتابةً: ${esc(scoreWords(fin.total))}</p>
+    ${committeeLine(committee)}
+    ${fin ? `<p style="font-size:15px;text-align:center;margin:6px 0 4px"><b>الدرجة النهائية: ${fmt(fin.total)} من ${ar(total)}</b>${r.locked ? ` — <b style="color:${qualifies(r) ? '#2f6b3a' : '#8a2b1d'}">${qualText(r)} للتصفيات النهائية</b>` : ''}</p><p style="text-align:center;margin:0">كتابةً: ${esc(scoreWords(fin.total))}</p>
       <p style="text-align:center;color:#8b8072;font-size:11.5px">حُسبت الدرجة المتوسطة تلقائيًّا: مجموع درجات المحكّمين ÷ عددهم (${done.map(s => fmt(s.computed.total)).join(' + ')} ÷ ${ar(done.length)}).</p>` : '<p class="center">لم تكتمل الدرجة بعد.</p>'}
     ${seal()}${foot()}<div class="page-break"></div>`;
   const markText = q => QF.map(f => { const t = (S.marks[f.id] || []).filter(m => q[f.id]?.[m.id]).map(m => `${m.name} ${ar(q[f.id][m.id])}`); return t.length ? `${f.name}: ${t.join('، ')}` : ''; }).filter(Boolean).join(' — ');
@@ -98,10 +104,9 @@ export async function printIndividual(r, scores, settings) {
     return `<div class="page-break">
       <div class="rh" style="justify-content:space-between">
         <div class="t" style="text-align:right"><b style="font-size:16px">المملكة العربية السعودية</b><b style="font-size:16px">جمعية رتّل لتحفيظ القرآن الكريم بمنطقة نجران</b><span>شهادة تسجيل رقم: ٣٦٠٩</span></div>
-        <img src="assets/logo.png" style="height:72px"><img src="assets/moia.jpg" style="height:72px"><img src="assets/award.jpg" style="height:76px"></div>
-      ${isKS(r.competitionId) ? '<div style="text-align:center;margin:-4px 0 2px"><img src="assets/king-salman-title.png" alt="" style="height:44px"></div>' : ''}
+        <img src="assets/logo.png" style="height:72px"><img src="assets/moia.jpg" style="height:72px">${isKS(r.competitionId) ? '<img src="assets/award-round.png" style="height:80px">' : ''}</div>
       <h2 style="font-size:17px">استمارة التحكيم${comp ? ' — ' + esc(comp) : ''}</h2>
-      <div class="kv"><div><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجهة المرشِّحة:</b> ${esc(r.association)}</div><div><b>الفرع:</b> ${esc(pathFull(r.path))}</div><div><b>اسم المحكّم:</b> ${esc(s.judgeName)}</div><div><b>التاريخ:</b> ${dateAr(s.submittedAt || s.updatedAt)}</div></div>
+      <div class="kv"><div class="full"><b>اسم المتسابق:</b> ${esc(r.name)}</div><div><b>الجهة المرشِّحة:</b> ${esc(r.association)}</div><div><b>الفرع:</b> ${esc(pathFull(r.path))}</div><div><b>اسم المحكّم:</b> ${esc(s.judgeName)}</div><div><b>التاريخ:</b> ${dateAr(s.submittedAt || s.updatedAt)}</div></div>
       <table><thead><tr><th style="width:40px">م</th>${QF.map(f => `<th>${esc(f.name)}${f.max ? ` (${fmt(f.max)})` : ''}</th>`).join('')}<th>درجة السؤال</th><th>حالة السؤال</th><th>الحسم والملحوظات</th></tr></thead><tbody>${rows}
         <tr><th>المجموع</th>${QF.map(f => `<th>${fmt(c.parts[f.id])}</th>`).join('')}<th>${fmt(QF.reduce((t, f) => t + c.parts[f.id], 0))}</th><th colspan="2"></th></tr></tbody></table>
       ${xt}
@@ -119,10 +124,11 @@ export function printBranch(rows, { path, section, association, competition = ''
   const b = pathOf(path).branch;
   const FL = ORDER.filter(k => b.scores[k] != null).map(k => ({ id: k, name: NAMES[k], max: b.scores[k] }));
   const body = `${head(`كشف نتائج ${pathFull(path)}`, `${esc(pathOf(path).label)} — ${section ? 'قسم ' + esc(sectionName(section)) : 'القسمان'}${association ? ' — ' + esc(association) : ''}`, competition, competitionId)}
-    <table><thead><tr><th>الترتيب</th><th>اسم المتسابق</th><th>الجمعية</th><th>النموذج</th>${FL.map(f => `<th>${f.name} (${ar(f.max)})</th>`).join('')}<th>المجموع</th><th>الحالة</th></tr></thead><tbody>
-    ${list.map(r => `<tr><td style="text-align:center"><b>${r._rank ? ar(r._rank) : '—'}</b></td><td>${esc(r.name)}</td><td>${esc(r.association)}</td><td>${ar(r.formNumber)}</td>
-      ${FL.map(f => `<td>${fmt(r.final?.parts[f.id])}</td>`).join('')}<td><b>${fmt(r.final?.total)}</b></td><td>${r.locked ? 'نهائية' : 'غير مكتملة'}</td></tr>`).join('') || `<tr><td colspan="${FL.length + 6}">لا نتائج</td></tr>`}
-    </tbody></table>${seal()}${foot()}`;
+    <table><thead><tr><th>الترتيب</th><th>اسم المتسابق</th><th>الجمعية</th><th>النموذج</th>${FL.map(f => `<th>${f.name} (${ar(f.max)})</th>`).join('')}<th>المجموع</th><th>التأهل</th></tr></thead><tbody>
+    ${list.map(r => `<tr><td style="text-align:center"><b>${r._rank ? ar(r._rank) : '—'}</b></td><td class="nw">${esc(r.name)}</td><td>${esc(r.association)}</td><td>${ar(r.formNumber)}</td>
+      ${FL.map(f => `<td>${fmt(r.final?.parts[f.id])}</td>`).join('')}<td><b>${fmt(r.final?.total)}</b></td><td>${r.locked ? qualText(r) : 'غير مكتملة'}</td></tr>`).join('') || `<tr><td colspan="${FL.length + 6}">لا نتائج</td></tr>`}
+    </tbody></table>${committeeLine([...new Set(list.flatMap(r => Object.values(r.judgeNames || {})))])}
+    <p style="font-size:11.5px;color:#8b8072">المؤهَّل للتصفيات النهائية من نال ${ar(cfg().qualifyPercent ?? 90)}٪ فأكثر.</p>${seal()}${foot()}`;
   printHTML(body, `كشف ${pathFull(path)}`);
 }
 
@@ -163,8 +169,29 @@ export function printGeneral(rows, section, competition = '', competitionId = ''
     <table>${statHead('الجمعية')}<tbody>${C.associations.map(a => [a, list.filter(r => r.association === a)]).filter(([, l]) => l.length).map(([a, l]) => statRow(esc(a), stats(l))).join('') || '<tr><td colspan="6">لا بيانات</td></tr>'}</tbody></table>
     <h2 style="font-size:16px">المراكز الأولى في كل مسار</h2>
     <table><thead><tr><th>الفرع والمسار</th><th>الأول</th><th>الثاني</th><th>الثالث</th></tr></thead><tbody>${tops || '<tr><td colspan="4">لا نتائج</td></tr>'}</tbody></table>
-    ${seal()}${foot()}`;
+    ${seal()}${foot()}<div class="page-break"></div>${nomineesBody(list, section, competition, competitionId)}`;
   printHTML(body, `التقرير العام — ${competition}`);
+}
+
+// ---------------------------------------------------------------- المرشحون للتصفيات النهائية: أعلى درجة في كل فرع (لمن نال 90٪ فأكثر)
+function nomineesBody(rows, section, competition, competitionId) {
+  const C = cfg();
+  const secs = section ? C.sections.filter(s => s.id === section) : C.sections;
+  const blocks = secs.map(s => {
+    const trs = C.branches.map(b => {
+      const l = rows.filter(r => r.section === s.id && r.branch === b.id && qualifies(r));
+      if (!l.length) return `<tr><td class="nw">${esc(b.name)}</td><td colspan="3" style="color:#8b8072">لا يوجد مؤهَّل</td></tr>`;
+      const top = Math.max(...l.map(totalOf));
+      return l.filter(r => totalOf(r) === top).map(r => `<tr><td class="nw">${esc(b.name)}</td><td class="nw"><b>${esc(r.name)}</b></td><td class="nw">${esc(r.association)}</td><td><b>${fmt(top)}</b></td></tr>`).join('');
+    }).join('');
+    return `<h2 style="font-size:16px;text-align:right">قسم ${esc(s.name)}</h2>
+      <table><thead><tr><th>الفرع</th><th>اسم المرشح</th><th>الجهة المرشِّحة</th><th>الدرجة</th></tr></thead><tbody>${trs}</tbody></table>`;
+  }).join('');
+  return `${head('المرشحون للتصفيات النهائية', `أعلى درجة في كل فرع، ممن نال ${ar(C.qualifyPercent ?? 90)}٪ فأكثر`, competition, competitionId)}${blocks}
+    <p style="font-size:11.5px;color:#8b8072">لا يؤهَّل من نال أقل من ${ar(C.qualifyPercent ?? 90)}٪ من الدرجة الكلية، ولو كان الأعلى في فرعه. وعند التساوي في أعلى درجة يُذكر المتساوون جميعًا.</p>${seal()}${foot()}`;
+}
+export function printNominees(rows, section, competition = '', competitionId = '') {
+  printHTML(nomineesBody(rows.filter(r => !section || r.section === section), section, competition, competitionId), `المرشحون للتصفيات النهائية — ${competition}`);
 }
 
 // ---------------------------------------------------------------- Excel
@@ -179,7 +206,7 @@ export async function exportExcel(rows, name = 'نتائج-التصفيات') {
     'الترتيب في المسار': r._rank || '', 'اسم المتسابق': r.name, 'القسم': sectionName(r.section), 'الجمعية': r.association,
     'المسابقة': r.competitionName || '', 'الفرع والمسار': pathFull(r.path), 'رقم البطاقة': r.card, 'النموذج': r.formNumber,
     ...Object.fromEntries(['hifz', 'adaa', 'tajweed', 'dirayah', 'tafsir'].map(k => [NAMES[k], r.final?.parts[k] ?? ''])),
-    'المجموع': r.final?.total ?? '', 'عدد المحكّمين': r.submittedCount || 0, 'لجنة التحكيم': Object.values(r.judgeNames || {}).join('، '), 'الحالة': r.locked ? 'نهائية' : 'غير مكتملة',
+    'المجموع': r.final?.total ?? '', 'التأهل': qualText(r), 'عدد المحكّمين': r.submittedCount || 0, 'لجنة التحكيم': Object.values(r.judgeNames || {}).join('، '), 'الحالة': r.locked ? 'نهائية' : 'غير مكتملة',
     'التاريخ': new Date(r.createdAt).toLocaleString('ar-SA'),
   }));
   const ws = X.utils.json_to_sheet(data);

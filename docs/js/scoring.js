@@ -5,7 +5,7 @@
 //    الفروع من الثالث إلى السادس: الحفظ 70، حسن الأداء 10، التجويد 20.
 //  الحفظ وحسن الأداء والتجويد تُقسم على أسئلة التلاوة بالتساوي، ويُحسم من نصيب كل سؤال:
 //    الحفظ: تنبيه (1)، وفتح بعد التنبيه (1)، وفتح دون تنبيه (2).
-//    التجويد: نصف درجة لكل خطأ.  حسن الأداء: علامة نصف الدرجة وعلامة الدرجة.
+//    التجويد: نصف درجة لكل خطأ.  حسن الأداء: علامة نصف الدرجة وعلامة الدرجة، ونصف درجة لكل معيار تلاوة يُضغط عليه.
 //  الدراية أو التفسير: عشرة أسئلة، لكل سؤال درجتان، يقدّرها المحكّم بأنصاف الدرجات.
 //  الدرجة النهائية: المتوسط الحسابي لدرجات أعضاء لجنة التحكيم.
 const r2 = x => Math.round(x * 100) / 100;
@@ -31,7 +31,12 @@ export function emptyScore(Q, S, F, X) {
   };
 }
 
-export function dedOf(S, k, m) { return r2((S.marks[k] || []).reduce((s, mk) => s + (m?.[mk.id] || 0) * mk.v, 0)); }
+export function dedOf(S, k, m, qs) {
+  let d = (S.marks[k] || []).reduce((s, mk) => s + (m?.[mk.id] || 0) * mk.v, 0);
+  // حسن الأداء: نصف درجة لكل معيار من معايير التلاوة يُضغط عليه
+  if (k === 'adaa' && qs) d += (qs.adaaNotes || []).length * (S.adaaCriterionValue ?? 0.5);
+  return r2(d);
+}
 
 export function compute(score, S, Q, F, X) {
   const fields = fieldList(S, F, X);
@@ -43,7 +48,7 @@ export function compute(score, S, Q, F, X) {
     const row = { status: qs.status || 'complete', done: !!qs.done, total: 0, max: 0 };
     for (const f of qf) {
       const share = f.max / Q;
-      const d = dedOf(S, f.id, qs[f.id]);
+      const d = dedOf(S, f.id, qs[f.id], qs);
       let v = share - d;
       if (qs.status === 'noAnswer' && S.noAnswerZeroesQuestion) v = 0;
       v = Math.max(0, v);

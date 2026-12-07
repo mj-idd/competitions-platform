@@ -418,3 +418,19 @@ body.noscroll { overflow: hidden; }
 .report .rh .d { font-size: 11px; }
 .report .rh .clogo { max-width: 200px; height: auto; max-height: 38px; }
 .report .rh .t { min-width: 0; }
+
+/* ---------- الشعار الدائري، وزر التنبيه، وومضات التنبيه عند المتسابق */
+.comp-logo { height: 76px; width: 76px; }
+.comp-card .klogo-round { width: 84px; height: 84px; flex: none; filter: drop-shadow(0 4px 10px rgba(122, 74, 29, .25)); }
+.report .rh .clogo { height: 66px; width: 66px; max-width: none; max-height: none; }
+.alert-btn { width: 100%; margin: 4px 0 8px; background: #b3261e; border-color: #8f1d17; color: #fff; font-size: 20px; font-weight: 900; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 6px 16px rgba(179, 38, 30, .28); }
+.alert-btn small { font-size: 12px; font-weight: 500; opacity: .9; }
+.alert-btn:hover { background: #c62f26; }
+.alert-btn.pulse { animation: apulse .6s; }
+@keyframes apulse { 50% { transform: scale(.96); background: #7d1913; } }
+.alert-flash { position: fixed; inset: 0; z-index: 300; pointer-events: none; display: grid; place-items: center; background: #d32f2f; opacity: 0; animation: aflash .6s ease-in-out 3; }
+.alert-flash span { font-family: var(--display); font-weight: 900; color: #fff; font-size: clamp(64px, 14vw, 180px); text-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+@keyframes aflash { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+.report .nw, .report td.nw { white-space: nowrap; }
+.report .kv .full { grid-column: 1 / -1; white-space: nowrap; }
+.report .committee-line { white-space: nowrap; font-size: 13px; margin: 4px 0 10px; overflow: hidden; text-overflow: ellipsis; }

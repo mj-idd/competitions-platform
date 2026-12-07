@@ -25,7 +25,7 @@ export async function renderHome(v) {
     </section>
     <div class="ornament" style="margin-top:26px">المسابقات</div>
     <div class="grid g2">${comps.map(c => `
-      <div class="card comp-card"><div class="medal">${ICONS.medal}</div><div>${c.id === 'king-salman' ? '<img class="klogo" src="assets/king-salman-title.png" alt="">' : ''}<h3 style="font-size:20px;color:var(--bronze-deep)">${esc(c.name)}</h3><p class="muted" style="margin:2px 0 0;font-size:14px">${c.note ? esc(c.note) : c.id === 'king-salman' ? 'ستة فروع: القرآن كاملًا بالقراءات العشر، والقرآن كاملًا مع تفسير مفرداته، والقرآن كاملًا، وعشرون جزءًا، وعشرة أجزاء، وخمسة أجزاء' : ''}</p></div></div>`).join('')}</div>
+      <div class="card comp-card">${c.id === 'king-salman' ? '<img class="klogo-round" src="assets/award-round.png" alt="شعار جائزة الملك سلمان">' : `<div class="medal">${ICONS.medal}</div>`}<div><h3 style="font-size:20px;color:var(--bronze-deep)">${esc(c.name)}</h3><p class="muted" style="margin:2px 0 0;font-size:14px">${c.note ? esc(c.note) : c.id === 'king-salman' ? 'ستة فروع: القرآن كاملًا بالقراءات العشر، والقرآن كاملًا مع تفسير مفرداته، والقرآن كاملًا، وعشرون جزءًا، وعشرة أجزاء، وخمسة أجزاء' : ''}</p></div></div>`).join('')}</div>
     <div class="grid g3 roles">
       <a class="card role" href="#/contestant" style="text-decoration:none;color:inherit"><div class="ico">${ICONS.contestant}</div><h3>شاشة المتسابق</h3><p>اختيار الاسم المسجّل والنموذج</p></a>
       <a class="card role" href="#/judge" style="text-decoration:none;color:inherit"><div class="ico">${ICONS.judge}</div><h3>صفحة المحكّم</h3><p>الأسئلة والمصحف ورصد الدرجات</p></a>

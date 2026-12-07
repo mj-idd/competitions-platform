@@ -3,7 +3,7 @@ import { store, MODE } from './store.js';
 import { cfg, getSettings, mergeSettings, pathOf, pathFull, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName, checkAge, isKS, KS } from './data.js';
 import { $, $$, h, esc, ar, fmt, toast, confirmBox, promptBox, levelPill, randomCode, timeAr, dateAr } from './ui.js';
 import { loginView } from './judge.js';
-import { printIndividual, printBranch, printAssociation, printGeneral, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX } from './reports.js';
+import { printIndividual, printBranch, printAssociation, printGeneral, printNominees, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX, qualifies } from './reports.js';
 import { mountMushaf } from './mushaf.js';
 import { onLeave, refreshUserChip } from './app.js';
 
@@ -245,7 +245,7 @@ async function resultsTab(body, me) {
       <td class="rank">${r._rank ? ar(r._rank) : '—'}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.association)}</td>${me.section === 'all' ? `<td>${esc(sectionName(r.section))}</td>` : ''}
       <td>${esc(pathFull(r.path))}<br><small class="muted">${esc(r.competitionName || '')}</small></td><td class="num">${ar(r.formNumber)}</td>
       <td style="white-space:normal;min-width:150px"><small>${esc(partsText(r))}</small></td><td><b class="num" style="font-size:17px">${fmt(r.final?.total)}</b></td>
-      <td>${r.locked ? '<span class="pill ok">نهائية</span>' : `<span class="pill warn">${ar(r.submittedCount || 0)} من ${ar(r.expectedJudges || r.Q && Object.keys(r.judgeNames || {}).length || 1)}</span>`}</td>
+      <td>${r.locked ? (qualifies(r) ? '<span class="pill ok">مؤهّل</span>' : '<span class="pill err">غير مؤهّل</span>') : `<span class="pill warn">${ar(r.submittedCount || 0)} من ${ar(r.expectedJudges || r.Q && Object.keys(r.judgeNames || {}).length || 1)}</span>`}</td>
       <td><div class="btn-row" style="flex-wrap:nowrap"><button class="btn sm" data-p="${r.id}" title="${PDF_HINT}">نتيجة المتسابق</button><button class="btn sm ghost" data-u="${r.id}">فتح القفل</button></div></td></tr>`).join('')
       || `<tr><td colspan="12" class="muted center" style="padding:30px">لا نتائج بعد.</td></tr>`;
   }
@@ -291,6 +291,9 @@ async function reportsTab(body, me) {
       <form class="card" data-r="assoc"><div class="card-h"><h2>تقرير إحصائي لجمعية</h2></div>
         <div class="grid" style="gap:10px">${compSel}<label class="f"><span>الجمعية</span><select class="in" name="association">${C.associations.map(a => `<option>${esc(a)}</option>`).join('')}</select></label>${secSel}
         <button class="btn primary">معاينة وتنزيل PDF</button></div></form>
+      <form class="card" data-r="nominees"><div class="card-h"><h2>المرشحون للتصفيات النهائية</h2><span class="sub">أعلى درجة في كل فرع</span></div>
+        <p class="muted" style="margin-top:-6px">يظهر من نال أعلى درجة في كل فرع واسمه وجهته، بشرط ألّا تقل درجته عن ${ar(C.qualifyPercent ?? 90)}٪. تقرير مستقل، ويُلحق أيضًا بآخر التقرير العام.</p>
+        <div class="grid" style="gap:10px">${compSel}${secSel}<button class="btn primary">معاينة وتنزيل PDF</button></div></form>
       <form class="card" data-r="general"><div class="card-h"><h2>التقرير العام</h2></div>
         <div class="grid" style="gap:10px">${compSel}${secSel}<button class="btn primary">معاينة وتنزيل PDF</button></div></form>
       <div class="card"><div class="card-h"><h2>نتيجة كل متسابق</h2></div>
@@ -305,6 +308,7 @@ async function reportsTab(body, me) {
     if (f.dataset.r === 'branch') printBranch(byComp(f), { path: f.path.value, section: sec(f), association: f.association.value, competition: cname(f), competitionId: f.comp.value });
     if (f.dataset.r === 'assoc') printAssociation(byComp(f), f.association.value, sec(f), cname(f), f.comp.value);
     if (f.dataset.r === 'general') printGeneral(byComp(f), sec(f), cname(f), f.comp.value);
+    if (f.dataset.r === 'nominees') printNominees(byComp(f), sec(f), cname(f), f.comp.value);
   });
   $('[data-xl]', body).onclick = () => exportExcel(rows).catch(e => toast(e.message, 'err'));
   listenResults(me, l => { rows = l; });

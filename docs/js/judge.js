@@ -206,7 +206,7 @@ function entryView(host, { me, sid, entry, res, questions, Q, F, X, extra, setti
   const firstOpen = () => { const i = score.q.findIndex(q => !q.done); if (i >= 0) return i; if (X && !score.xDone) return E; return FIN; };
   const allDone = () => score.q.every(q => q.done) && (!X || score.xDone);
   const C = () => compute(score, S, Q, F, X);
-  const compLogo = isKS(res.competitionId) ? '<img src="assets/king-salman-title.png" alt="" class="comp-logo">' : '';
+  const compLogo = isKS(res.competitionId) ? '<img src="assets/award-round.png" alt="شعار جائزة الملك سلمان" class="comp-logo">' : '';
 
   host.innerHTML = `
     <div class="card" style="padding:18px 20px">
@@ -321,8 +321,9 @@ function entryView(host, { me, sid, entry, res, questions, Q, F, X, extra, setti
         <div class="deduct">
           ${QF.map(f => `
             <div class="sec-h">${esc(f.name)}<span>${fmt(pq[f.id])} <small class="muted" style="font-family:var(--sans);font-size:12px">من ${fmt(pq[f.id + 'Max'])}</small></span></div>
+            ${f.id === 'hifz' && !submitted ? `<button type="button" class="btn alert-btn" data-alert>تنبيه <small>(يُحسم ${fmt(S.marks.hifz[0].v)} ويُنبَّه المتسابق في شاشته)</small></button>` : ''}
             ${S.marks[f.id].map(m => stepper(f.id, m)).join('')}
-            ${f.id === 'adaa' ? `<div class="chips" data-crit>${S.adaaCriteria.map(cr => `<button type="button" class="chip ${(qs.adaaNotes || []).includes(cr.id) ? 'on' : ''}" data-c="${cr.id}">${esc(cr.name)}</button>`).join('')}</div><div class="hint" style="margin-top:2px">اضغط على المعيار الذي وقع فيه الخلل (للتوثيق في التقرير).</div>` : ''}`).join('')}
+            ${f.id === 'adaa' ? `<div class="chips" data-crit>${S.adaaCriteria.map(cr => `<button type="button" class="chip ${(qs.adaaNotes || []).includes(cr.id) ? 'on' : ''}" data-c="${cr.id}">${esc(cr.name)}</button>`).join('')}</div><div class="hint" style="margin-top:2px">اضغط على المعيار الذي وقع فيه الخلل: يُحسم نصف درجة لكل معيار، ويُوثَّق في التقرير.</div>` : ''}`).join('')}
         </div>
         <label class="f" style="margin-top:12px"><span>${esc(S.questionNotesLabel)}</span><textarea class="in" rows="2" data-qnotes placeholder="مثال: نُبِّه في الآية كذا…">${esc(qs.notes || '')}</textarea></label>
         <div class="score-box" style="margin-top:12px;padding:10px"><span class="num" style="font-size:32px">${fmt(pq.total)}</span><small>درجة السؤال من ${fmt(pq.max)}</small></div>
@@ -372,6 +373,12 @@ function entryView(host, { me, sid, entry, res, questions, Q, F, X, extra, setti
     });
     const qn = $('[data-qnotes]', side); if (qn) qn.oninput = () => { score.q[cur].notes = qn.value; save(); };
     const n = $('[data-notes]', side); if (n) n.oninput = () => { score.notes = n.value; save(); };
+    const al = $('[data-alert]', side); if (al) al.onclick = async () => {
+      if (submitted) return;
+      score.q[cur].hifz.tanbih = (score.q[cur].hifz.tanbih || 0) + 1; changed();
+      al.classList.add('pulse'); setTimeout(() => al.classList.remove('pulse'), 600);
+      await store.updateDoc(`sessions/${sid}/entries/${entry.id}`, { alert: { at: Date.now(), by: me.name, q: cur + 1 } }).catch(() => { });
+    };
     const ap = $('[data-approve]', side); if (ap) ap.onclick = approve;
     const xa = $('[data-xapprove]', side); if (xa) xa.onclick = approveExtra;
     const sb = $('[data-submit]', side); if (sb) sb.onclick = submit;

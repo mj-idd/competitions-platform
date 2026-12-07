@@ -5,6 +5,23 @@ import { $, $$, esc, ar, toast, confirmBox, STAR, toggleFullscreen } from './ui.
 import { onLeave } from './app.js';
 
 const LS = 'cp-contestant';
+
+// صوت التنبيه: يُهيَّأ عند أول لمسة في الشاشة (المتصفحات لا تسمح بالصوت قبل تفاعل المستخدم)
+let AC = null;
+const unlockAudio = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch { } };
+document.addEventListener('pointerdown', unlockAudio, { capture: true });
+function beep(t0, f = 880, d = 0.22) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'square'; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.start(t0); o.stop(t0 + d + 0.02);
+}
+// ثلاث ومضات حمراء مع ثلاث نغمات
+function alertFx() {
+  const el = document.createElement('div'); el.className = 'alert-flash'; el.innerHTML = '<span>تنبيه</span>';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 1900);
+  try { unlockAudio(); const t = AC.currentTime + 0.02; [0, 0.6, 1.2].forEach(s => beep(t + s)); } catch { }
+}
 const saveState = s => sessionStorage.setItem(LS, JSON.stringify(s));
 const loadState = () => JSON.parse(sessionStorage.getItem(LS) || 'null');
 
@@ -150,6 +167,15 @@ async function statusView(v, st) {
       hall.innerHTML = `<div class="big" style="font-size:clamp(36px,6vw,72px)">انتهى الاختبار</div><p class="name" style="font-weight:500">جزاك الله خيرًا، وبارك في حفظك</p>`;
     }
   };
-  const un = store.listen(`sessions/${st.sid}/entries/${st.entryId}`, e => { entry = e; draw(); });
+  let lastAlert = null;
+  const un = store.listen(`sessions/${st.sid}/entries/${st.entryId}`, e => {
+    const at = e?.alert?.at || 0;
+    if (lastAlert !== null && at > lastAlert && Date.now() - at < 15000) alertFx();
+    lastAlert = at; entry = e; draw();
+  });
+  if (!AC || AC.state !== 'running') {
+    const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = 'تفعيل صوت التنبيه';
+    b.onclick = () => { unlockAudio(); b.remove(); }; $('.card-h', v).appendChild(b);
+  }
   onLeave(() => un());
 }
