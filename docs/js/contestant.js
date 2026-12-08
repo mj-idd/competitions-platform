@@ -29,6 +29,19 @@ export async function renderContestant(v) {
   await store.signInContestant();
   const st = loadState();
   if (st && st.entryId) return statusView(v, st);
+  resumeSession(v);
+}
+
+// الجلسة الأخيرة تبقى محفوظة على الجهاز، فلا يُطلب رمزها مع كل متسابق جديد
+const LSS = 'cp-contestant-session';
+async function resumeSession(v) {
+  const sid = sessionStorage.getItem(LSS);
+  if (sid) {
+    v.innerHTML = '<div class="card center muted" style="max-width:520px;margin:30px auto">جارٍ فتح الجلسة…</div>';
+    const s = await store.getDoc(`sessions/${sid}`).catch(() => null);
+    if (s && s.status === 'open') return dataView(v, { sid, session: s });
+    sessionStorage.removeItem(LSS);
+  }
   sessionView(v);
 }
 
@@ -45,39 +58,50 @@ function sessionView(v) {
     const code = e.target.code.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
     const s = await store.getDoc(`sessions/${code}`).catch(() => null);
     if (!s || s.status !== 'open') return toast('رمز الجلسة غير صحيح أو الجلسة مغلقة', 'err');
+    sessionStorage.setItem(LSS, code);
     dataView(v, { sid: code, session: s });
   };
 }
 
-// يختار المتسابق اسمه من قائمة المسجّلين مسبقًا (تسجّلهم إدارة الشؤون التعليمية بعد التحقق من الشروط)
+// يختار المتسابق اسمه من قائمة المسجّلين مسبقًا، مع اختيار الجمعية والقسم (بنين/بنات)
 function dataView(v, { sid, session }) {
+  const C = cfg();
   const comp = session.competitionId || 'king-salman';
+  const f = { association: session.association || '', section: session.section || 'boys', q: '' };
   v.innerHTML = `
-    <div class="card" style="max-width:820px;margin:10px auto">
-      <div class="card-h"><h2>اختر اسمك</h2><span class="sp"></span><span class="pill">${esc(session.competitionName || '')}</span><span class="pill">${esc(session.association)} — ${esc(sectionName(session.section))}</span></div>
-      <p class="muted" style="margin-top:-6px">الأسماء المسجّلة من إدارة الشؤون التعليمية لهذه الجمعية. إن لم تجد اسمك فراجع المشرف.</p>
-      <input class="in" data-q placeholder="ابحث باسمك…" style="margin-bottom:12px">
+    <div class="card" style="max-width:900px;margin:10px auto">
+      <div class="card-h"><h2>اختر اسمك</h2><span class="sp"></span><span class="pill">${esc(session.competitionName || '')}</span></div>
+      <div class="filters" style="margin-bottom:12px">
+        <select class="in" data-a><option value="">كل الجمعيات</option>${C.associations.map(a => `<option ${a === f.association ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+        <div class="seg" data-s>${C.sections.map(x => `<button type="button" data-v="${x.id}" class="${x.id === f.section ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>
+        <input class="in" data-q placeholder="ابحث باسمك…">
+      </div>
+      <div class="muted" data-n style="font-size:13.5px;margin-bottom:10px"></div>
       <div class="roster" data-list><div class="muted">جارٍ التحميل…</div></div>
-      <div class="btn-row" style="margin-top:14px"><button type="button" class="btn" data-back>رجوع</button></div>
+      <div class="btn-row" style="margin-top:14px"><button type="button" class="btn ghost" data-back>تغيير الجلسة</button></div>
     </div>`;
-  $('[data-back]', v).onclick = () => sessionView(v);
+  $('[data-back]', v).onclick = () => { sessionStorage.removeItem(LSS); un(); sessionView(v); };
   let list = [];
   const draw = () => {
-    const q = $('[data-q]', v).value.trim();
-    const l = list.filter(c => !q || c.name.includes(q));
+    const q = f.q.trim();
+    const l = list.filter(c => c.section === f.section && (!f.association || c.association === f.association) && (!q || c.name.includes(q)));
+    const left = l.filter(c => !c.entryId).length;
+    $('[data-n]', v).textContent = l.length ? `${ar(l.length)} ${l.length > 2 && l.length < 11 ? 'متسابقين' : 'متسابقًا'}، لم يُختبر منهم ${ar(left)}` : '';
     $('[data-list]', v).innerHTML = l.map(c => `<button type="button" class="rcard" data-id="${esc(c.id)}" ${c.entryId ? 'disabled' : ''}>
-        <b>${esc(c.name)}</b><small>${esc(pathFull(c.path))}</small>${c.entryId ? '<span class="pill ok">اختار نموذجه</span>' : ''}</button>`).join('')
-      || '<div class="notice">لا توجد أسماء مسجّلة لهذه الجمعية في هذه المسابقة.</div>';
+        <b>${esc(c.name)}</b><small>${f.association ? '' : esc(c.association) + ' · '}${esc(pathFull(c.path))}</small>${c.entryId ? '<span class="pill ok">اختار نموذجه</span>' : ''}</button>`).join('')
+      || '<div class="notice">لا توجد أسماء مسجّلة بهذا الاختيار. إن لم تجد اسمك فراجع المشرف.</div>';
   };
-  $('[data-q]', v).oninput = draw;
-  const un = store.listenQuery('roster', [['competitionId', '==', comp], ['association', '==', session.association], ['section', '==', session.section]], l => {
-    list = l.sort((a, b) => a.name.localeCompare(b.name, 'ar')); draw();
+  $('[data-a]', v).onchange = e => { f.association = e.target.value; draw(); };
+  $('[data-q]', v).oninput = e => { f.q = e.target.value; draw(); };
+  $('[data-s]', v).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; f.section = b.dataset.v; $$('[data-s] button', v).forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  const un = store.listenQuery('roster', [['competitionId', '==', comp]], l => {
+    list = l.sort((a, b) => (a.entryId ? 1 : 0) - (b.entryId ? 1 : 0) || a.name.localeCompare(b.name, 'ar')); draw();
   });
   onLeave(un);
   $('[data-list]', v).onclick = async e => {
     const b = e.target.closest('[data-id]'); if (!b || b.disabled) return;
     const c = list.find(x => x.id === b.dataset.id);
-    const ok = await confirmBox({ title: c.name, body: `${esc(pathFull(c.path))}<br>هل هذا اسمك؟`, ok: 'نعم، متابعة' });
+    const ok = await confirmBox({ title: c.name, body: `${esc(c.association)} — ${esc(sectionName(c.section))}<br>${esc(pathFull(c.path))}<br>هل هذا اسمك؟`, ok: 'نعم، متابعة' });
     if (!ok) return;
     un();
     cardsView(v, { sid, session, d: { name: c.name, section: c.section, association: c.association, branch: c.branch, path: c.path, contestantId: c.id } });
@@ -145,8 +169,8 @@ async function statusView(v, st) {
     </div>`;
   $('[data-fs]', v).onclick = () => toggleFullscreen();
   $('[data-new]', v).onclick = async () => {
-    if (!(await confirmBox({ title: 'متسابق جديد', body: 'سيُغلق عرض هذا المتسابق على هذا الجهاز، ويبقى محفوظًا عند المحكّم.', ok: 'متابعة' }))) return;
-    sessionStorage.removeItem(LS); toggleFullscreen(false); renderContestant(v);
+    if (!(await confirmBox({ title: 'متسابق جديد', body: 'سيُغلق عرض هذا المتسابق على هذا الجهاز، ويبقى محفوظًا عند المحكّم، وتظهر قائمة المتسابقين مباشرة.', ok: 'متابعة' }))) return;
+    sessionStorage.removeItem(LS); sessionStorage.setItem(LSS, st.sid); toggleFullscreen(false); renderContestant(v);
   };
   const hall = $('[data-hall]', v);
   let entry = null;
