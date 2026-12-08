@@ -116,7 +116,7 @@ function contestantForm(me, comps, preset = {}) {
 async function contestantsTab(body, me) {
   const C = cfg();
   const comps = await listCompetitions(store);
-  const st = { competitionId: KS, association: '', branch: '', q: '' };
+  const st = { competitionId: KS, association: '', branch: '', section: '', q: '' };
   let rows = [];
   body.innerHTML = `
     <div class="card">
@@ -128,19 +128,25 @@ async function contestantsTab(body, me) {
         <select class="in" data-f="competitionId">${comps.map(c => `<option value="${esc(c.id)}" ${c.id === KS ? 'selected' : ''}>${esc(compName(c))}</option>`).join('')}</select>
         <select class="in" data-f="association"><option value="">كل الجمعيات</option>${C.associations.map(a => `<option>${esc(a)}</option>`).join('')}</select>
         <select class="in" data-f="branch"><option value="">كل الفروع</option>${C.branches.map(b => `<option value="${b.id}">${esc(b.short)}</option>`).join('')}</select>
+        ${me.section === 'all' ? `<div class="seg" data-secf><button type="button" class="on" data-v="">الكل</button>${C.sections.map(s => `<button type="button" data-v="${s.id}">${esc(s.name)}</button>`).join('')}</div>` : ''}
       </div>
+      <div class="muted" data-count style="margin:-4px 0 10px;font-size:13.5px"></div>
       <div class="table-wrap"><table class="t"><thead><tr><th>#</th><th>الاسم</th><th>الجمعية</th>${me.section === 'all' ? '<th>القسم</th>' : ''}<th>الفرع والمسار</th><th>تاريخ الميلاد</th><th>الحالة</th><th></th></tr></thead><tbody data-rows></tbody></table></div>
     </div>`;
   $$('[data-f]', body).forEach(el => el[el.tagName === 'INPUT' ? 'oninput' : 'onchange'] = () => { st[el.dataset.f] = el.value; draw(); });
   let roster = {};
   function draw() {
-    const l = rows.filter(r => (r.competitionId || KS) === st.competitionId && (!st.association || r.association === st.association) && (!st.branch || r.branch === st.branch) && (!st.q || r.name.includes(st.q.trim())))
+    const l = rows.filter(r => (r.competitionId || KS) === st.competitionId && (!st.section || r.section === st.section) && (!st.association || r.association === st.association) && (!st.branch || r.branch === st.branch) && (!st.q || r.name.includes(st.q.trim())))
       .sort((a, b) => (a.association + a.name).localeCompare(b.association + b.name, 'ar'));
+    const cnt = sec => l.filter(r => r.section === sec).length;
+    $('[data-count]', body).textContent = `العدد: ${ar(l.length)}` + (st.section ? '' : ` — ${C.sections.map(x => `${x.name} ${ar(cnt(x.id))}`).join('، ')}`);
     $('[data-rows]', body).innerHTML = l.map((r, i) => { const used = roster[r.id]?.entryId; return `<tr><td class="num">${ar(i + 1)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.association)}</td>${me.section === 'all' ? `<td>${esc(sectionName(r.section))}</td>` : ''}
       <td>${esc(pathFull(r.path))}</td><td>${hijriText(r.birth)}</td><td>${used ? '<span class="pill ok">اختار نموذجه</span>' : '<span class="pill">لم يُختبر</span>'}</td>
       <td><div class="btn-row" style="flex-wrap:nowrap">${used ? `<button class="btn sm ghost" data-free="${r.id}">إتاحة من جديد</button>` : `<button class="btn sm" data-edit="${r.id}">تعديل</button>`}<button class="btn sm danger" data-del="${r.id}">حذف</button></div></td></tr>`; }).join('')
       || `<tr><td colspan="8" class="muted center" style="padding:26px">لا يوجد متسابقون مسجّلون بهذه التصفية.</td></tr>`;
   }
+  const sf = $('[data-secf]', body);
+  if (sf) sf.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.section = b.dataset.v; $$('button', sf).forEach(x => x.classList.toggle('on', x === b)); draw(); };
   const u1 = store.listenQuery('contestants', secWhere(me), l => { rows = l; draw(); });
   const u2 = store.listenQuery('roster', secWhere(me), l => { roster = Object.fromEntries(l.map(r => [r.id, r])); draw(); });
   onLeave(() => { u1(); u2(); });
