@@ -10,7 +10,7 @@ export const qualifies = r => r.final?.total != null && r.locked && r.final.tota
 const qualText = r => r.final?.total == null || !r.locked ? '—' : qualifies(r) ? 'مؤهّل' : 'غير مؤهّل';
 const committeeLine = names => names.length ? `<p class="committee-line"><b>أعضاء لجنة التحكيم:</b> ${names.map(esc).join('، ')}</p>` : '';
 const head = (title, sub = '', comp = '', compId = '') => `
-  <div class="rh"><img src="assets/logo.png" alt="">
+  <div class="rh"><img src="assets/logo.png" alt=""><img class="moia" src="assets/moia.jpg" alt="شعار وزارة الشؤون الإسلامية">
     <div class="t"><b>${esc(cfg().organization)}</b><span>${esc(cfg().platformName)}${comp && !isKS(compId) ? ' — ' + esc(comp) : ''}</span></div>
     ${compLogo(compId)}
     <div class="d">تاريخ الإصدار<br>${dateAr(Date.now())}</div></div>

@@ -441,3 +441,11 @@ body.noscroll { overflow: hidden; }
 .side-sticky::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 6px; }
 @media (max-width: 1050px) { .side-sticky { position: static; max-height: none; overflow: visible; } }
 .danger-zone { border-color: #e7c2b9; }
+
+.report .rh img.moia { height: 62px; width: auto; }
+.report .rh { gap: 8px; }
+.report .rh > img:first-child { height: 54px; }
+.report .rh img.moia { height: 54px; }
+.report .rh .clogo { height: 56px; width: 56px; }
+.report .rh .t b { font-size: 16px; }
+.report .rh .d { white-space: normal; flex: none; min-width: 92px; text-align: left; font-size: 10.5px; }
