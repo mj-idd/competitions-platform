@@ -94,18 +94,20 @@ service cloud.firestore {
           && request.resource.data.status == 'chosen'
           && get(/databases/$(db)/documents/sessions/$(sid)).data.status == 'open';
         allow update: if isStaff();
+        allow delete: if isAdmin();
       }
+      allow delete: if isSuper();
     }
 
     match /results/{rid} {
       allow read: if isStaff() && (resource == null || inSection(resource.data.section));
       allow create: if isStaff() && inSection(request.resource.data.section);
       allow update: if isStaff() && inSection(resource.data.section) && (resource.data.locked != true || isAdmin());
-      allow delete: if isSuper();
+      allow delete: if adminOf(resource.data.section);
 
       match /scores/{uid} {
         allow read: if isStaff();
-        allow delete: if isSuper();
+        allow delete: if isAdmin();
         allow create, update: if (request.auth.uid == uid && isStaff()
                                    && (resource == null || resource.data.submitted != true))
                               || isAdmin();

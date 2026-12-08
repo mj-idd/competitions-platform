@@ -434,3 +434,10 @@ body.noscroll { overflow: hidden; }
 .report .nw, .report td.nw { white-space: nowrap; }
 .report .kv .full { grid-column: 1 / -1; white-space: nowrap; }
 .report .committee-line { white-space: nowrap; font-size: 13px; margin: 4px 0 10px; overflow: hidden; text-overflow: ellipsis; }
+
+/* لوحة الرصد ثابتة على اليسار وتتمرّر وحدها، لا تتحرك مع صفحة المصحف */
+.side-sticky { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-lg, 18px); scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent; }
+.side-sticky::-webkit-scrollbar { width: 6px; }
+.side-sticky::-webkit-scrollbar-thumb { background: var(--gold-soft); border-radius: 6px; }
+@media (max-width: 1050px) { .side-sticky { position: static; max-height: none; overflow: visible; } }
+.danger-zone { border-color: #e7c2b9; }

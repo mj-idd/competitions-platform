@@ -237,7 +237,7 @@ function entryView(host, { me, sid, entry, res, questions, Q, F, X, extra, setti
           <div class="card" style="padding:16px 18px"><div class="qtabs" data-tabs></div><div data-q style="margin-top:14px"></div></div>
           <div data-mushaf style="margin-top:18px"></div>
         </div>
-        <div style="position:sticky;top:96px"><div class="card" style="padding:16px 18px" data-side></div></div>
+        <div class="side-sticky"><div class="card" style="padding:16px 18px" data-side></div></div>
       </div>`;
     $('[data-tabs]', main).onclick = e => {
       const b = e.target.closest('[data-i]'); if (!b || b.disabled) return;

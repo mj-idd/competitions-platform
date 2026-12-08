@@ -153,8 +153,15 @@ async function contestantsTab(body, me) {
   $('[data-rows]', body).onclick = async e => {
     const t = e.target.closest('button'); if (!t) return;
     const r = rows.find(x => x.id === (t.dataset.del || t.dataset.edit || t.dataset.free));
-    if (t.dataset.del && await confirmBox({ title: 'حذف المتسابق', body: `سيُحذف «${esc(r.name)}» من قائمة المسجّلين. نتيجته إن وُجدت تبقى محفوظة.`, ok: 'حذف', danger: true })) {
-      await store.deleteDoc(`roster/${r.id}`); await store.deleteDoc(`contestants/${r.id}`); toast('حُذف', 'ok');
+    if (t.dataset.del) {
+      const used = roster[r.id]?.entryId;
+      if (!(await confirmBox({ title: 'حذف المتسابق', body: used ? `اختُبر «${esc(r.name)}»؛ ستُحذف بياناته ونتيجته ودرجات المحكّمين نهائيًّا. لا يمكن التراجع عن ذلك.` : `سيُحذف «${esc(r.name)}» من قائمة المسجّلين.`, ok: 'حذف', danger: true }))) return;
+      try {
+        const res = used ? await store.getDoc(`results/${used}`).catch(() => null) : null;
+        if (res) await deleteTested({ ...res, id: used, contestantId: r.id });
+        else { await store.deleteDoc(`roster/${r.id}`); await store.deleteDoc(`contestants/${r.id}`); }
+        toast('حُذف', 'ok');
+      } catch (err) { toast('تعذّر الحذف: ' + err.message, 'err'); }
     }
     if (t.dataset.edit) {
       const d = await contestantForm(me, comps, r); if (!d) return;
@@ -246,7 +253,7 @@ async function resultsTab(body, me) {
       <td>${esc(pathFull(r.path))}<br><small class="muted">${esc(r.competitionName || '')}</small></td><td class="num">${ar(r.formNumber)}</td>
       <td style="white-space:normal;min-width:150px"><small>${esc(partsText(r))}</small></td><td><b class="num" style="font-size:17px">${fmt(r.final?.total)}</b></td>
       <td>${r.locked ? (qualifies(r) ? '<span class="pill ok">مؤهّل</span>' : '<span class="pill err">غير مؤهّل</span>') : `<span class="pill warn">${ar(r.submittedCount || 0)} من ${ar(r.expectedJudges || r.Q && Object.keys(r.judgeNames || {}).length || 1)}</span>`}</td>
-      <td><div class="btn-row" style="flex-wrap:nowrap"><button class="btn sm" data-p="${r.id}" title="${PDF_HINT}">نتيجة المتسابق</button><button class="btn sm ghost" data-u="${r.id}">فتح القفل</button></div></td></tr>`).join('')
+      <td><div class="btn-row" style="flex-wrap:nowrap"><button class="btn sm" data-p="${r.id}" title="${PDF_HINT}">نتيجة المتسابق</button><button class="btn sm ghost" data-u="${r.id}">فتح القفل</button><button class="btn sm danger" data-d="${r.id}">حذف</button></div></td></tr>`).join('')
       || `<tr><td colspan="12" class="muted center" style="padding:30px">لا نتائج بعد.</td></tr>`;
   }
   $('[data-rows]', body).onclick = async e => {
@@ -256,8 +263,25 @@ async function resultsTab(body, me) {
       printIndividual(r, scores, s);
     }
     if (u) unlock(rows.find(x => x.id === u));
+    const d = e.target.closest('[data-d]')?.dataset.d;
+    if (d) {
+      const r = rows.find(x => x.id === d);
+      if (!(await confirmBox({ title: 'حذف المتسابق ونتيجته', body: `سيُحذف «${esc(r.name)}» نهائيًّا: درجات المحكّمين ونتيجته وسجلّه في الجلسة${r.contestantId ? '، واسمه من قائمة المسجّلين' : ''}. لا يمكن التراجع عن ذلك.`, ok: 'حذف نهائي', danger: true }))) return;
+      try { await deleteTested(r); toast('حُذف المتسابق ونتيجته', 'ok'); } catch (err) { toast('تعذّر الحذف: ' + err.message, 'err'); }
+    }
   };
   listenResults(me, list => { rows = rankRows(list); draw(); });
+}
+
+// حذف متسابق اختُبر: رصد المحكّمين ونتيجته وسجلّه في الجلسة، ثم اسمه من قائمة المسجّلين
+export async function deleteTested(r, { keepRegistration = false } = {}) {
+  if (r) {
+    for (const sc of await store.query(`results/${r.id}/scores`, [])) await store.deleteDoc(`results/${r.id}/scores/${sc.id}`);
+    await store.deleteDoc(`results/${r.id}`);
+    if (r.sessionId && r.entryId) await store.deleteDoc(`sessions/${r.sessionId}/entries/${r.entryId}`).catch(() => { });
+  }
+  const cid = r?.contestantId;
+  if (cid && !keepRegistration) { await store.deleteDoc(`roster/${cid}`).catch(() => { }); await store.deleteDoc(`contestants/${cid}`).catch(() => { }); }
 }
 
 async function unlock(r) {
@@ -419,7 +443,12 @@ async function settingsTab(body, me) {
       <label class="f"><span>نسبة الصعب</span><input class="in" type="number" step="0.05" name="d_hard" value="${s.difficultyTargets.hard}"></label>
     </div>
     <div class="hint">النماذج الحالية: لا يتجاوز السؤال ${ar(C.linesPerQuestion)} سطرًا في جميع الفروع. تغيير حقول التوليد يُطبَّق عند إعادة توليد النماذج (انظر README).</div>
-    <div class="btn-row" style="margin-top:18px"><button class="btn primary" ${can ? '' : 'disabled'}>حفظ الإعدادات</button></div></form>`;
+    <div class="btn-row" style="margin-top:18px"><button class="btn primary" ${can ? '' : 'disabled'}>حفظ الإعدادات</button></div></form>
+    ${can ? `<div class="card danger-zone" style="margin-top:18px"><div class="card-h"><h2>حذف بيانات الاختبارات</h2></div>
+      <p class="muted" style="margin-top:-6px">يحذف الجلسات والنتائج ودرجات المحكّمين وسجلّ النماذج المختارة، فتعود النماذج كلها متاحة. لا تُحذف النماذج ولا الإعدادات ولا حسابات المحكّمين والمشرفين.</p>
+      <label class="chk"><input type="checkbox" data-purge-c> <span>واحذف معها المتسابقين المسجّلين</span></label>
+      <div class="btn-row" style="margin-top:12px"><button type="button" class="btn danger" data-purge>حذف جميع بيانات الاختبارات</button></div></div>` : ''}`;
+  const pb = $('[data-purge]', body); if (pb) pb.onclick = () => purgeAll(body, me);
   const f = $('[data-f]', body);
   const sums = () => C.branches.forEach(b => { $(`[data-sum="${b.id}"]`, body).textContent = fmt(KEYS.reduce((t, k) => t + (b.scores[k] != null ? +f[`f_${b.id}_${k}`].value : 0), 0)); });
   f.oninput = sums; sums();
@@ -438,6 +467,26 @@ async function settingsTab(body, me) {
     });
     toast('حُفظت الإعدادات', 'ok');
   };
+}
+
+// حذف جميع بيانات الاختبارات (للإدارة العليا)
+async function purgeAll(body, me) {
+  const withC = $('[data-purge-c]', body).checked;
+  const [sessions, results, usage, usageP, roster, contestants] = await Promise.all(['sessions', 'results', 'usage', 'usagePrivate', 'roster', 'contestants'].map(c => store.query(c, []).catch(() => [])));
+  const ok = await confirmBox({ title: 'حذف جميع بيانات الاختبارات', body: `سيُحذف نهائيًّا: ${ar(sessions.length)} جلسة، و${ar(results.length)} نتيجة بدرجات محكّميها، وسجلّ ${ar(usage.length)} من مجموعات النماذج المختارة${withC ? `، و${ar(contestants.length)} متسابقًا مسجّلًا` : ''}.<p><b>لا يمكن التراجع عن ذلك.</b></p>`, ok: 'حذف نهائي', danger: true });
+  if (!ok) return;
+  const btn = $('[data-purge]', body); btn.disabled = true;
+  let n = 0; const step = () => { btn.textContent = `جارٍ الحذف… ${ar(++n)}`; };
+  try {
+    for (const r of results) { for (const sc of await store.query(`results/${r.id}/scores`, [])) { await store.deleteDoc(`results/${r.id}/scores/${sc.id}`); step(); } await store.deleteDoc(`results/${r.id}`); step(); }
+    for (const s of sessions) { for (const e of await store.query(`sessions/${s.id}/entries`, [])) { await store.deleteDoc(`sessions/${s.id}/entries/${e.id}`); step(); } await store.deleteDoc(`sessions/${s.id}`); step(); }
+    for (const u of usage) { await store.deleteDoc(`usage/${u.id}`); step(); }
+    for (const u of usageP) { await store.deleteDoc(`usagePrivate/${u.id}`); step(); }
+    if (withC) { for (const r of roster) { await store.deleteDoc(`roster/${r.id}`); step(); } for (const c of contestants) { await store.deleteDoc(`contestants/${c.id}`); step(); } }
+    else for (const r of roster.filter(r => r.entryId)) { const { entryId, usedAt, id, ...rest } = r; await store.setDoc(`roster/${r.id}`, rest); step(); }
+    toast('حُذفت بيانات الاختبارات كلها', 'ok');
+  } catch (e) { toast('توقف الحذف: ' + e.message, 'err'); }
+  btn.disabled = false; btn.textContent = 'حذف جميع بيانات الاختبارات';
 }
 
 // ---------------------------------------------------------------- النماذج
