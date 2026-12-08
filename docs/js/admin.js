@@ -3,7 +3,7 @@ import { store, MODE } from './store.js';
 import { cfg, getSettings, mergeSettings, pathOf, pathFull, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName, checkAge, isKS, KS } from './data.js';
 import { $, $$, h, esc, ar, fmt, toast, confirmBox, promptBox, levelPill, randomCode, timeAr, dateAr } from './ui.js';
 import { loginView } from './judge.js';
-import { printIndividual, printBranch, printAssociation, printGeneral, printNominees, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX, qualifies } from './reports.js';
+import { printIndividual, printBranch, printAssociation, printGeneral, printNominees, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX, qualifies, printParticipants } from './reports.js';
 import { mountMushaf } from './mushaf.js';
 import { onLeave, refreshUserChip } from './app.js';
 
@@ -121,7 +121,7 @@ async function contestantsTab(body, me) {
   body.innerHTML = `
     <div class="card">
       <div class="card-h"><h2>المتسابقون</h2><span class="sub">تُسجَّل بياناتهم هنا، فيختار كل متسابق اسمه في شاشته</span><span class="sp"></span>
-        <button class="btn primary" data-add>تسجيل متسابق</button><button class="btn" data-imp>استيراد من Excel</button><button class="btn ghost" data-tpl>قالب الاستيراد</button></div>
+        <button class="btn primary" data-add>تسجيل متسابق</button><button class="btn" data-imp>استيراد من Excel</button><button class="btn ghost" data-tpl>قالب الاستيراد</button><button class="btn" data-pdf>تصدير الأسماء PDF</button></div>
       <div class="notice info" style="margin-bottom:14px">في «مسابقة الملك سلمان» تُطبَّق شروط المشاركة في خطة المسابقة: الجنسية السعودية، والعمر بحسب الفرع (الأول: ٢٩ سنة فأقل؛ ومن الثاني إلى الخامس: ٢٤ سنة فأقل؛ والسادس: ١٨ سنة فأقل)، وإقرار المشرف ببقية الشروط. ومن لم يستوفِها لا تُكمل بياناته.</div>
       <div class="filters">
         <input class="in" data-f="q" placeholder="بحث بالاسم…">
@@ -135,6 +135,8 @@ async function contestantsTab(body, me) {
     </div>`;
   $$('[data-f]', body).forEach(el => el[el.tagName === 'INPUT' ? 'oninput' : 'onchange'] = () => { st[el.dataset.f] = el.value; draw(); });
   let roster = {};
+  const shown = () => rows.filter(r => (r.competitionId || KS) === st.competitionId && (!st.section || r.section === st.section) && (!st.association || r.association === st.association) && (!st.branch || r.branch === st.branch) && (!st.q || r.name.includes(st.q.trim())));
+  $('[data-pdf]', body).onclick = () => printParticipants(shown(), { competition: compName(comps.find(c => c.id === st.competitionId)), competitionId: st.competitionId, association: st.association, section: st.section || (me.section !== 'all' ? me.section : ''), branch: st.branch });
   function draw() {
     const l = rows.filter(r => (r.competitionId || KS) === st.competitionId && (!st.section || r.section === st.section) && (!st.association || r.association === st.association) && (!st.branch || r.branch === st.branch) && (!st.q || r.name.includes(st.q.trim())))
       .sort((a, b) => (a.association + a.name).localeCompare(b.association + b.name, 'ar'));

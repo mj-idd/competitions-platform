@@ -215,3 +215,22 @@ export async function exportExcel(rows, name = 'نتائج-التصفيات') {
   X.utils.book_append_sheet(wb, ws, 'النتائج');
   X.writeFile(wb, `${name}.xlsx`);
 }
+
+// ---------------------------------------------------------------- كشف أسماء المشاركين (بشعار رتّل والمسابقة والشؤون الإسلامية)
+const HMN = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+export function printParticipants(rows, { competition = '', competitionId = '', association = '', section = '', branch = '' } = {}) {
+  const C = cfg();
+  const secs = section ? C.sections.filter(s => s.id === section) : C.sections;
+  const order = r => C.branches.findIndex(b => b.id === r.branch);
+  const sub = [association, section ? 'قسم ' + sectionName(section) : '', branch ? branchOf(branch)?.short : ''].filter(Boolean).map(esc).join(' — ');
+  const blocks = secs.map(s => {
+    const l = rows.filter(r => r.section === s.id).sort((a, b) => order(a) - order(b) || a.association.localeCompare(b.association, 'ar') || a.name.localeCompare(b.name, 'ar'));
+    if (!l.length) return '';
+    return `<h2 style="font-size:16px;text-align:right;margin-top:14px">قسم ${esc(s.name)} <small style="font-weight:500;color:#8b8072">(${ar(l.length)})</small></h2>
+      <table><thead><tr><th style="width:34px">م</th><th>اسم المشارك</th>${association ? '' : '<th>الجمعية</th>'}<th>الفرع والمسار</th><th>تاريخ الميلاد</th></tr></thead><tbody>
+      ${l.map((r, i) => `<tr><td style="text-align:center">${ar(i + 1)}</td><td class="nw"><b>${esc(r.name)}</b></td>${association ? '' : `<td class="nw">${esc(r.association)}</td>`}<td>${esc(pathFull(r.path))}</td><td class="nw">${r.birth ? `${ar(r.birth[2])} ${HMN[r.birth[1] - 1]} ${ar(r.birth[0])}هـ` : '—'}</td></tr>`).join('')}
+      </tbody></table>`;
+  }).join('') || '<p class="center">لا يوجد مشاركون بهذا الاختيار.</p>';
+  const body = `${head('كشف أسماء المشاركين', `${competition ? esc(competition) + '<br>' : ''}${sub ? sub + ' — ' : ''}العدد: ${ar(rows.length)}`, competition, competitionId)}${blocks}${seal()}${foot()}`;
+  printHTML(body, `كشف أسماء المشاركين${association ? ' — ' + association : ''}`);
+}
