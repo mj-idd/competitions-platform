@@ -14,9 +14,15 @@ export async function renderAdmin(v, args) {
   const TABS = [['contestants', 'المتسابقون'], ['results', 'النتائج'], ['reports', 'التقارير'], ['competitions', 'المسابقات'], ['judges', 'المحكّمون والمشرفون'], ['settings', 'الإعدادات'], ['forms', 'النماذج'], ['verify', 'تقرير التحقق']];
   if (me.section === 'all') await ensureDefaultCompetition();
   v.innerHTML = `
-    <div class="card-h"><div><h2>${esc(me.name)}</h2><div class="muted">${esc(me.title || 'إدارة الشؤون التعليمية')} — ${esc(sectionName(me.section))}</div></div></div>
+    <div class="card-h"><div><h2>${esc(me.name)}</h2><div class="muted">${esc(me.title || 'إدارة الشؤون التعليمية')} — ${esc(sectionName(me.section))}</div></div><span class="sp"></span>
+      <button class="btn primary" data-all-pdf>تصدير جميع المشاركين PDF</button></div>
     <div class="tabs">${TABS.map(([k, t]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div data-body></div>`;
+  $('[data-all-pdf]', v).onclick = async () => {
+    const all = (await store.query('contestants', secWhere(me))).filter(r => (r.competitionId || KS) === KS);
+    const comps = await listCompetitions(store);
+    printParticipants(all, { competition: compName(comps.find(c => c.id === KS)), competitionId: KS, section: me.section === 'all' ? '' : me.section });
+  };
   $('.tabs', v).onclick = e => { const b = e.target.closest('[data-t]'); if (b) location.hash = `#/admin/${b.dataset.t}`; };
   const body = $('[data-body]', v);
   ({ contestants: contestantsTab, results: resultsTab, reports: reportsTab, competitions: competitionsTab, judges: judgesTab, settings: settingsTab, forms: formsTab, verify: verifyTab }[tab] || resultsTab)(body, me);
@@ -121,7 +127,7 @@ async function contestantsTab(body, me) {
   body.innerHTML = `
     <div class="card">
       <div class="card-h"><h2>المتسابقون</h2><span class="sub">تُسجَّل بياناتهم هنا، فيختار كل متسابق اسمه في شاشته</span><span class="sp"></span>
-        <button class="btn primary" data-add>تسجيل متسابق</button><button class="btn" data-imp>استيراد من Excel</button><button class="btn ghost" data-tpl>قالب الاستيراد</button><button class="btn" data-pdf>تصدير الأسماء PDF</button></div>
+        <button class="btn primary" data-add>تسجيل متسابق</button><button class="btn" data-imp>استيراد من Excel</button><button class="btn ghost" data-tpl>قالب الاستيراد</button><button class="btn" data-pdf>تصدير المعروض PDF</button></div>
       <div class="notice info" style="margin-bottom:14px">في «مسابقة الملك سلمان» تُطبَّق شروط المشاركة في خطة المسابقة: الجنسية السعودية، والعمر بحسب الفرع (الأول: ٢٩ سنة فأقل؛ ومن الثاني إلى الخامس: ٢٤ سنة فأقل؛ والسادس: ١٨ سنة فأقل)، وإقرار المشرف ببقية الشروط. ومن لم يستوفِها لا تُكمل بياناته.</div>
       <div class="filters">
         <input class="in" data-f="q" placeholder="بحث بالاسم…">
