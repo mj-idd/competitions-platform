@@ -113,5 +113,24 @@ service cloud.firestore {
                               || isAdmin();
       }
     }
+
+    // استبانة قياس أثر مسابقة مَعِين (https://mj-idd.github.io/ratl-impact/maeen/)
+    // يرسل المستجيب (دخول مجهول) إجابته مرة واحدة دون تعديل، ولا يقرأ النتائج إلا إدارة الشؤون التعليمية لقسمها
+    match /maeenSurvey/{id} {
+      allow create: if signed()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role in ['student', 'parent', 'teacher', 'judge']
+        && request.resource.data.phase in ['pre', 'post']
+        && request.resource.data.section in ['boys', 'girls']
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() <= 20;
+      allow read: if isAdmin() && (sec() == 'all' || sec() == resource.data.section);
+      allow delete: if adminOf(resource.data.section);
+    }
+
+    match /maeenSettings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }
