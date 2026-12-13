@@ -116,6 +116,8 @@ service cloud.firestore {
 
     // استبانة قياس أثر مسابقة مَعِين (https://mj-idd.github.io/ratl-impact/maeen/)
     // يرسل المستجيب (دخول مجهول) إجابته مرة واحدة دون تعديل، ولا يقرأ النتائج إلا إدارة الشؤون التعليمية لقسمها
+    // حساب لوحة قياس الأثر (يُكتب بريده الداخلي في وحدة التحكم فقط، لا في المستودع العام)
+    function maeenAdmin() { return signed() && request.auth.token.email == 'MAEEN_ADMIN_EMAIL'; }
     match /maeenSurvey/{id} {
       allow create: if signed()
         && request.resource.data.uid == request.auth.uid
@@ -124,13 +126,13 @@ service cloud.firestore {
         && request.resource.data.section in ['boys', 'girls']
         && request.resource.data.answers is map
         && request.resource.data.answers.size() <= 20;
-      allow read: if isAdmin() && (sec() == 'all' || sec() == resource.data.section);
-      allow delete: if adminOf(resource.data.section);
+      allow read: if maeenAdmin() || (isAdmin() && (sec() == 'all' || sec() == resource.data.section));
+      allow delete: if maeenAdmin() || adminOf(resource.data.section);
     }
 
     match /maeenSettings/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if maeenAdmin() || isAdmin();
     }
   }
 }
