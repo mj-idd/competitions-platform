@@ -1,6 +1,6 @@
 // شاشة المتسابق: رمز الجلسة ← اختيار الاسم المسجّل ← بطاقات النماذج ← حالة الاستلام ← عرض القاعة
 import { cstore as store } from './store.js';
-import { cfg, usageKey, sectionName, pathFull } from './data.js';
+import { cfg, usageKey, sectionName, pathFull, canonPath } from './data.js';
 import { $, $$, esc, ar, toast, confirmBox, STAR, toggleFullscreen } from './ui.js';
 import { onLeave } from './app.js';
 
@@ -104,7 +104,7 @@ function dataView(v, { sid, session }) {
     const ok = await confirmBox({ title: c.name, body: `${esc(c.association)} — ${esc(sectionName(c.section))}<br>${esc(pathFull(c.path))}<br>هل هذا اسمك؟`, ok: 'نعم، متابعة' });
     if (!ok) return;
     un();
-    cardsView(v, { sid, session, d: { name: c.name, section: c.section, association: c.association, branch: c.branch, path: c.path, contestantId: c.id } });
+    cardsView(v, { sid, session, d: { name: c.name, section: c.section, association: c.association, branch: c.branch, path: canonPath(c.path), contestantId: c.id } });
   };
 }
 

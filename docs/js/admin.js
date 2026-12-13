@@ -1,6 +1,6 @@
 // لوحة إدارة الشؤون التعليمية: النتائج، التقارير، المحكّمون، الإعدادات، النماذج، التحقق — والتهيئة الأولى
 import { store, MODE } from './store.js';
-import { cfg, getSettings, mergeSettings, pathOf, pathFull, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName, checkAge, isKS, KS } from './data.js';
+import { cfg, getSettings, mergeSettings, pathOf, pathFull, canonPath, sectionName, branchOf, getForms, clearFormsCache, listCompetitions, DEFAULT_COMPETITION, compName, checkAge, isKS, KS } from './data.js';
 import { $, $$, h, esc, ar, fmt, toast, confirmBox, promptBox, levelPill, randomCode, timeAr, dateAr } from './ui.js';
 import { loginView } from './judge.js';
 import { printIndividual, printBranch, printAssociation, printGeneral, printNominees, exportExcel, rankRows, PDF_HINT, partsText, loadXLSX, qualifies, printParticipants } from './reports.js';
@@ -87,7 +87,7 @@ function contestantForm(me, comps, preset = {}) {
       <div data-prob style="margin-top:12px"></div>
       <div class="btn-row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-c>تراجع</button><button class="btn primary" data-ok>تسجيل</button></div></form></div>`);
     const f = m.querySelector('form');
-    const fillPaths = () => { const b = branchOf(f.branch.value); f.path.innerHTML = b.paths.map(p => `<option value="${p.id}" ${p.id === preset.path ? 'selected' : ''}>${esc(b.paths.length > 1 ? p.name + ': ' + p.label : p.label)}</option>`).join(''); };
+    const fillPaths = () => { const b = branchOf(f.branch.value); f.path.innerHTML = b.paths.map(p => `<option value="${p.id}" ${p.id === canonPath(preset.path) ? 'selected' : ''}>${esc(b.paths.length > 1 ? p.name + ': ' + p.label : p.label)}</option>`).join(''); };
     const fillDecl = () => {
       const keep = new Set([...f.querySelectorAll('[data-decl] input:checked')].map(i => i.value));
       f.querySelector('[data-decl]').innerHTML = C.eligibility.filter(e => !e.branches || e.branches.includes(f.branch.value))
@@ -155,7 +155,13 @@ async function contestantsTab(body, me) {
   }
   const sf = $('[data-secf]', body);
   if (sf) sf.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.section = b.dataset.v; $$('button', sf).forEach(x => x.classList.toggle('on', x === b)); draw(); };
-  const u1 = store.listenQuery('contestants', secWhere(me), l => { rows = l; draw(); });
+  let migrating = false;
+  const u1 = store.listenQuery('contestants', secWhere(me), l => {
+    rows = l.map(r => ({ ...r, path: canonPath(r.path) })); draw();
+    // ترحيل تلقائي: من سُجّل بمسار ملغى يُنقل إلى المسار المعتمد (الأجزاء الأخيرة) في السجل والقائمة
+    const old = l.filter(r => r.path && canonPath(r.path) !== r.path);
+    if (old.length && !migrating) { migrating = true; (async () => { let n = 0; for (const r of old) { const path = canonPath(r.path); try { await store.updateDoc(`contestants/${r.id}`, { path }); await store.updateDoc(`roster/${r.id}`, { path }).catch(() => { }); n++; } catch { } } migrating = false; if (n) toast(`نُقل ${ar(n)} متسابقًا إلى مسار الأجزاء الأخيرة`, 'ok'); })(); }
+  });
   const u2 = store.listenQuery('roster', secWhere(me), l => { roster = Object.fromEntries(l.map(r => [r.id, r])); draw(); });
   onLeave(() => { u1(); u2(); });
   $('[data-add]', body).onclick = async () => {
@@ -252,7 +258,7 @@ async function resultsTab(body, me) {
   fillPaths();
   $$('[data-f]', body).forEach(el => el[el.tagName === 'INPUT' ? 'oninput' : 'onchange'] = () => { st[el.dataset.f] = el.value; if (el.dataset.f === 'branch') fillPaths(); draw(); });
   $$('th[data-s]', body).forEach(th => th.onclick = () => { const k = th.dataset.s; st.dir = st.sort === k ? -st.dir : (k === 'total' ? -1 : 1); st.sort = k; draw(); });
-  const filtered = () => rows.filter(r => (!st.q || r.name.includes(st.q.trim())) && (!st.competitionId || (r.competitionId || 'king-salman') === st.competitionId) && (!st.section || r.section === st.section) && (!st.branch || r.branch === st.branch) && (!st.path || r.path === st.path) && (!st.association || r.association === st.association));
+  const filtered = () => rows.filter(r => (!st.q || r.name.includes(st.q.trim())) && (!st.competitionId || (r.competitionId || 'king-salman') === st.competitionId) && (!st.section || r.section === st.section) && (!st.branch || r.branch === st.branch) && (!st.path || canonPath(r.path) === st.path) && (!st.association || r.association === st.association));
   $('[data-xl]', body).onclick = () => exportExcel(filtered()).catch(e => toast(e.message, 'err'));
   const val = (r, k) => ({ rank: r._rank ?? 9999, total: r.final?.total ?? -1, path: pathFull(r.path) }[k] ?? r[k]);
   function draw() {
@@ -557,6 +563,7 @@ async function formsTab(body, me) {
 // ---------------------------------------------------------------- تقرير التحقق
 async function verifyTab(body) {
   const d = await fetch('data/verification.json').then(r => r.json());
+  const live = new Set(cfg().branches.flatMap(b => b.paths.map(p => p.id))); d.paths = d.paths.filter(p => live.has(p.path)).map(p => ({ ...p, name: pathFull(p.path) }));
   body.innerHTML = `<div class="card"><div class="card-h"><h2>تقرير التحقق الآلي</h2><span class="sp"></span>${d.ok ? '<span class="pill ok">ناجح — لا أخطاء</span>' : '<span class="pill err">يوجد أخطاء</span>'}</div>
     <div class="table-wrap"><table class="t"><thead><tr><th>الفحص</th><th>النتيجة</th><th></th></tr></thead><tbody>${d.checks.map(c => `<tr><td>${esc(c.name)}</td><td style="white-space:normal">${esc(c.result)}</td><td>${c.ok ? '✔' : '✘'}</td></tr>`).join('')}</tbody></table></div>
     <div class="table-wrap" style="margin-top:16px"><table class="t"><thead><tr><th>المسار</th><th>النماذج</th><th>الأسئلة</th><th>افتتاحيات فريدة</th><th>الأسطر</th><th>سهل/متوسط/صعب</th><th>متوسط صعوبة النماذج</th><th></th></tr></thead><tbody>

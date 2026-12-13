@@ -1,6 +1,6 @@
 // صفحة المحكّم: الدخول باسم المستخدم ← اختيار المسابقة والجلسة ← استلام اختيار المتسابق لحظيًّا ← الأسئلة سؤالًا سؤالًا ← الإرسال النهائي
 import { store, MODE } from './store.js';
-import { cfg, getSettings, getForms, pathOf, pathFull, sectionName, usageKey, listCompetitions, compName, scoringFor, branchOf, isKS } from './data.js';
+import { cfg, getSettings, getForms, pathOf, pathFull, canonPath, sectionName, usageKey, listCompetitions, compName, scoringFor, branchOf, isKS } from './data.js';
 import { $, $$, esc, ar, fmt, toast, confirmBox, levelPill, toggleFullscreen, randomCode, shuffle, timeAr } from './ui.js';
 import { mountMushaf, renderOpening, prefetch } from './mushaf.js';
 import { emptyScore, compute, average, fieldList, dedOf } from './scoring.js';
@@ -148,7 +148,7 @@ async function sessionView(v, me, sid) {
         const cur = await tx.get(`sessions/${sid}/entries/${e.id}`);
         if (!cur || cur.status !== 'chosen') return;
         const comp = cur.competitionId || session?.competitionId || 'king-salman';
-        const key = usageKey(comp, cur.association, cur.section, cur.path);
+        const key = usageKey(comp, cur.association, cur.section, canonPath(cur.path));
         let priv = await tx.get(`usagePrivate/${key}`);
         if (!priv || !priv.map) { priv = { map: shuffle(Array.from({ length: cfg().formsPerPath }, (_, i) => i + 1)), section: cur.section }; tx.set(`usagePrivate/${key}`, priv); }
         const formNumber = priv.map[cur.card - 1];
@@ -159,7 +159,7 @@ async function sessionView(v, me, sid) {
           fields: F, extra: X, contestantId: cur.contestantId || null,
           entryId: e.id, sessionId: sid, competitionId: comp, competitionName: cur.competitionName || session?.competitionName || '',
           name: cur.name, section: cur.section, association: cur.association,
-          branch: pathOf(cur.path).branch.id, path: cur.path, card: cur.card, formNumber, Q,
+          branch: pathOf(cur.path).branch.id, path: canonPath(cur.path), card: cur.card, formNumber, Q,
           createdAt: Date.now(), locked: false, status: 'testing', judgeNames: session?.judgeNames || {},
         });
         tx.update(`sessions/${sid}/entries/${e.id}`, { status: 'received', receivedAt: Date.now(), Q, extraName: X ? X.name : '', receivedBy: me.name });

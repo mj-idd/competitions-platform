@@ -1,5 +1,5 @@
 // التقارير: معاينة ثم حفظ PDF بتنسيق رسمي (خط ثمانية، وشعار الجمعية، وشعار المسابقة، وختم الجمعية واسم مديرها)، وتصدير Excel
-import { cfg, pathFull, sectionName, pathOf, branchOf, getForms, isKS } from './data.js';
+import { cfg, pathFull, canonPath, sectionName, pathOf, branchOf, getForms, isKS } from './data.js';
 import { esc, ar, fmt, dateAr, h } from './ui.js';
 import { fieldList, scoreWords } from './scoring.js';
 
@@ -44,7 +44,7 @@ export const PDF_HINT = 'عند الضغط على «تنزيل PDF» تُفتح 
 const totalOf = r => r.final?.total ?? null;
 export function rankRows(rows) {
   const byPath = {};
-  rows.forEach(r => (byPath[r.path + '|' + r.section] ||= []).push(r));
+  rows.forEach(r => (byPath[canonPath(r.path) + '|' + r.section] ||= []).push(r));
   Object.values(byPath).forEach(list => {
     list.filter(r => totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).forEach((r, i, arr) => {
       r._rank = i > 0 && totalOf(arr[i - 1]) === totalOf(r) ? arr[i - 1]._rank : i + 1;
@@ -119,7 +119,7 @@ export async function printIndividual(r, scores, settings) {
 
 // ---------------------------------------------------------------- كشف نتائج فرع/مسار
 export function printBranch(rows, { path, section, association, competition = '', competitionId = '' }) {
-  const list = rankRows(rows.filter(r => r.path === path && (!section || r.section === section) && (!association || r.association === association)))
+  const list = rankRows(rows.filter(r => canonPath(r.path) === path && (!section || r.section === section) && (!association || r.association === association)))
     .sort((a, b) => (a._rank || 999) - (b._rank || 999));
   const b = pathOf(path).branch;
   const FL = ORDER.filter(k => b.scores[k] != null).map(k => ({ id: k, name: NAMES[k], max: b.scores[k] }));
@@ -143,7 +143,7 @@ const allPaths = () => cfg().branches.flatMap(b => b.paths.map(p => p.id));
 // ---------------------------------------------------------------- تقرير إحصائي لجمعية
 export function printAssociation(rows, association, section, competition = '', competitionId = '') {
   const list = rankRows(rows.filter(r => r.association === association && (!section || r.section === section)));
-  const byPath = allPaths().map(p => [p, list.filter(r => r.path === p)]).filter(([, l]) => l.length);
+  const byPath = allPaths().map(p => [p, list.filter(r => canonPath(r.path) === p)]).filter(([, l]) => l.length);
   const top = [...list].filter(r => totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).slice(0, 10);
   const body = `${head(`التقرير الإحصائي — ${association}`, section ? 'قسم ' + esc(sectionName(section)) : 'القسمان', competition, competitionId)}
     <table>${statHead('البيان')}<tbody>${statRow('الإجمالي', stats(list))}
@@ -160,7 +160,7 @@ export function printGeneral(rows, section, competition = '', competitionId = ''
   const list = rankRows(rows.filter(r => !section || r.section === section));
   const C = cfg();
   const tops = allPaths().map(p => {
-    const l = list.filter(r => r.path === p && totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).slice(0, 3);
+    const l = list.filter(r => canonPath(r.path) === p && totalOf(r) != null).sort((a, b) => totalOf(b) - totalOf(a)).slice(0, 3);
     return l.length ? `<tr><td>${esc(pathFull(p))}</td>${[0, 1, 2].map(i => `<td>${l[i] ? `${esc(l[i].name)}<br><small>${esc(l[i].association)} — ${fmt(totalOf(l[i]))}</small>` : '—'}</td>`).join('')}</tr>` : '';
   }).join('');
   const body = `${head('التقرير العام', section ? 'قسم ' + esc(sectionName(section)) : 'قسما البنين والبنات', competition, competitionId)}
