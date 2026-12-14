@@ -10,10 +10,10 @@ const LS = 'cp-contestant';
 let AC = null;
 const unlockAudio = () => { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch { } };
 document.addEventListener('pointerdown', unlockAudio, { capture: true });
-function beep(t0, f = 880, d = 0.22) {
+function beep(t0, f = 880, d = 0.26) {
   const o = AC.createOscillator(), g = AC.createGain();
   o.type = 'square'; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
-  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.6, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
   o.start(t0); o.stop(t0 + d + 0.02);
 }
 // ثلاث ومضات حمراء مع ثلاث نغمات
