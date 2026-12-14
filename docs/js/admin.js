@@ -521,7 +521,7 @@ async function formsTab(body, me) {
       <div data-view></div><div data-m style="margin-top:14px"></div></div>`;
   const stEl = $('[data-st]', body);
   const drawStatus = async () => {
-    const rows = await Promise.all(paths.map(async p => [p, MODE === 'demo' ? 'demo' : await store.getDoc(`forms/${p.id}`).then(d => d ? (d.uploadedAt || 1) : null).catch(() => null)]));
+    const rows = await Promise.all(paths.map(async p => [p, MODE === 'demo' ? 'demo' : await store.getDoc(`forms/${p.forms || p.id}`).then(d => d ? (d.uploadedAt || 1) : null).catch(() => null)]));
     stEl.innerHTML = rows.map(([p, s]) => `<tr><td>${esc(pathFull(p.id))}</td><td>${esc(p.label)}</td><td>${s === 'demo' ? '<span class="pill">تُقرأ من الملفات (وضع تجريبي)</span>' : s ? `<span class="pill ok">مرفوعة${s > 1 ? ' — ' + dateAr(s) : ''}</span>` : '<span class="pill err">غير مرفوعة</span>'}</td></tr>`).join('');
   };
   drawStatus();
@@ -529,7 +529,7 @@ async function formsTab(body, me) {
   if (up) up.onclick = async () => {
     up.disabled = true; up.textContent = 'جارٍ الرفع…';
     try {
-      for (const p of paths) { const d = await fetch(`data/forms/${p.id}.json`).then(r => r.json()); await store.setDoc(`forms/${p.id}`, { ...d, uploadedAt: Date.now() }); }
+      for (const p of paths) { const fid = p.forms || p.id; const d = await fetch(`data/forms/${fid}.json`).then(r => r.json()); await store.setDoc(`forms/${fid}`, { ...d, uploadedAt: Date.now() }); }
       clearFormsCache(); toast('رُفعت النماذج', 'ok');
     } catch (e) { toast(e.message, 'err'); }
     up.disabled = false; up.textContent = 'رفع جميع النماذج إلى قاعدة البيانات'; drawStatus();
@@ -559,7 +559,7 @@ async function formsTab(body, me) {
 // ---------------------------------------------------------------- تقرير التحقق
 async function verifyTab(body) {
   const d = await fetch('data/verification.json').then(r => r.json());
-  const live = new Set(cfg().branches.flatMap(b => b.paths.map(p => p.id))); d.paths = d.paths.filter(p => live.has(p.path)).map(p => ({ ...p, name: pathFull(p.path) }));
+  const live = new Set(cfg().branches.flatMap(b => b.paths.map(p => p.forms || p.id))); d.paths = d.paths.filter(p => live.has(p.path)).map(p => ({ ...p, name: pathFull(p.path) }));
   body.innerHTML = `<div class="card"><div class="card-h"><h2>تقرير التحقق الآلي</h2><span class="sp"></span>${d.ok ? '<span class="pill ok">ناجح — لا أخطاء</span>' : '<span class="pill err">يوجد أخطاء</span>'}</div>
     <div class="table-wrap"><table class="t"><thead><tr><th>الفحص</th><th>النتيجة</th><th></th></tr></thead><tbody>${d.checks.map(c => `<tr><td>${esc(c.name)}</td><td style="white-space:normal">${esc(c.result)}</td><td>${c.ok ? '✔' : '✘'}</td></tr>`).join('')}</tbody></table></div>
     <div class="table-wrap" style="margin-top:16px"><table class="t"><thead><tr><th>المسار</th><th>النماذج</th><th>الأسئلة</th><th>افتتاحيات فريدة</th><th>الأسطر</th><th>سهل/متوسط/صعب</th><th>متوسط صعوبة النماذج</th><th></th></tr></thead><tbody>

@@ -42,16 +42,17 @@ export function resultFields(r) {
 }
 
 export const branchOf = id => CFG.branches.find(b => b.id === id);
-// المسارات الملغاة تُحمل على المسار المعتمد (الأجزاء الأخيرة)، فلا يتعطل متسابق مسجّل بمسار قديم
-export const canonPath = id => (CFG && CFG.legacyPaths && CFG.legacyPaths[id]) || id;
-export const pathOf = id => { id = canonPath(id); for (const b of CFG.branches) for (const p of b.paths) if (p.id === id) return { ...p, branch: b }; return null; };
+// معرّف المسار كما هو (لا تحويل بين المسارات)؛ وللمسار المعاد معرّف جديد ونماذجه في «forms»
+export const canonPath = id => id;
+export const pathOf = id => { for (const b of CFG.branches) for (const p of b.paths) if (p.id === id) return { ...p, branch: b }; for (const b of CFG.branches) for (const p of b.paths) if (p.forms === id) return { ...p, branch: b }; return null; };
+export const formsIdOf = id => { const p = pathOf(id); return (p && p.forms) || id; };
 export const sectionName = id => (CFG.sections.find(s => s.id === id) || {}).name || (id === 'all' ? 'البنين والبنات' : id);
 export const pathFull = id => { const p = pathOf(id); if (!p) return id || '—'; return p.branch.paths.length > 1 || /الأخيرة/.test(p.name) ? `${p.branch.name} — ${p.name}` : p.branch.name; };
 
 // نماذج المسار: من قاعدة البيانات (لا يقرؤها إلا المحكّمون والإدارة بحسب قواعد الأمان)
 const formsCache = new Map();
 export async function getForms(pathId) {
-  pathId = canonPath(pathId);
+  pathId = formsIdOf(pathId);
   if (!formsCache.has(pathId)) {
     formsCache.set(pathId, (async () => {
       const d = await store.getDoc(`forms/${pathId}`);
