@@ -3,7 +3,7 @@ import { store } from './store.js';
 
 let CFG = null, SCORING = null;
 export async function loadStatic() {
-  if (!CFG) [CFG, SCORING] = await Promise.all(['data/config.json', 'data/scoring.json'].map(u => fetch(u).then(r => r.json())));
+  if (!CFG) [CFG, SCORING] = await Promise.all(['data/config.json', 'data/scoring.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => r.json())));
   return { CFG, SCORING };
 }
 export const cfg = () => CFG;

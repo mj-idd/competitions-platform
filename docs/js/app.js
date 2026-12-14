@@ -73,3 +73,26 @@ async function boot() {
 }
 boot();
 export { store, toast };
+
+// تنبيه بالتحديث: إذا تغيّرت إعدادات المسابقة (الفروع والمسارات ونظام الدرجات) والصفحة مفتوحة من قبل،
+// يظهر شريط يطلب تحديث الصفحة، حتى لا يعمل جهاز بإعدادات قديمة
+(() => {
+  let base = null;
+  const sig = async () => {
+    const [c, s] = await Promise.all(['data/config.json', 'data/scoring.json'].map(u => fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.text())));
+    return c.length + ':' + s.length + ':' + c.slice(-200) + s.slice(-200);
+  };
+  const check = async () => {
+    try {
+      const v = await sig();
+      if (base === null) { base = v; return; }
+      if (v !== base && !document.querySelector('.update-bar')) {
+        const b = document.createElement('div'); b.className = 'update-bar';
+        b.innerHTML = 'حُدّثت المنصة؛ اضغط هنا لتحديث الصفحة قبل اختبار المتسابق التالي';
+        b.style.cssText = 'position:fixed;inset:auto 0 0 0;z-index:9999;background:#b3261e;color:#fff;text-align:center;padding:14px;font:700 18px/1.4 inherit;cursor:pointer';
+        b.onclick = () => location.reload(); document.body.appendChild(b);
+      }
+    } catch { }
+  };
+  check(); setInterval(check, 60000);
+})();

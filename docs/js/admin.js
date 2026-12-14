@@ -155,12 +155,8 @@ async function contestantsTab(body, me) {
   }
   const sf = $('[data-secf]', body);
   if (sf) sf.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.section = b.dataset.v; $$('button', sf).forEach(x => x.classList.toggle('on', x === b)); draw(); };
-  let migrating = false;
   const u1 = store.listenQuery('contestants', secWhere(me), l => {
     rows = l.map(r => ({ ...r, path: canonPath(r.path) })); draw();
-    // ترحيل تلقائي: من سُجّل بمسار ملغى يُنقل إلى المسار المعتمد (الأجزاء الأخيرة) في السجل والقائمة
-    const old = l.filter(r => r.path && canonPath(r.path) !== r.path);
-    if (old.length && !migrating) { migrating = true; (async () => { let n = 0; for (const r of old) { const path = canonPath(r.path); try { await store.updateDoc(`contestants/${r.id}`, { path }); await store.updateDoc(`roster/${r.id}`, { path }).catch(() => { }); n++; } catch { } } migrating = false; if (n) toast(`نُقل ${ar(n)} متسابقًا إلى مسار الأجزاء الأخيرة`, 'ok'); })(); }
   });
   const u2 = store.listenQuery('roster', secWhere(me), l => { roster = Object.fromEntries(l.map(r => [r.id, r])); draw(); });
   onLeave(() => { u1(); u2(); });
